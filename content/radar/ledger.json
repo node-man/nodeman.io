@@ -709,5 +709,30 @@
     "probability": 0.2,
     "due": "2027-01-31",
     "status": "pending"
+  },
+  {
+    "id": "2026-11-29-1",
+    "issued": "2026-11-29",
+    "statement": "구글이 2027년 2월 1일 전에 Workspace AI 에이전트의 REST API 직접 접근 제한 시행일을 늦춘다고 발표한다",
+    "probability": 0.2,
+    "due": "2027-02-01",
+    "status": "pending"
+  },
+  {
+    "id": "2026-11-29-2",
+    "issued": "2026-11-29",
+    "statement": "올스테이트가 2026년 12월 31일까지 11월 23일 시작된 시스템 장애의 원인을 공개한다",
+    "probability": 0.45,
+    "due": "2026-12-31",
+    "status": "pending"
+  },
+  {
+    "id": "2026-11-29-3",
+    "issued": "2026-11-29",
+    "statement": "GS가 2027년 6월 30일까지 동해 AI 데이터센터의 첫 입주 고객을 공식 발표한다",
+    "probability": 0.4,
+    "due": "2027-06-30",
+    "dueLabel": "2027.6",
+    "status": "pending"
   }
 ]
