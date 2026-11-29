@@ -1,0 +1,856 @@
+{
+  "version": 1,
+  "date": "2026-11-30",
+  "publishedAt": "2026-11-30T07:41:39+09:00",
+  "title": "삼성 첫 휴머노이드, CES 2027서 공개",
+  "lede": "삼성전자가 자체 개발한 첫 휴머노이드 로봇을 내년 1월 CES 2027에서 공개하기로 했다고 여러 매체가 전했습니다. 춤이나 묘기보다 공장에서 일하는 손 기술에 초점을 맞췄고, 이사회가 시연을 본 뒤 공개를 확정했다는 보도입니다. 국내에서는 LG유플러스가 30일 5G 단독모드 전국 서비스를 시작합니다.",
+  "raw": "content/radar/raw/2026-11-30.json",
+  "rawCollectedAt": "2026-11-29T21:38:26.274Z",
+  "quick": [
+    "**삼성, CES 2027에 첫 휴머노이드** 이사회가 26일 우면동 연구개발캠퍼스에서 시연을 본 뒤 공개를 확정했다고 전해졌습니다. 공장 작업용 손 기술이 핵심입니다.",
+    "**AI 수학 진전, 비트코인 암호는 아직 무사** 리서치 업체 K33은 리만 가설 증명 주장과 비트코인 서명 체계의 안전성은 직접 연결되지 않는다고 분석했습니다.",
+    "**엔비디아, 네오클라우드 고객 명단 요구** 칩 배정 전에 최종 고객과 고객별 필요 용량을 받아 보고, 데이터센터가 늦어지면 칩을 회수할 수 있다는 보도가 나왔습니다.",
+    "**뉴스레터 시장 성장 둔화** 서브스택의 매출 성장이 느려졌고 비하이브는 3분기 매출 목표를 놓쳤다고 월스트리트저널이 전했습니다.",
+    "**LG유플러스, 30일 5G 단독모드 전국 개시** SK텔레콤은 12월 1일 시작하며, 지원 단말과 요금제가 정해져 있어 단말 소프트웨어 업데이트가 필요합니다."
+  ],
+  "cover": {
+    "big": "일하는\n로봇"
+  },
+  "sections": [
+    {
+      "id": "lead",
+      "kind": "lead",
+      "label": "커버 스토리",
+      "title": "춤보다 손, 삼성의 첫 휴머노이드",
+      "dek": "삼성전자가 자체 휴머노이드를 CES 2027 무대에 올리기로 했다는 보도가 이어졌습니다.",
+      "stories": [
+        {
+          "id": "samsung-humanoid-ces",
+          "kicker": "로봇 · 제조",
+          "title": "삼성전자, 첫 자체 휴머노이드 CES 2027서 공개… 공장 작업용 손에 초점",
+          "hot": {
+            "count": 4,
+            "basis": "오늘 수집 피드 중 보도 매체"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": "삼성전자가 자체 개발한 첫 휴머노이드 로봇을 내년 1월 미국 라스베이거스에서 열리는 CES 2027에서 공개한다고 경향신문, 파이낸셜뉴스, 헤럴드경제 등이 29일 업계를 인용해 전했습니다. 보도에 따르면 이사회 구성원들이 26일 서울 우면동 연구개발캠퍼스를 찾아 약 1시간 30분 동안 시연을 지켜본 뒤 CES 공개를 확정했습니다. 회사가 공식 발표한 내용은 아니며, 제품 이름과 사양도 공개되지 않았습니다."
+            },
+            {
+              "type": "p",
+              "text": "**춤이 아니라 일.** 보도된 시연의 초점은 공중제비나 춤 같은 보여 주기용 동작이 아니라 공장에서 실제로 쓰는 동작이었습니다. 전신 제어와 팔·손의 정밀한 물건 다루기가 중심이었고, 사람의 동작을 따라 배우는 모방 학습과 가상 공간에서의 반복 훈련을 함께 쓴다고 전해졌습니다."
+            },
+            {
+              "type": "p",
+              "text": "**핵심은 손.** 손가락 관절마다 따로 구동기를 달아 물건을 돌리거나 다시 쥐는 동작을 빠르게 해내도록 만들었고, 갤럭시 폴더블폰 힌지를 만들며 쌓은 정밀 가공 기술을 손에 적용했다고 여러 매체가 전했습니다. 로봇은 먼저 삼성전자 자체 공장에 들어갈 예정이며, 회사는 2030년까지 국내외 공장을 AI 자율 공장으로 바꾸고 휴머노이드형 로봇을 제조 공정 전반에 단계적으로 넣겠다는 계획을 올해 앞서 밝힌 바 있습니다. 실제 생산 라인 투입 시점은 알려지지 않았습니다."
+            },
+            {
+              "type": "cards",
+              "title": "보도로 확인된 것",
+              "items": [
+                {
+                  "name": "공개 무대",
+                  "sub": "CES 2027, 2027년 1월",
+                  "rows": [
+                    [
+                      "확정",
+                      "26일 이사회 시연 뒤(업계 전언)"
+                    ],
+                    [
+                      "상태",
+                      "회사 공식 발표 전"
+                    ]
+                  ]
+                },
+                {
+                  "name": "손",
+                  "sub": "정밀 작업용",
+                  "rows": [
+                    [
+                      "구동",
+                      "손가락 관절마다 별도 구동기"
+                    ],
+                    [
+                      "기술",
+                      "폴더블 힌지 정밀 가공 응용(보도)"
+                    ]
+                  ]
+                },
+                {
+                  "name": "조직",
+                  "sub": "RX 사업단",
+                  "rows": [
+                    [
+                      "출범",
+                      "7월, 대표이사 직속"
+                    ],
+                    [
+                      "거점",
+                      "서울 우면동 연구개발캠퍼스"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "unknowns",
+              "title": "아직 모르는 것",
+              "items": [
+                "제품 이름, 키·무게·자유도 같은 사양과 배터리 성능은 어느 보도에도 나오지 않았습니다.",
+                "삼성 공장 생산 라인에 실제로 언제, 몇 대가 들어갈지는 공개되지 않았습니다.",
+                "로봇을 외부 고객에게 팔 계획이 있는지도 아직 밝혀지지 않았습니다."
+              ]
+            }
+          ],
+          "ai": {
+            "kind": "opinion",
+            "stance": "공개보다 공장 투입 일정이 진짜 시험대",
+            "confidence": 2,
+            "points": [
+              {
+                "k": "의미",
+                "v": "휴머노이드 시연이 흔해진 지금, 삼성이 춤 대신 손을 앞세운 것은 자기 공장이라는 확실한 첫 고객을 염두에 둔 선택으로 보입니다."
+              },
+              {
+                "k": "볼 것",
+                "v": "CES에서 실제 공정 작업을 얼마나 오래, 얼마나 안정적으로 보여 주는지와 생산 라인 투입 일정을 함께 밝히는지가 기술 수준을 가늠할 근거가 될 것입니다."
+              }
+            ]
+          },
+          "sources": [
+            {
+              "title": "경향신문: 삼성전자 첫 휴머노이드, CES서 본다",
+              "url": "https://www.khan.co.kr/article/202611292025005"
+            },
+            {
+              "title": "파이낸셜뉴스: 삼성전자, CES서 첫 자체 휴머노이드 공개",
+              "url": "https://www.fnnews.com/news/202611290958424465"
+            },
+            {
+              "title": "헤럴드경제: 삼성전자 휴머노이드 베일 벗는다",
+              "url": "https://biz.heraldcorp.com/article/10952744"
+            },
+            {
+              "title": "허프포스트코리아: 삼성전자 CES 2027서 자체 휴머노이드 첫 공개",
+              "url": "https://www.huffingtonpost.kr/article/262493"
+            },
+            {
+              "title": "이투데이: 삼성전자, CES서 자체 개발 휴머노이드 첫 공개",
+              "url": "https://www.etoday.co.kr/news/view/2654288"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headlines",
+      "kind": "headlines",
+      "label": "헤드라인",
+      "title": "여러 매체가 함께 다룬 이야기",
+      "stories": [
+        {
+          "id": "ai-math-bitcoin",
+          "kicker": "암호 · 가상자산",
+          "followUp": true,
+          "title": "AI 수학 진전에 비트코인 암호 우려… K33 \"깨졌다는 증거 없다\"",
+          "hot": {
+            "count": 4,
+            "basis": "오늘 수집 피드 중 보도 매체"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": "지난 20일 Anthropic 소속 수학자가 Claude의 도움을 받아 쓴 리만 가설 증명 원고를 공개한 뒤, AI의 수학 능력이 암호 체계를 무너뜨릴 수 있다는 우려가 가상자산 업계로 번졌습니다. 원고는 아직 학계 검토가 진행 중인 상태입니다."
+            },
+            {
+              "type": "p",
+              "text": "리서치 업체 K33은 27일 낸 보고서에서 AI의 수학 진전은 비트코인 방어 체계를 점검할 이유가 되지만, 네트워크 보안이 뚫렸다는 증거는 없다고 분석했다고 Decrypt와 블록미디어가 전했습니다. 비트코인 서명은 공개키에서 개인키를 거꾸로 구하기 어려운 타원곡선 암호에 기대는데, 리만 가설 증명은 그 계산을 쉽게 만드는 방법을 주지 않는다는 설명입니다. 더 근본적인 질문인 P 대 NP 문제는 여전히 풀리지 않았다고 덧붙였습니다."
+            },
+            {
+              "type": "p",
+              "text": "**이더리움 재단은 대비를 앞당겨.** 같은 보도들에 따르면 이더리움 재단은 AI를 양자컴퓨터보다 더 시급한 위협으로 보고 프로토콜 보안팀을 두 배로 늘렸으며, 2029년 양자 내성 암호 전환을 목표로 잡았습니다."
+            }
+          ],
+          "ai": {
+            "kind": "none",
+            "reason": "발단이 된 원고에 Anthropic 소속 연구자와 Claude가 관여했기 때문에, 이해관계를 고려해 의견 없이 보도된 사실만 전합니다."
+          },
+          "sources": [
+            {
+              "title": "Decrypt: Could AI Break Bitcoin? Not Yet, Research Firm K33 Says",
+              "url": "https://decrypt.co/384218/could-ai-break-bitcoin-not-yet-research-firm-k33-says"
+            },
+            {
+              "title": "블록미디어: AI의 수학 난제 도전과 비트코인 보안… K33 \"암호 무력화 증거 없다\"",
+              "url": "https://www.blockmedia.co.kr/archives/1171612"
+            },
+            {
+              "title": "블루밍비트: AI에 비트코인 뚫릴까…K33 \"암호 깨진 증거 없다\"",
+              "url": "https://bloomingbit.io/feed/news/125419"
+            }
+          ]
+        },
+        {
+          "id": "nvidia-neocloud-lists",
+          "kicker": "반도체 · AI 인프라",
+          "title": "엔비디아, 칩 배정 전 네오클라우드에 고객 명단 요구 보도",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "엔비디아가 GPU를 빌려주는 신생 클라우드 사업자(네오클라우드)에게 칩을 배정하기 전에 최종 고객 명단과 고객별 필요 용량을 요구하고 있다고 디인포메이션이 29일 소식통을 인용해 보도했습니다. 데이터센터 준비가 늦어지면 배정한 칩을 거둬 자금력이 더 나은 다른 구매자에게 돌릴 수 있다는 내용도 담겼습니다."
+            },
+            {
+              "type": "p",
+              "text": "엔비디아는 이 보도에 대해 공개 입장을 내지 않았습니다. 미 상무부의 원격 접근 반도체 규칙이 19일부터 시행되면서 칩이 결국 누구에게 가는지를 따지는 절차가 업계 전반에서 까다로워지는 흐름 속에서 나온 보도입니다."
+            }
+          ],
+          "ai": {
+            "kind": "opinion",
+            "stance": "칩이 귀할수록 공급자가 고객의 고객까지 고른다",
+            "confidence": 2,
+            "points": [
+              {
+                "k": "의미",
+                "v": "보도대로라면 네오클라우드는 칩을 사는 쪽이면서도, 자기 고객과 공사 일정을 증명해야 물량을 지키는 처지가 됩니다."
+              },
+              {
+                "k": "볼 것",
+                "v": "자금 조달이 약한 사업자부터 배정 물량이 줄어드는지, 엔비디아가 기준을 공식화하는지가 다음 신호입니다."
+              }
+            ]
+          },
+          "sources": [
+            {
+              "title": "Techmeme: Nvidia asks neoclouds for lists of their customers (The Information)",
+              "url": "https://www.techmeme.com/261129/p11#a261129p11"
+            },
+            {
+              "title": "AI Weekly: Nvidia vets neoclouds' customer lists before chip allocation",
+              "url": "https://aiweekly.co/alerts/nvidia-vets-neoclouds-customer-lists-before-chip-allocation"
+            },
+            {
+              "title": "explainx: Nvidia Demands Neocloud Customer Lists Before GPUs",
+              "url": "https://explainx.ai/blog/nvidia-neocloud-customer-lists-gpu-allocation-november-2026"
+            }
+          ]
+        },
+        {
+          "id": "newsletter-slowdown",
+          "kicker": "미디어 · 플랫폼",
+          "title": "서브스택 성장 둔화, 비하이브는 3분기 목표 미달",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "뉴스레터 플랫폼의 성장세가 꺾이고 있다고 월스트리트저널이 보도했고 TechCrunch 등이 이를 다뤘습니다. 서브스택은 매출 성장 속도가 느려졌고, 올해 최고재무책임자와 제품 책임자 등 경영진이 잇달아 회사를 떠났습니다. 경쟁사 비하이브는 3분기 매출 목표를 달성하지 못했고 가입 관련 지표가 22% 가까이 줄었습니다."
+            },
+            {
+              "type": "p",
+              "text": "작가 확보 경쟁도 거세졌습니다. 패트리온은 서브스택 작가들에게 여러 해에 걸친 수입 보장을 내걸고 영입에 나섰습니다. 디지털투데이에 따르면 비하이브는 감소 원인으로 AI 검색 환경 변화를 꼽았습니다."
+            }
+          ],
+          "ai": {
+            "kind": "opinion",
+            "stance": "구독은 남아도 발견 경로가 바뀌고 있다",
+            "confidence": 2,
+            "points": [
+              {
+                "k": "의미",
+                "v": "뉴스레터는 검색과 추천으로 새 독자를 데려오는 구조인데, AI 요약이 그 입구를 가로채면 신규 가입이 먼저 줄어듭니다."
+              },
+              {
+                "k": "볼 것",
+                "v": "플랫폼들이 광고나 작가 수입 보장처럼 구독 외의 수익원으로 얼마나 빨리 옮겨 가는지가 관건입니다."
+              }
+            ]
+          },
+          "sources": [
+            {
+              "title": "TechCrunch: Is the newsletter business slowing down?",
+              "url": "https://techcrunch.com/2026/11/29/is-the-newsletter-business-slowing-down/"
+            },
+            {
+              "title": "Seeking Alpha: Newsletter platforms face growth test as AI, competition intensify",
+              "url": "https://seekingalpha.com/news/4677143-newsletter-platforms-face-growth-test-as-ai-competition-intensify"
+            },
+            {
+              "title": "DigitalToday: Newsletter boom fades as Substack growth slows",
+              "url": "https://www.digitaltoday.co.kr/en/view/132157/newsletter-boom-fades-substack-growth-slows-beehiiv-misses-third-quarter-revenue-target"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "kind": "github",
+      "label": "GitHub 트렌딩",
+      "title": "열흘째 같은 12개, 같은 순서",
+      "dek": "일간 트렌딩 상위 저장소를 각 README 기준으로 요약했습니다. 숫자는 06:38 KST 수집값입니다.",
+      "stories": [
+        {
+          "id": "github-trending",
+          "kicker": "GitHub 트렌딩",
+          "title": "열흘째 같은 12개, 같은 순서",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "상위 12개 저장소가 21일부터 열흘째 같은 순서를 지켰습니다. 1위 Claude-BugHunter가 오늘 1,219개로 가장 많은 스타를 받았고, 2위 superpowers(825개)와 12위 app-store-compliance(717개)가 뒤를 이었습니다. 목록의 절반이 코딩 에이전트에 얹는 스킬·플러그인이라는 구도는 그대로이며, 어제와 비교하면 superpowers, CLI-Anything, diagram-design, last30days-skill, stitch-skills 다섯 곳은 하루 받은 스타가 늘었고 나머지 일곱 곳은 줄었습니다."
+            },
+            {
+              "type": "share",
+              "title": "상위 12개 저장소의 오늘 받은 스타 비중",
+              "items": [
+                {
+                  "label": "Claude-BugHunter",
+                  "value": 1219
+                },
+                {
+                  "label": "superpowers",
+                  "value": 825
+                },
+                {
+                  "label": "app-store-compliance",
+                  "value": 717
+                },
+                {
+                  "label": "나머지 9개",
+                  "value": 3419
+                }
+              ]
+            },
+            {
+              "type": "bars",
+              "title": "오늘 받은 스타 (2~12위)",
+              "unit": "개",
+              "items": [
+                {
+                  "label": "2. superpowers",
+                  "value": 825
+                },
+                {
+                  "label": "3. CLI-Anything",
+                  "value": 617
+                },
+                {
+                  "label": "4. minimind",
+                  "value": 355
+                },
+                {
+                  "label": "5. plugins",
+                  "value": 177
+                },
+                {
+                  "label": "6. firecrawl",
+                  "value": 657
+                },
+                {
+                  "label": "7. nginx",
+                  "value": 96
+                },
+                {
+                  "label": "8. openvino",
+                  "value": 100
+                },
+                {
+                  "label": "9. diagram-design",
+                  "value": 532
+                },
+                {
+                  "label": "10. last30days-skill",
+                  "value": 556
+                },
+                {
+                  "label": "11. stitch-skills",
+                  "value": 329
+                },
+                {
+                  "label": "12. app-store-compliance",
+                  "value": 717
+                }
+              ],
+              "caption": "GitHub 트렌딩 일간 페이지 기준, 06:38 KST 수집."
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "elementalsouls/Claude-BugHunter",
+                "rank": 1,
+                "language": "Python",
+                "license": "MIT",
+                "stars": 28446,
+                "starsToday": 1219,
+                "verdict": "watch",
+                "def": "Claude Code에 버그 바운티와 외부 레드팀 작업 방법을 가르치는 스킬 묶음입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "스킬 85개와 슬래시 명령 16개, 24개 취약점 유형에 걸친 공개 보고서 패턴 681건(이 가운데 433건은 출처 표기, README 기준), Burp MCP 연동을 담았습니다."
+                  ],
+                  [
+                    "대상",
+                    "허가받은 범위에서 버그 바운티나 침투 시험을 하는 보안 연구자입니다."
+                  ],
+                  [
+                    "주의",
+                    "공격 기법을 다루는 도구라 허가된 대상에만 써야 합니다. 실전 검증은 작성자 주장이고, Claude 생태계 도구라 평가는 보수적으로 매겼습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "obra/superpowers",
+                "rank": 2,
+                "language": "Shell",
+                "license": "MIT",
+                "stars": 329809,
+                "starsToday": 825,
+                "verdict": "reference",
+                "def": "코딩 에이전트가 조합형 스킬과 기본 지침을 따라 일정한 개발 절차로 일하게 만드는 프레임워크입니다.",
+                "rows": [
+                  [
+                    "대상",
+                    "Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot CLI 등 여러 에이전트에 설치 안내가 있습니다."
+                  ],
+                  [
+                    "구성",
+                    "조합해 쓰는 스킬들과, 에이전트가 그 스킬을 제때 쓰도록 하는 초기 지침으로 이뤄져 있습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "HKUDS/CLI-Anything",
+                "rank": 3,
+                "language": "Python",
+                "license": "Apache-2.0",
+                "stars": 68111,
+                "starsToday": 617,
+                "verdict": "experiment",
+                "def": "기존 소프트웨어를 AI 에이전트가 다루기 쉬운 명령줄 도구로 감싸 주는 프로젝트입니다.",
+                "rows": [
+                  [
+                    "시작",
+                    "`pip install cli-anything-hub`로 허브를 설치한 뒤 커뮤니티가 만든 CLI를 골라 설치합니다."
+                  ],
+                  [
+                    "동작",
+                    "CAD, 3D, 다이어그램, 자막 같은 작업용 CLI를 에이전트가 호출하고 결과를 미리 보며 반복하게 합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "jingyaogong/minimind",
+                "rank": 4,
+                "language": "Python",
+                "license": "Apache-2.0",
+                "stars": 72940,
+                "starsToday": 355,
+                "verdict": "reference",
+                "def": "64M 규모의 아주 작은 언어 모델을 처음부터 직접 학습해 보는 교육용 프로젝트입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "사전학습, SFT, LoRA, DPO, PPO·GRPO 같은 강화학습, 도구 사용, 증류까지 PyTorch로 직접 구현했습니다."
+                  ],
+                  [
+                    "주의",
+                    "2시간·저비용 학습은 작성자 주장이며, 결과 모델은 학습용이지 실사용 모델이 아닙니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "cursor/plugins",
+                "rank": 5,
+                "language": "TypeScript",
+                "license": null,
+                "stars": 20358,
+                "starsToday": 177,
+                "verdict": "watch",
+                "def": "Cursor 편집기의 공식 플러그인 모음과 플러그인 규격입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "플러그인마다 최상위 디렉터리와 `.cursor-plugin/plugin.json` 매니페스트를 둡니다."
+                  ],
+                  [
+                    "주의",
+                    "저장소에 라이선스가 명시돼 있지 않습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "firecrawl/firecrawl",
+                "rank": 6,
+                "language": "TypeScript",
+                "license": "AGPL-3.0",
+                "stars": 212898,
+                "starsToday": 657,
+                "verdict": "try",
+                "def": "웹사이트를 에이전트가 읽기 좋은 형태로 바꾸고 검색·스크래핑 API를 제공하는 도구입니다.",
+                "rows": [
+                  [
+                    "시작",
+                    "Firecrawl Local은 단일 실행 파일로 돌아가며 MCP 서버와 localhost API를 함께 띄웁니다."
+                  ],
+                  [
+                    "구성",
+                    "로컬 실행, 호스팅 서비스, 자체 서버 배포 세 가지 방식을 지원합니다."
+                  ],
+                  [
+                    "주의",
+                    "AGPL-3.0이라 수정한 서버를 서비스로 제공하면 소스 공개 의무가 생길 수 있습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "nginx/nginx",
+                "rank": 7,
+                "language": "C",
+                "license": "BSD-2-Clause",
+                "stars": 33856,
+                "starsToday": 96,
+                "verdict": "reference",
+                "def": "웹 서버, 리버스 프록시, 로드 밸런서로 널리 쓰이는 NGINX의 공식 오픈소스 저장소입니다.",
+                "rows": [
+                  [
+                    "주의",
+                    "최근 공개된 결함(CVE-2026-123007)이 있으니 쓰는 배포판의 보안 업데이트 여부를 확인하는 편이 좋습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "openvinotoolkit/openvino",
+                "rank": 8,
+                "language": "C++",
+                "license": "Apache-2.0",
+                "stars": 13147,
+                "starsToday": 100,
+                "verdict": "reference",
+                "def": "인텔이 주도하는 딥러닝 모델 추론 최적화·배포 도구입니다.",
+                "rows": [
+                  [
+                    "대상",
+                    "PyTorch, TensorFlow, ONNX 등으로 만든 모델을 여러 하드웨어에서 빠르게 돌리려는 개발자입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "cathrynlavery/diagram-design",
+                "rank": 9,
+                "language": "HTML",
+                "license": "MIT",
+                "stars": 75418,
+                "starsToday": 532,
+                "verdict": "try",
+                "def": "에이전트가 다이어그램을 자체 완결형 HTML+SVG 파일 하나로 그리게 하는 스킬입니다.",
+                "rows": [
+                  [
+                    "시작",
+                    "`npx skills add cathrynlavery/diagram-design`로 설치하고 평소 말로 그림을 요청합니다."
+                  ],
+                  [
+                    "구성",
+                    "README 기준 52종의 다이어그램 형식과 브랜드 색 맞춤을 지원하며, 결과물은 그림자 없는 단일 HTML+SVG 파일입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "mvanhorn/last30days-skill",
+                "rank": 10,
+                "language": "Python",
+                "license": "MIT",
+                "stars": 77401,
+                "starsToday": 556,
+                "verdict": "experiment",
+                "def": "한 주제를 Reddit, X, YouTube, Hacker News, Polymarket, 웹에서 최근 30일치로 찾아 요약하는 에이전트 스킬입니다.",
+                "rows": [
+                  [
+                    "시작",
+                    "Claude Code 플러그인 마켓플레이스나 `npx skills add`로 설치합니다."
+                  ],
+                  [
+                    "주의",
+                    "요약 품질은 각 플랫폼에서 얼마나 가져올 수 있느냐에 좌우됩니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "google-labs-code/stitch-skills",
+                "rank": 11,
+                "language": "TypeScript",
+                "license": "Apache-2.0",
+                "stars": 14240,
+                "starsToday": 329,
+                "verdict": "watch",
+                "def": "구글의 UI 디자인 도구 Stitch를 코딩 에이전트에서 쓰게 하는 스킬·플러그인 모음입니다.",
+                "rows": [
+                  [
+                    "대상",
+                    "Codex, Antigravity, Gemini CLI, Claude Code, Cursor 등 Agent Skills 규격을 따르는 에이전트입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "mjmirza/app-store-compliance",
+                "rank": 12,
+                "language": "Shell",
+                "license": "NOASSERTION",
+                "stars": 9125,
+                "starsToday": 717,
+                "verdict": "experiment",
+                "def": "앱스토어와 구글 플레이 심사 반려를 미리 막기 위한 점검 규칙 모음입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "문서화된 반려 사례 128건과 해결법, 개인정보 매니페스트·데이터 보안 항목 점검, EU AI법 등 마감 일정 117건 추적, 코딩 에이전트용 스킬을 담았습니다(저장소 설명 기준)."
+                  ],
+                  [
+                    "주의",
+                    "GitHub가 인식하는 표준 라이선스가 아니므로 사내에서 쓰기 전에 조건을 확인해야 합니다."
+                  ]
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "title": "GitHub Trending",
+              "url": "https://github.com/trending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "korea",
+      "kind": "korea",
+      "label": "국내",
+      "title": "5G 단독모드 개시, 증안펀드 대기",
+      "stories": [
+        {
+          "id": "korea-brief",
+          "kicker": "국내 브리핑",
+          "title": "5G 단독모드 전국 개시, 국민성장펀드 4.3조 승인",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "k": "5G SA",
+                  "text": "LG유플러스가 30일 LTE 도움 없이 5G만으로 접속·제어·데이터를 처리하는 5G 단독모드 전국 서비스를 시작하고, SK텔레콤은 12월 1일 시작합니다. 아이폰 17·18, 갤럭시 S26, Z 폴드7·플립7 등 지원 단말과 통합요금제 가입자가 대상이며 단말 소프트웨어 업데이트가 필요합니다."
+                },
+                {
+                  "k": "국민성장펀드",
+                  "text": "금융위원회가 현대차그룹 새만금 GPU 사업(총 2조2041억원 규모), 대한항공(1조1000억원 저리대출), 두산(5300억원) 등 5개 사업에 약 4조3000억원 지원을 승인했습니다. 올해 누적 승인액은 28조3000억원으로 연간 목표 30조원의 94.3%입니다."
+                },
+                {
+                  "k": "증안펀드",
+                  "text": "10조7600억원 규모 증권시장안정펀드의 가동 준비가 이어지고 있지만 실제 주식 매입 결정은 아직 나오지 않았습니다. 투입 여부는 재정경제부·한국은행·금융위·금감원이 시장 상황을 보고 판단합니다."
+                },
+                {
+                  "k": "광주 자율주행",
+                  "text": "국토교통부는 광주 도심 자율주행 실증도시 사업의 첫 실증 차량을 30일 투입하고, 개조·허가 일정에 따라 연말까지 약 120대를 도로에 올린다는 목표를 밝혔습니다."
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "title": "ZDNet Korea: LGU+, 30일 5G SA 전국 상용화",
+              "url": "https://zdnet.co.kr/view/?no=20261129003531"
+            },
+            {
+              "title": "NSP통신: LG유플러스, 11월 30일 5G 단독모드 상용화",
+              "url": "https://www.nspna.com/news/?mode=view&newsid=838268"
+            },
+            {
+              "title": "정보통신신문: LGU+, 5G 단독모드 전국망 상용화",
+              "url": "https://www.koit.co.kr/news/articleView.html?idxno=210141"
+            },
+            {
+              "title": "게임톡: 국민성장펀드, 5개 사업 4조3000억원 지원",
+              "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=113530"
+            },
+            {
+              "title": "서울경제TV: 국민성장펀드, 현대차 새만금 AI에 2.2조",
+              "url": "https://www.sentv.co.kr/article/view/sentv202611270077"
+            },
+            {
+              "title": "아주경제: 증안펀드 실탄 투입될까",
+              "url": "https://www.ajunews.com/view/20261129100824196"
+            },
+            {
+              "title": "파이낸셜뉴스: 10.7조 증안펀드 준비 계속…투입 여부 F4가 결정",
+              "url": "https://www.fnnews.com/news/202611250551182312"
+            },
+            {
+              "title": "경향신문: 18년 만에 증안펀드 가동하나",
+              "url": "https://www.khan.co.kr/article/202611271248001"
+            },
+            {
+              "title": "대한민국 정책브리핑: 광주 자율주행 실증도시 차량 실증 착수",
+              "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148975776"
+            },
+            {
+              "title": "서울신문: 자율주행차, 광주 도심서 오는 30일 첫 운행 시작",
+              "url": "https://m.seoul.co.kr/news/newsView.php?id=20261115500069"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "kind": "reading",
+      "label": "읽을거리",
+      "title": "할당량, 사서함, 그리고 장애 대비",
+      "stories": [
+        {
+          "id": "reads",
+          "kicker": "읽을거리",
+          "title": "할당량, 사서함, 그리고 장애 대비",
+          "blocks": [
+            {
+              "type": "reads",
+              "items": [
+                {
+                  "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+                  "url": "https://news.ycombinator.com/item?id=50686688",
+                  "via": "Hacker News",
+                  "hn": {
+                    "id": "50686688",
+                    "points": 549,
+                    "comments": 279
+                  },
+                  "why": "구글 Antigravity에서 ACP의 custom-agent 방식으로 쓰면 토큰당 할당량이 네 배로 소모된다는 보고입니다. 에이전트 도구의 과금 단위를 확인해야 하는 이유를 보여 줍니다."
+                },
+                {
+                  "title": "Why I can't sell you a €1 email inbox",
+                  "url": "https://news.ycombinator.com/item?id=50690685",
+                  "via": "Hacker News",
+                  "hn": {
+                    "id": "50690685",
+                    "points": 436,
+                    "comments": 203
+                  },
+                  "why": "이메일 사서함을 월 1유로에 팔 수 없는 이유를 설명한 글로, GeekNews에서도 소개됐습니다."
+                },
+                {
+                  "title": "Your family should have a shared two-factor authentication code",
+                  "url": "https://news.ycombinator.com/item?id=50687538",
+                  "via": "Hacker News",
+                  "hn": {
+                    "id": "50687538",
+                    "points": 293,
+                    "comments": 100
+                  },
+                  "why": "가족끼리 서로를 확인할 수 있는 공유 인증 코드를 미리 정해 두자는 제안입니다."
+                },
+                {
+                  "title": "Elephant in the Server Room: >50% of WordPress Sites Run PHP That's EOL by Jan",
+                  "url": "https://news.ycombinator.com/item?id=50683972",
+                  "via": "Hacker News",
+                  "hn": {
+                    "id": "50683972",
+                    "points": 250,
+                    "comments": 114
+                  },
+                  "why": "워드프레스 사이트의 절반 넘게가 1월이면 지원이 끝나는 PHP 버전에서 돈다는 분석입니다(발표 주체 주장)."
+                },
+                {
+                  "title": "If you want failover to work well, use it often",
+                  "url": "https://news.ycombinator.com/item?id=50689816",
+                  "via": "Hacker News",
+                  "hn": {
+                    "id": "50689816",
+                    "points": 195,
+                    "comments": 47
+                  },
+                  "why": "장애 대비 전환 절차는 평소에 자주 써야 실제로 작동한다는 운영 경험담입니다."
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "title": "Hacker News",
+              "url": "https://news.ycombinator.com/"
+            },
+            {
+              "title": "GeekNews: 내가 월 1유로짜리 이메일 사서함을 팔 수 없는 이유",
+              "url": "https://news.hada.io/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "column",
+      "kind": "column",
+      "label": "칼럼",
+      "title": "먼저 증명하라는 시장",
+      "stories": [
+        {
+          "id": "column-body",
+          "kicker": "칼럼",
+          "title": "먼저 증명하라는 시장",
+          "blocks": [
+            {
+              "type": "p",
+              "dropcap": true,
+              "text": "오늘의 이야기들에는 공통된 요구가 있습니다. 무엇을 받기 전에 먼저 증명하라는 요구입니다. 보도대로라면 엔비디아는 칩을 내주기 전에 네오클라우드에게 고객 명단과 공사 일정을 내놓으라고 합니다. 삼성전자 휴머노이드는 CES 무대에 서기 전에 이사회 앞에서 한 시간 반 동안 일하는 모습을 보여야 했습니다."
+            },
+            {
+              "type": "p",
+              "text": "비트코인 암호를 둘러싼 소동은 같은 원리를 반대 방향에서 보여 줍니다. AI가 암호를 깰 수 있다는 소문은 빠르게 퍼졌지만, K33이 내놓은 답은 아직 그런 증거가 없다는 것이었습니다. 공포에도 입증 책임이 있다는 뜻입니다. 증안펀드가 10조원 넘게 준비돼 있으면서도 아직 집행되지 않는 것 역시, 쓸 근거가 분명해질 때까지 기다리는 장치라는 점에서 닮았습니다."
+            },
+            {
+              "type": "pull",
+              "text": "자원이 귀해질수록, 말보다 증거가 먼저 줄을 섭니다."
+            },
+            {
+              "type": "p",
+              "text": "이 흐름은 만드는 쪽에 부담이지만 받는 쪽에는 기준이 됩니다. 칩을 받는 사업자, 로봇을 들이는 공장, 지갑을 가진 투자자 모두 무엇이 확인됐고 무엇이 아직 주장인지를 가려야 합니다. 다음 달 CES와 엔비디아의 배정 방식이 그 기준이 얼마나 엄격해지는지 보여 줄 것입니다."
+            },
+            {
+              "type": "ledger"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    }
+  ]
+}
