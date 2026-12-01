@@ -1,0 +1,2836 @@
+{
+ "version": 1,
+ "date": "2026-12-02",
+ "collectedAt": "2026-12-01T21:41:46.218Z",
+ "collector": "scripts/radar/collect.mjs",
+ "summary": {
+  "github": "ok",
+  "hn": "ok",
+  "feeds": {
+   "techmeme": "ok",
+   "techcrunch": "ok",
+   "theverge": "ok",
+   "electrek": "ok",
+   "gnews-us": "failed",
+   "gnews-kr": "ok",
+   "geeknews": "ok",
+   "etnews": "ok",
+   "bloter": "ok",
+   "digitaltoday": "ok"
+  }
+ },
+ "github": {
+  "id": "github",
+  "name": "GitHub Trending (daily, all languages)",
+  "url": "https://github.com/trending?since=daily",
+  "status": "ok",
+  "checks": [],
+  "fetchedAt": "2026-12-01T21:41:46.218Z",
+  "httpDate": "Tue, 01 Dec 2026 21:41:47 GMT",
+  "cacheAge": null,
+  "count": 16,
+  "repos": [
+   {
+    "rank": 1,
+    "fullName": "elementalsouls/Claude-BugHunter",
+    "url": "https://github.com/elementalsouls/Claude-BugHunter",
+    "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+    "language": "Python",
+    "stars": 31571,
+    "forks": 3202,
+    "starsToday": 1590,
+    "api": {
+     "stars": 31571,
+     "forks": 3202,
+     "license": "MIT",
+     "createdAt": "2026-05-05T11:22:32Z",
+     "pushedAt": "2026-12-01T04:35:35Z",
+     "topics": [
+      "ai-security",
+      "anthropic",
+      "application-security",
+      "bug-bounty",
+      "bugbounty",
+      "bugcrowd",
+      "claude",
+      "claude-code",
+      "claude-skills",
+      "ethical-hacking",
+      "hackerone",
+      "offensive-security",
+      "pentesting",
+      "red-team",
+      "security-tools",
+      "web-security"
+     ],
+     "homepage": "https://elementalsouls.github.io/Claude-BugHunter/",
+     "openIssues": 40,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "![claude-bughunter banner](assets/banner-v2.svg)\n\n# claude-bughunter\n\n> A self-contained Claude skill bundle for bug hunting and external red-team work · **85 skills** · 16 slash commands · **681 disclosed-report patterns** (608 now individually cited & auditable) across 24 core vulnerability classes · enterprise identity + infrastructure attack matrices · engagement-folder scaffolding · Burp MCP integration · battle-tested across authorized red-team and bug-hunting engagements, plus public training platforms (DVWA, OWASP Juice Shop, Hacker101, testphp.vulnweb.com).\n\nBuilt by **[Sachin Sharma](https://www.linkedin.com/in/sachinsharma8080/)** — Bug Hunting & GenAI Security Research.\n\n<p align=\"center\">\n  <sub>SPONSORED BY</sub>\n  <br/>\n  <br/>\n  <a href=\"https://www.apismart.ai/\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/sponsors/apismart-dark.png\">\n      <img alt=\"ApiSmart\" src=\"assets/sponsors/apismart-light.png\" height=\"28\" align=\"middle\">\n    </picture>\n  </a>\n  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\n  <a href=\"https://threatwatch360.com\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/sponsors/tw360-badge-dark.svg\">\n      <img alt=\"ThreatWatch360\" src=\"assets/sponsors/tw360-badge-light.svg\" height=\"26\" align=\"middle\">\n    </picture>\n  </a>\n</p>\n\n---\n\n## What is this?\n\n`claude-bughunter` is a drop-in skill bundle for the [Claude Code skills system](https://docs.claude.com/en/docs/claude-code/skills). Install once and Claude Code stops being a chatbot and starts behaving like a senior bug-hunting researcher or red-team operator: it knows the techniques, the chain templates, the VRT mappings, the platform CVE chains, and the hygiene — and it stays in scope.\n\nFour layers stack:\n\n- **Think** — `bb-methodology` + `redteam-mindset`: the 5-phase non-linear workflow, critical-thinking framework, and red-team operator discipline.\n- **Hunt webapps** — 58 `hunt-*` skills curated from 681 disclosed HackerOne reports: per-class detection patterns, payloads, bypass tables, and chain templates.\n- **Hit the perimeter** — enterprise platform chains (M365/Entra, Okta, vCenter, SSL-VPN appliances, SharePoint, cloud IAM): current 2024–2026 CVE chains + post-credential escalation.\n- **Ship it** — `triage-validation` + reporting + `evidence-hygiene`: the 7-Question Gate, VRT-aware severity, OOS rebuttals, PII redaction, and red-team deliverables.\n\nAll triggered automatically by topic — describe what you're testing in plain English and the relevant skill loads. No invocation by name.\n\n---\n\n## Quickstart\n\n**Option A — install as a Claude Code plugin (recommended).** From inside Claude Code:\n\n```text\n/plugin marketplace add elementalsouls/Claude-BugHunter\n/plugin install claude-bughunter@elementalsouls\n```\n\nAll 85 skills + 16 commands load namespaced under `claude-bughunter:` and update when you bump the plugin version — no files copied into `~/.claude/`.\n\n**A HackerOne account is optional.** The install asks for a HackerOne API username and token. They only let the HackerOne MCP read your private programs and your own reports; leave both blank if you don't need that. Every skill, command and the MCP's public tools (duplicate search, program scope) work without them.\n\n**Option B — copy install (no plugin system / pin to a clone):**\n\n```bash\ngit clone https://github.com/elementalsouls/Claude-BugHunter.git\ncd Claude-BugHunter\n```\n\n```bash\n# macOS / Linux\nbash scripts/install.sh\n\n# Windows (PowerShell)\npwsh ./scripts/install.ps1\n```\n\nBoth copy the skills + commands into `~/.claude/` (macOS/Linux) or `%USERPROFILE%\\.claude\\` (Windows) and wire the `hunt` engagement scaffolder.\n\n**What each install path gives you:**\n\n| Path | 85 skills + 16 slash commands | `cbh` CLI | `hunt` scaffolder |\n|---|---|---|---|\n| **A — plugin** | ✅ namespaced under `claude-bughunter:` | ➕ separate `pipx install` | ❌ clone-only |\n| **B — copy install** | ✅ copied into `~/.claude/` | ✅ from the clone | ✅ from the clone |\n\nThe plugin is the fastest path to the skills + slash commands. The terminal-native\n`cbh` runner installs standalone — `pipx install claude-bughunter` (or `pipx install git+https://github.com/elementalsouls/Claude-BugHunter` for the tip of main)\n— so plugin users can add it without a full clone (see [`cbh` CLI](docs/cbh-cli.md)).\nThe `hunt` engagement scaffolder ships with the clone (Option B).\n\nThat's it. Open Claude Code and describe what you're testing in plain English — the right skill loads automatically, no invocation by name:\n\n```text\n> Testing acme.com — an in-scope HackerOne target. Run recon and rank the surface.\n\n  ⟳ loading skills: web2-recon, offensive-osint, bb-methodology …\n    → subdomain enum (subfinder + crt.sh) … 47 hosts\n    → live hosts (httpx) … 12 · tech fingerprint … 6 distinct stacks\n    → ranked surface: api.acme.com (GraphQL, introspection ON)  ← start here\n                      auth.acme.com (OAuth, SSO)               ← hunt-oauth\n\n  Next: want me to probe the GraphQL introspection + OAuth redirect_uri?\n```\n\n→ Full [Installation guide](INSTALL.md) · [Usage guide](USAGE.md) · [searchable skill catalog](docs/skills.md).\n\n> The block above is an illustrative transcript. To record a real demo of your own session: `asciinema rec demo.cast` → upload to [asciinema.org](https://asciinema.org) and drop the badge here.\n\n---\n\n## Runs on multiple agent harnesses\n\n![One install, agent harnesses — Claude Code, OpenCode, Codex CLI, Hermes Agent, Google AntiGravity](assets/harness-routing.svg)\n\nThe skills are plain [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) — the same `SKILL.md` format that **Claude Code · OpenCode · OpenAI Codex CLI · Hermes Agent · Google AntiGravity** all load. One command installs them everywhere:\n\n```bash\n# macOS / Linux\nbash scripts/install.sh --all --burp-mcp\n\n# Windows (PowerShell)\npwsh ./scripts/install.ps1 -All -BurpMcp\n```\n\n| Harness | Target Skill Directory | Flag |\n|---|---|---|\n| **Clau",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 2,
+    "fullName": "obra/superpowers",
+    "url": "https://github.com/obra/superpowers",
+    "description": "An agentic skills framework & software development methodology that works.",
+    "language": "Shell",
+    "stars": 330500,
+    "forks": 29590,
+    "starsToday": 1020,
+    "api": {
+     "stars": 330500,
+     "forks": 29590,
+     "license": "MIT",
+     "createdAt": "2025-10-09T19:45:18Z",
+     "pushedAt": "2026-11-28T05:13:56Z",
+     "topics": [
+      "ai",
+      "brainstorming",
+      "coding",
+      "obra",
+      "sdlc",
+      "skills",
+      "subagent-driven-development",
+      "superpowers"
+     ],
+     "homepage": null,
+     "openIssues": 380,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "# Superpowers\n\nSuperpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.\n\n## Table of Contents\n\n- [How it works](#how-it-works)\n- [Commercial Services](#commercial-services)\n- [Getting Started](#installation)\n  - [Claude Code](#claude-code)\n  - [Antigravity](#antigravity)\n  - [Codex App](#codex-app)\n  - [Codex CLI](#codex-cli)\n  - [Cursor](#cursor)\n  - [Devin CLI](#devin-cli)\n  - [Factory Droid](#factory-droid)\n  - [Gemini CLI](#gemini-cli)\n  - [GitHub Copilot CLI](#github-copilot-cli)\n  - [Grok Build CLI](#grok-build-cli)\n  - [Kimi Code](#kimi-code)\n  - [OpenCode](#opencode)\n  - [Pi](#pi)\n  - [Qwen Code](#qwen-code)\n  - [Hermes Agent](#hermes-agent)\n  - [Muse](#muse)\n- [The Basic Workflow](#the-basic-workflow)\n- [When Something Goes Wrong](#when-something-goes-wrong)\n- [Community](#community)\n- [What's Inside](#whats-inside)\n- [Philosophy](#philosophy)\n- [Contributing](#contributing)\n- [Updating](#updating)\n- [License](#license)\n- [Visual companion telemetry](#visual-companion-telemetry)\n\n## How it works\n\nIt starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it *doesn't* just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do. \n\nOnce it's teased a spec out of the conversation, it shows it to you in chunks short enough to actually read and digest. \n\nAfter you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY. \n\nNext up, once you say \"go\", it launches a *subagent-driven-development* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.\n\nThere's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has Superpowers.\n\n## Commercial Services\n\nIf you're using Superpowers in enterprise and could benefit from commercial support, additional tooling, or managed spending, please don't hesitate to drop us a line at sales@primeradiant.com.\n\n## Installation\n\nInstallation differs by harness. If you use more than one, install Superpowers separately for each one.\n\n### Claude Code\n\nSuperpowers is available via the [official Claude plugin marketplace](https://claude.com/plugins/superpowers)\n\n#### Official Marketplace\n\n- Install the plugin from Anthropic's official marketplace:\n\n  ```bash\n  /plugin install superpowers@claude-plugins-official\n  ```\n\n#### Superpowers Marketplace\n\nThe Superpowers marketplace provides Superpowers and some other related plugins for Claude Code.\n\n- Register the marketplace:\n\n  ```bash\n  /plugin marketplace add obra/superpowers-marketplace\n  ```\n\n- Install the plugin from this marketplace:\n\n  ```bash\n  /plugin install superpowers@superpowers-marketplace\n  ```\n\n### Antigravity\n\nInstall Superpowers as a plugin from this repository:\n\n```bash\nagy plugin install https://github.com/obra/superpowers\n```\n\nAntigravity lists each installed skill's description, and the description of\nthe `using-superpowers` skill prompts the model to load that skill at the start\nof a conversation. Reinstall with the same command to update.\n\n### Codex App\n\nSuperpowers is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).\n\n- In the Codex app, click on Plugins in the sidebar.\n- You should see `Superpowers` in the Coding section.\n- Click the `+` next to Superpowers and follow the prompts.\n\n### Codex CLI\n\nSuperpowers is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).\n\n- Open the plugin search interface:\n\n  ```bash\n  /plugins\n  ```\n\n- Search for Superpowers:\n\n  ```bash\n  superpowers\n  ```\n\n- Select `Install Plugin`.\n\n### Cursor\n\n- In Cursor Agent chat, install from marketplace:\n\n  ```text\n  /add-plugin superpowers\n  ```\n\n- Or search for \"superpowers\" in the plugin marketplace.\n\n### Devin CLI\n\n- Install the plugin from this repository:\n\n  ```bash\n  devin plugins install obra/superpowers\n  ```\n\n- Update to the latest version with:\n\n  ```bash\n  devin plugins update superpowers\n  ```\n\n### Factory Droid\n\n- Register the marketplace:\n\n  ```bash\n  droid plugin marketplace add https://github.com/obra/superpowers\n  ```\n\n- Install the plugin:\n\n  ```bash\n  droid plugin install superpowers@superpowers\n  ```\n\n### Gemini CLI\n\n- Install the extension:\n\n  ```bash\n  gemini extensions install https://github.com/obra/superpowers\n  ```\n\n- Update later:\n\n  ```bash\n  gemini extensions update superpowers\n  ```\n\n### GitHub Copilot CLI\n\n- Register the marketplace:\n\n  ```bash\n  copilot plugin marketplace add obra/superpowers-marketplace\n  ```\n\n- Install the plugin:\n\n  ```bash\n  copilot plugin install superpowers@superpowers-marketplace\n  ```\n\n### Grok Build CLI\n\nSuperpowers is available via the [official Grok plugin marketplace](https://github.com/xai-org/plugin-marketplace).\n\n- Install the plugin from xAI's official marketplace:\n\n  ```bash\n  grok plugin install superpowers@xai-official --trust\n  ```\n\n- Or open the marketplace in the TUI, search for Superpowers, and install it:\n\n  ```text\n  /marketplace\n  ```\n\n### Kimi Code\n\nSuperpowers is available in Kimi Code's plugin marketplace.\n\n- Open Kimi Code's plugin manager:\n\n  ```text\n  /plugins\n  ```\n\n- Go to `Marketplace` > `Superpowers` and install it.\n\n- Or install directly from this repository:\n\n  ```text\n  /plugins install https://github.com/obra/superpowers\n  ```\n\n- Detailed docs: [docs/README.kimi.md](docs/README.kimi.md)\n\n### Op",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 3,
+    "fullName": "HKUDS/CLI-Anything",
+    "url": "https://github.com/HKUDS/CLI-Anything",
+    "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+    "language": "Python",
+    "stars": 69375,
+    "forks": 6517,
+    "starsToday": 617,
+    "api": {
+     "stars": 69375,
+     "forks": 6517,
+     "license": "Apache-2.0",
+     "createdAt": "2026-03-08T13:52:57Z",
+     "pushedAt": "2026-11-20T10:05:15Z",
+     "topics": [],
+     "homepage": "https://clianything.cc/",
+     "openIssues": 368,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<h1 align=\"center\"><img src=\"assets/icon.png\" alt=\"\" width=\"64\" style=\"vertical-align: middle;\">&nbsp; CLI-Anything: Making ALL Software Agent-Native</h1>\n\n<div align=\"center\">\n<a href=\"https://www.star-history.com/hkuds/cli-anything\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=HKUDS/CLI-Anything&amp;type=trending&amp;theme=dark\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://api.star-history.com/badge?repo=HKUDS/CLI-Anything&amp;type=trending\"><img alt=\"GitHub Trending Repository of the Day\" src=\"https://api.star-history.com/badge?repo=HKUDS/CLI-Anything&amp;type=trending\" height=\"55\"></picture></a>&#32;<a href=\"https://trendshift.io/repositories/22991\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/22991\" alt=\"HKUDS/CLI-Anything | Trendshift\" height=\"55\"></a>&#32;<a href=\"https://www.star-history.com/hkuds/cli-anything\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=HKUDS/CLI-Anything&amp;type=rank&amp;theme=dark\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://api.star-history.com/badge?repo=HKUDS/CLI-Anything&amp;type=rank\"><img alt=\"Star History Rank\" src=\"https://api.star-history.com/badge?repo=HKUDS/CLI-Anything&amp;type=rank\" height=\"55\"></picture></a>\n</div>\n\n<p align=\"center\">\n  <strong>Today's Software Serves Humans👨‍💻. Tomorrow's Users will be Agents🤖.<br>\nCLI-Anything: Bridging the Gap Between AI Agents and the World's Software</strong><br>\n</p>\n\n**🌐 [CLI-Hub](https://hkuds.github.io/CLI-Anything/)**: `pip install cli-anything-hub` then `cli-hub install <name>` — browse, install, and manage all community-built CLIs. Want to add your own? [Open a PR](https://github.com/HKUDS/CLI-Anything/blob/main/CONTRIBUTING.md) — the hub updates instantly.\n\n**🎬 [See Demos](#-real-world-demos)**: Watch AI agents use generated CLIs plus preview, live preview, and trajectory loops to produce real artifacts — CAD builds, 3D scenes, diagrams, gameplay, subtitles, and more.\n\n**🙋 [Become a Contributor, or Request a CLI]**: [Join us](https://github.com/HKUDS/CLI-Anything/issues/new?template=contributor-signup.yml)! Sign up to build a new CLI harness — once reviewed and merged, you'll gain access as one of our community contributors! Wish CLI-Anything supported a specific software or service? Submit a [wishlist request](https://github.com/HKUDS/CLI-Anything/issues/new?template=cli-wishlist.yml)!\n\n<p align=\"center\">\n  <a href=\"#-quick-start\"><img src=\"https://img.shields.io/badge/Quick_Start-5_min-blue?style=for-the-badge\" alt=\"Quick Start\"></a>\n  <a href=\"https://hkuds.github.io/CLI-Anything/\"><img src=\"https://img.shields.io/badge/CLI_Hub-Browse_%26_Install-ff69b4?style=for-the-badge\" alt=\"CLI Hub\"></a>\n  <a href=\"#-demonstrations\"><img src=\"https://img.shields.io/badge/Demos-18_Apps-green?style=for-the-badge\" alt=\"Demos\"></a>\n  <a href=\"#-test-results\"><img src=\"https://img.shields.io/badge/Tests-2%2C461_Passing-brightgreen?style=for-the-badge\" alt=\"Tests\"></a>\n  <a href=\"https://arxiv.org/abs/2606.03854\"><img src=\"https://img.shields.io/badge/Tech_Report-arXiv%3A2606.03854-b31b1b?style=for-the-badge\" alt=\"Tech Report\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-Apache_2.0-yellow?style=for-the-badge\" alt=\"License\"></a>\n</p>\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/python-≥3.10-blue?logo=python&logoColor=white\" alt=\"Python\">\n  <img src=\"https://img.shields.io/badge/click-≥8.0-green\" alt=\"Click\">\n  <img src=\"https://img.shields.io/badge/pytest-100%25_pass-brightgreen\" alt=\"Pytest\">\n  <img src=\"https://img.shields.io/badge/coverage-unit_%2B_e2e-orange\" alt=\"Coverage\">\n  <img src=\"https://img.shields.io/badge/output-JSON_%2B_Human-blueviolet\" alt=\"Output\">\n  <a href=\"https://github.com/HKUDS/.github/blob/main/profile/README.md\"><img src=\"https://img.shields.io/badge/Feishu-Group-E9DBFC?style=flat&logo=feishu&logoColor=white\" alt=\"Feishu\"></a>\n<a href=\"https://github.com/HKUDS/.github/blob/main/profile/README.md\"><img src=\"https://img.shields.io/badge/WeChat-Group-C5EAB4?style=flat&logo=wechat&logoColor=white\" alt=\"WeChat\"></a>\n</p>\n\n**One Command Line**: Make any software agent-ready for Pi, OpenClaw, nanobot, Cursor, Claude Code, etc.&nbsp;&nbsp;[**中文文档**](README_CN.md) | [**日本語ドキュメント**](README_JA.md) | [**Deutsch**](README_DE.md)\n\n<p align=\"center\">\n  <img src=\"assets/cli-typing.gif\" alt=\"CLI-Anything typing demo\" width=\"800\">\n</p>\n\n<p align=\"center\">\n  <img src=\"assets/teaser.png\" alt=\"CLI-Anything Teaser\" width=\"800\">\n</p>\n\n---\n\n## 📰 News\n\n> Thanks to all invaluable efforts from the community! More updates continuously on the way everyday..\n\n- **2026-05-30** 🧭 **Hermes skill** proposed (#320), adding a CLI-Anything orchestration skill with installer scripts and HARNESS fallback guidance. 🗺️ **ArcGIS Pro** was proposed for the public registry (#318) as a Windows/ArcPy CLI for cartography, geoprocessing, feature editing, and live-Pro MCP workflows.\n\n- **2026-05-27** 🔧 **CLI-Hub** registry date updates now handle `python -m pip` install commands (#312), improving package-date detection for registry automation.\n\n- **2026-05-23** 📝 **Obsidian Agent CLI** was proposed for the public registry (#307), bringing a PyPI-installed Obsidian automation CLI with persistent agent memory workflows and a pinned skill link.\n\n- **2026-05-21** 🔒 **Sketch CLI** token-file handling was hardened against path traversal and symlink escapes (#304).\n\n- **2026-05-20** 📓 **Joplin CLI** was proposed (#300) with notebooks, notes, to-dos, tags, attachments, search/sync, import/export, server/E2EE helpers, full docs, packaged skill docs, and a 134-test validation baseline.\n\n- **2026-05-20** 🎛️ **Rekordbox CLI** merged (#252) with guarded SQLCipher write paths, backup-required forced writes, smoke coverage, and root skill sync. 📚 **Calibre CLI** merged (#223) with library/search/metadata/conversion/export ",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 4,
+    "fullName": "jingyaogong/minimind",
+    "url": "https://github.com/jingyaogong/minimind",
+    "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+    "language": "Python",
+    "stars": 74244,
+    "forks": 9848,
+    "starsToday": 696,
+    "api": {
+     "stars": 74244,
+     "forks": 9848,
+     "license": "Apache-2.0",
+     "createdAt": "2024-07-27T04:34:12Z",
+     "pushedAt": "2026-11-26T08:55:11Z",
+     "topics": [
+      "artificial-intelligence",
+      "large-language-model"
+     ],
+     "homepage": "https://jingyaogong.github.io/minimind",
+     "openIssues": 80,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<div align=\"center\">\n\n![logo](./images/logo.png)\n\n</div>\n\n<div align=\"center\">\n\n![visitors](https://visitor-badge.laobi.icu/badge?page_id=jingyaogong/minimind)\n[![GitHub Repo stars](https://img.shields.io/github/stars/jingyaogong/minimind?style=social)](https://github.com/jingyaogong/minimind/stargazers)\n[![GitHub Code License](https://img.shields.io/github/license/jingyaogong/minimind)](LICENSE)\n[![GitHub last commit](https://img.shields.io/github/last-commit/jingyaogong/minimind)](https://github.com/jingyaogong/minimind/commits/master)\n[![GitHub pull request](https://img.shields.io/badge/PRs-welcome-blue)](https://github.com/jingyaogong/minimind/pulls)\n[![Collection](https://img.shields.io/badge/🤗-MiniMind%20%20Collection-blue)](https://huggingface.co/collections/jingyaogong/minimind-66caf8d999f5c7fa64f399e5)\n\n</div>\n\n<div align=\"center\">\n\n![GitHub Trend](https://trendshift.io/api/badge/repositories/12586)\n\n</div>\n\n<div align=\"center\">\n  <h3>\"大道至简\"</h3>\n</div>\n\n<div align=\"center\">\n\n中文 | [English](./README_en.md)\n\n</div>\n\n* 此开源项目旨在完全从 0 开始，仅用 3 块钱成本与 2 小时训练时间，即可训练出规模约为 64M 的超小语言模型 MiniMind。\n* MiniMind 系列极其轻量，主线最小版本体积约为 GPT-3 的 $\\frac{1}{2700}$，力求让普通个人 GPU 也能快速完成训练与复现。\n* 项目同时开源了大模型的极简结构与完整训练链路，覆盖 MoE、数据清洗、预训练（Pretrain）、监督微调（SFT）、LoRA、RLHF（DPO）、RLAIF（PPO / GRPO / CISPO）、Tool Use、Agentic RL、自适应思考与模型蒸馏等全过程代码。\n* MiniMind 同时拓展了视觉模态模型 [MiniMind-V](https://github.com/jingyaogong/minimind-v)、多模态 Omni 模型 [MiniMind-O](https://github.com/jingyaogong/minimind-o)、扩散语言模型（MiniMind-dLM）、线性模型（MiniMind-Linear），详见 [Discussion](https://github.com/jingyaogong/minimind/discussions)。\n* 项目所有核心算法代码均从 0 使用 PyTorch 原生实现，不依赖第三方库提供的高层抽象接口。\n* 这不仅是一个大语言模型全阶段开源复现项目，也是一套面向 LLM 入门与实践的教程。\n* 希望此项目能为更多人提供一个可复现、可理解、可扩展的起点，一起感受创造的乐趣，并推动更广泛 AI 社区的进步。\n\n> 注：本项目基于 Apache 2.0 协议开源，完全免费。“2 小时” 指 SFT 阶段在单张 NVIDIA 3090 上跑完 `1 epoch` 的实测耗时，“3 块钱” 指对应时段的 GPU 租用成本。\n\n---\n\n<div align=\"center\">\n\n![minimind-3](./images/minimind-3.gif)\n\n[🔗 在线体验](https://www.modelscope.cn/studios/gongjy/MiniMind) | [🔗 视频介绍](https://www.bilibili.com/video/BV12dHPeqE72)\n\n\n<div align=\"center\">\n  <table>\n    <tr>\n      <td align=\"center\">\n        <a href=\"https://huggingface.co/collections/jingyaogong/minimind\" style=\"text-decoration: none;\">\n          <img src=\"./images/with_huggingface.png\" alt=\"Hugging Face Logo\" style=\"vertical-align: middle; width: auto; max-width: 100%;\" />\n        </a>\n      </td>\n      <td align=\"center\">\n        <a href=\"https://www.modelscope.cn/profile/gongjy\" style=\"text-decoration: none;\">\n          <img src=\"./images/with_modelscope.png\" alt=\"ModelScope Logo\" style=\"vertical-align: middle; width: auto; max-width: 100%;\" />\n        </a>\n      </td>\n    </tr>\n  </table>\n</div>\n\n\n</div>\n\n---\n\n## ❤️ 赞助\n\n<div align=\"center\">\n\n<table>\n  <tr>\n    <td align=\"center\" width=\"76\">\n      <a href=\"https://www.infistar.cc/register?aff=VCHAAHCH&ref_source=link\">\n        <img src=\"https://infistar.cc/logo.png\" width=\"48\" alt=\"无限星河AI\" />\n      </a>\n    </td>\n    <td>\n      <b>MiniMind × <a href=\"https://www.infistar.cc/register?aff=VCHAAHCH&ref_source=link\">Infistar.cc</a></b>：Claude、GPT、Gemini、DeepSeek等200+模型一个Key搞定，低至官方0.1折（省99%），100%官方纯血可验真，千条线路自动切换。通过<a href=\"https://www.infistar.cc/register?aff=VCHAAHCH&ref_source=link\"><b>专属链接</b></a>注册即送¥5。\n    </td>\n  </tr>\n</table>\n\n</div>\n\n<details>\n<summary>关于赞助与合作</summary>\n<br>\n\nMiniMind 以 Apache 2.0 协议完全开源、永久免费。赞助完全自愿，不换取任何特权，也不影响项目使用。感谢每一位支持者，让这个业余时间维护的项目得以持续。\n\n赞助方式包括按月占位，或直接赞助 GPU 服务器（算力可能用于项目相关或不相关的研究性探索）。\n\n如有意向，欢迎通过 [邮件](mailto:gongjy.cs@foxmail.com) 联系。\n\n</details>\n\n---\n\n# 📌 项目介绍\n\n大语言模型（Large Language Model, LLM）的出现，引发了全球范围内对 AI 的空前关注。无论是 ChatGPT、DeepSeek 还是 Qwen，都以惊艳的效果让人真切感受到这场技术浪潮的冲击力。然而，动辄数百亿参数的模型规模，使得它们对个人设备而言不仅难以训练，甚至连部署都显得遥不可及。打开大模型的“黑盒子”，真正去理解其内部运作机制，本应是一件令人心潮澎湃的事。遗憾的是，绝大多数探索最终都止步于使用 LoRA 等技术对现有大模型做少量微调，学习一些新指令或特定任务。这更像是在教牛顿如何使用 21 世纪的智能手机——虽然有趣，却偏离了理解物理本质的初衷。\n\n与此同时，第三方的大模型框架与工具库，如 `transformers` / `trl` / `peft` 等，往往只暴露出高度抽象的接口。只需短短十几行代码，就可以完成“加载模型 + 加载数据集 + 推理 + 强化学习”的全流程训练。这种高效封装固然便利，却也在一定程度上把开发者与底层实现隔离开来，削弱了深入理解 LLM 核心代码的机会。我认为 “用乐高自己拼出一架飞机，远比坐在头等舱里飞行更让人兴奋”，然而更现实的问题是，互联网上充斥着大量付费课程和营销内容，用漏洞百出、一知半解的讲解包装所谓的 AI 教程。正因如此，本项目的初衷就是尽可能降低 LLM 的学习门槛，让每个人都能从理解每一行代码开始，从 0 开始亲手训练一个极小的语言模型。是的，从**零开始训练**，而不是仅仅停留在**推理**层面。最低只需不到 3 块钱的服务器成本，就能亲身体验从 0 到 1 构建一个语言模型的全过程。\n\n😊 一起感受创造的乐趣吧！\n\n---\n\n#### 🎉 本项目包含以下内容\n\n- 提供完整的 MiniMind-LLM 结构代码（Dense + MoE），当前主线结构对齐 `Qwen3 / Qwen3-MoE` 生态。\n- 提供 Tokenizer 与分词器训练代码，支持 `<tool_call>`、`<tool_response>`、`<think>` 等模板标记。\n- 覆盖 Pretrain、SFT、LoRA、RLHF-DPO、RLAIF（PPO / GRPO / CISPO）、Tool Use、Agentic RL、自适应思考与模型蒸馏等完整训练流程。\n- 提供全阶段开源数据，覆盖收集、蒸馏、清洗与去重后的高质量数据集。\n- 关键训练算法与核心模块均从 0 实现，不依赖第三方框架封装。\n- 兼容 `transformers`、`trl`、`peft` 等主流框架，以及 `llama.cpp`、`vllm`、`ollama` 等常用推理引擎与 `Llama-Factory` 等训练框架。\n- 支持单机单卡与单机多卡（DDP、DeepSpeed）训练，支持 wandb / swanlab 可视化与动态启停训练。\n- 支持在 C-Eval、C-MMLU、OpenBookQA 等第三方测评集上进行评测，并支持通过 YaRN 实现 RoPE 长文本外推。\n- 提供兼容 OpenAI API 协议的极简服务端，便于接入 FastGPT、Open-WebUI 等第三方 Chat UI，并支持 `reasoning_content`、`tool_calls`、`open_thinking`。\n- 提供基于 Streamlit 的极简聊天 WebUI，支持思考展示、工具选择与多轮 Tool Call。\n- 包含实验性拓展：离散扩散语言模型（[dLM](https://github.com/jingyaogong/minimind/discussions/618)）与线性注意力模型（[Linear Attention](https://github.com/jingyaogong/minimind/discussions/704)），均可基于主线 AR 模型进行续训。\n\n#### 🎉 已发布模型列表\n\n| 模型 | 参数量 | Release |\n|------|--------|---------|\n| minimind-3 | 64M | 2026.04.01 |\n| minimind-3-moe | 198M-A64M | 2026.04.01 |\n| minimind2-small | 26M | 2025.04.26 |\n| minimind2-moe | 145M | 2025.04.26 |\n| minimind2 | 104M | 2025.04.26 |\n| minimind-v1-small | 26M | 2024.08.28 |\n| minimind-v1-moe | 4×26M | 2024.09.17 |\n| minimind-v1 | 108M | 2024.09.01 |\n\n\n---\n\n#### 📝 更新日志\n\n<details> \n<summary> <b>🔥 2026-04-01</b> </summary>\n\n - 发布 `minimind-3` / `minimind-3-moe`：结构、Tokenizer、训练链路、推理接口与默认配置全面更新\n- 结构主线对齐 `Qwen3 / Qwen3-MoE` 生态：Dense 约 `64M`，MoE 约 `198M-A64M`，并移除了 shared expert 设计\n- 默认训练数据切换为 `pretrain_t2t(_mini).jsonl`、`sft_t2t(_mini).jsonl`、`rlaif.jsonl`、`agent_rl.jsonl` 与 `agent_rl_math.jsonl`\n- 移除独立 `train_reason.py`；思考能力统一由 `chat_template + <think>` 与 `open_thinking` 自适应开关控制\n- `tool",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 5,
+    "fullName": "cursor/plugins",
+    "url": "https://github.com/cursor/plugins",
+    "description": "Cursor plugin specification and official plugins",
+    "language": "TypeScript",
+    "stars": 20826,
+    "forks": 2476,
+    "starsToday": 231,
+    "api": {
+     "stars": 20827,
+     "forks": 2476,
+     "license": null,
+     "createdAt": "2026-01-23T01:57:42Z",
+     "pushedAt": "2026-12-01T20:49:30Z",
+     "topics": [],
+     "homepage": null,
+     "openIssues": 736,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "# Cursor plugins\n\nOfficial Cursor plugins for popular developer tools, frameworks, and SaaS products. Each plugin is a standalone directory at the repository root with its own `.cursor-plugin/plugin.json` manifest.\n\n## Plugins\n\n| `name` | Plugin | Author | Category | `description` (from marketplace) |\n|:-------|:-------|:-------|:---------|:-------------------------------------|\n| `teaching` | [Teaching](teaching/) | Cursor | Utilities | Skill mapping, practice plans, and learning retrospectives. |\n| `continual-learning` | [Continual Learning](continual-learning/) | Eric Zakariasson | Developer Tools | Incremental transcript-driven memory updates for AGENTS.md using high-signal bullet points only. |\n| `cursor-team-kit` | [Cursor Team Kit](cursor-team-kit/) | Eric Zakariasson | Developer Tools | Internal team workflows for CI, code review, shipping, local automation, and verification. |\n| `thermos` | [Thermos](thermos/) | Cursor | Developer Tools | Thermo-nuclear branch review: deep security/correctness audits, harsh code-quality rubrics, parallel subagents, thermos orchestration, and optional merge-ready PR flows. |\n| `create-plugin` | [Create Plugin](create-plugin/) | Cursor | Developer Tools | Scaffold and validate new agent plugins. |\n| `ralph-loop` | [Ralph Loop](ralph-loop/) | Cursor | Developer Tools | Iterative self-referential AI loops using the Ralph Wiggum technique. |\n| `agent-compatibility` | [Agent Compatibility](agent-compatibility/) | Cursor | Developer Tools | CLI-backed repo compatibility scans plus agents that audit startup, validation, and docs against reality. |\n| `cli-for-agent` | [CLI for Agents](cli-for-agent/) | Eric Zakariasson | Developer Tools | Patterns for designing CLIs that coding agents can run reliably: flags, help with examples, pipelines, errors, idempotency, dry-run. |\n| `pr-review-canvas` | [PR Review Canvas](pr-review-canvas/) | Cursor | Developer Tools | Render PR diffs as review canvases grouped by importance. |\n| `docs-canvas` | [Docs Canvas](docs-canvas/) | Cursor | Developer Tools | Render documentation as a navigable canvas. |\n| `cursor-sdk` | [Cursor SDK](cursor-sdk/) | Cursor | Developer Tools | Build apps, scripts, and automations with the TypeScript SDK. |\n| `origin-apps` | [Origin Apps](origin-apps/) | Cursor | Developer Tools | Skills for building on the Cursor Origin API. Fetch the live spec first, then follow the Origin rules for credentials, scopes, webhooks, paging, and errors. Includes a skill that plans the port of an existing GitHub App. |\n| `orchestrate` | [Orchestrate](orchestrate/) | Cursor | Developer Tools | Fan large tasks out across parallel cloud agents with planners, workers, verifiers, and structured handoffs. |\n| `pstack` | [pstack](pstack/) | Lauren Tan | Developer Tools | if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence. |\n| `dyl-stack` | [dyl-stack](dyl-stack/) | Dylan Gattey | Developer Tools | Dylan's agent style on top of pstack: root causes over symptom patches, The Algorithm before design, terse verified delivery, a PR review that fits in a paste, and Figma-to-UI with a visual judge. |\n| `advisor` | [Advisor](advisor/) | Cursor | Developer Tools | Consult a stronger model before major decisions, when stuck, and before declaring done. |\n| `grok-voice` | [Grok Voice](grok-voice/) | Eric Zakariasson | Developer Tools | Add Grok voice to an app: realtime speech-to-speech, speech-to-text dictation, text-to-speech read-aloud, and a log-driven fix loop for voice sessions. |\n| `gmail` | [Gmail](third_party/gmail/) | Cursor | Productivity | Search, read, draft, and manage email. |\n| `google-drive` | [Google Drive](third_party/google-drive/) | Cursor | Productivity | Search, read, create, and share files. |\n| `google-calendar` | [Google Calendar](third_party/google-calendar/) | Cursor | Productivity | Search events and schedule meetings. |\n| `google-docs` | [Google Docs](third_party/google-docs/) | Cursor | Productivity | Read, create, and edit documents. |\n| `google-sheets` | [Google Sheets](third_party/google-sheets/) | Cursor | Productivity | Read, write, and append spreadsheet data. |\n| `google-slides` | [Google Slides](third_party/google-slides/) | Cursor | Productivity | Create, edit, and render presentations. |\n| `google-ads` | [Google Ads](third_party/google-ads/) | Cursor | Integrations | Report on campaigns, research keywords, and make previewed changes. |\n| `google-analytics` | [Google Analytics](third_party/google-analytics/) | Cursor | Integrations | Run GA4 reports and manage property configuration. |\n| `google-search-console` | [Google Search Console](third_party/google-search-console/) | Cursor | Integrations | Query search performance, inspect URLs, and manage sitemaps. |\n| `gong` | [Gong](third_party/gong/) | Cursor | Integrations | Pull account summaries, deal insights, and call briefs. |\n| `salesforce` | [Salesforce](third_party/salesforce/) | Cursor | Integrations | Query, create, and update records in your org. |\n| `salesforce-headless-360` | [Salesforce (Headless 360, Beta)](third_party/salesforce-headless-360/) | Cursor | Integrations | Manage records, users, and org setup across Salesforce. |\n| `playwright` | [Playwright](third_party/playwright/) | Cursor | Integrations | Navigate, click, screenshot, and test in a real browser. |\n| `github` | [GitHub](third_party/github/) | Cursor | Integrations | Manage repos, issues, pull requests, and Actions. |\n| `ashby` | [Ashby](third_party/ashby/) | Cursor | Integrations | Search candidates, prep interviews, and manage pipeline tasks. |\n| `hubspot` | [HubSpot](third_party/hubspot/) | Cursor | Integrations | Search and update contacts, companies, deals, and tickets. |\n| `intercom` | [Intercom](third_party/intercom/) | Cursor | Integrations | Search conversations, contacts, and Help Center articles. |\n| `zoom` | [Zoom](third_party/zoom/) | Cursor | Integrat",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 6,
+    "fullName": "firecrawl/firecrawl",
+    "url": "https://github.com/firecrawl/firecrawl",
+    "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+    "language": "TypeScript",
+    "stars": 214431,
+    "forks": 11422,
+    "starsToday": 814,
+    "api": {
+     "stars": 214431,
+     "forks": 11422,
+     "license": "AGPL-3.0",
+     "createdAt": "2024-04-15T21:02:29Z",
+     "pushedAt": "2026-12-01T21:19:08Z",
+     "topics": [
+      "ai",
+      "ai-agents",
+      "ai-crawler",
+      "ai-scraping",
+      "ai-search",
+      "crawler",
+      "data-extraction",
+      "html-to-markdown",
+      "llm",
+      "markdown",
+      "scraper",
+      "scraping",
+      "web-crawler",
+      "web-data",
+      "web-data-extraction",
+      "web-scraper",
+      "web-scraping",
+      "web-search",
+      "webscraping"
+     ],
+     "homepage": "https://firecrawl.dev",
+     "openIssues": 858,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<h3 align=\"center\">\n  <a name=\"readme-top\"></a>\n  <img\n    src=\"https://raw.githubusercontent.com/firecrawl/firecrawl/main/img/firecrawl_logo.png\"\n    height=\"200\"\n  >\n</h3>\n\n<div align=\"center\">\n  <a href=\"https://github.com/firecrawl/firecrawl/blob/main/LICENSE\">\n    <img src=\"https://img.shields.io/github/license/firecrawl/firecrawl\" alt=\"License\">\n  </a>\n  <a href=\"https://pepy.tech/project/firecrawl-py\">\n    <img src=\"https://static.pepy.tech/badge/firecrawl-py\" alt=\"Downloads\">\n  </a>\n  <a href=\"https://GitHub.com/firecrawl/firecrawl/graphs/contributors\">\n    <img src=\"https://img.shields.io/github/contributors/firecrawl/firecrawl.svg\" alt=\"GitHub Contributors\">\n  </a>\n  <a href=\"https://firecrawl.dev\">\n    <img src=\"https://img.shields.io/badge/Visit-firecrawl.dev-orange\" alt=\"Visit firecrawl.dev\">\n  </a>\n</div>\n\n<div>\n  <p align=\"center\">\n    <a href=\"https://twitter.com/firecrawl\">\n      <img src=\"https://img.shields.io/badge/Follow%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white\" alt=\"Follow on X\" />\n    </a>\n    <a href=\"https://www.linkedin.com/company/104100957\">\n      <img src=\"https://img.shields.io/badge/Follow%20on%20LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white\" alt=\"Follow on LinkedIn\" />\n    </a>\n    <a href=\"https://discord.gg/firecrawl\">\n      <img src=\"https://img.shields.io/badge/Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white\" alt=\"Join our Discord\" />\n    </a>\n  </p>\n</div>\n\n---\n\n# **🔥 Firecrawl**\n\n**Knowledge infrastructure to make your agents smarter.**\n\nFirecrawl connects your agents to the web, and to [Alexandria](#alexandria), our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one key, and it works in the tools your agents already use.\n\nYou can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three.\n\n- **[Firecrawl Local](#firecrawl-local).** One binary on your own machine. Clean Markdown, an MCP server for your agent, and the Firecrawl API on localhost.\n- **[Firecrawl Cloud](#firecrawl-cloud).** Everything Local does, at scale, with nothing to run. Cloud adds search and [Alexandria](https://alexandria.firecrawl.dev).\n- **[Self-hosting](#self-hosting).** Deploy the full Firecrawl server from `apps/api` on your own infrastructure.\n\nTry it now, with no signup or API key:\n\n```bash\nnpx -y firecrawl-cli@latest scrape https://firecrawl.dev\n```\n\n_Pst. Hey, you, join our stargazers :)_\n\n<a href=\"https://github.com/firecrawl/firecrawl\">\n  <img src=\"https://img.shields.io/github/stars/firecrawl/firecrawl.svg?style=social&label=Star&maxAge=2592000\" alt=\"GitHub stars\">\n</a>\n\n---\n\n## Firecrawl Cloud\n\nFirecrawl Cloud runs everything Firecrawl Local does at scale, with no browser or machine of your own to look after. It also adds search, [Alexandria](#alexandria), Interact and Agent, all through a single API.\n\n- **Works on the real web.** Handles JavaScript-heavy pages and dynamic apps.\n- **Fast.** Built for real-time AI agents.\n- **From the source.** With [Alexandria](#alexandria), your agent calls data providers for company filings, court records, research papers and more.\n- **Clean Markdown or structured data.** Plus screenshots and more, so your AI agents spend fewer tokens.\n\n[Firecrawl Keyless](https://www.firecrawl.dev/blog/firecrawl-keyless-launch) gives you 1,000 free credits a month with no API key or signup across MCP, the CLI and the API. For an API key, sign up at [firecrawl.dev](https://firecrawl.dev) and try it in the [playground](https://firecrawl.dev/playground).\n\n### Search\n\nSearch the web and get full content from results.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nsearch_result = app.search(\"firecrawl\", limit=5)\n```\n\n<details>\n<summary><b>Node.js / cURL / CLI</b></summary>\n\n**Node.js**\n```javascript\nimport { Firecrawl } from 'firecrawl';\n\nconst app = new Firecrawl({apiKey: \"fc-YOUR_API_KEY\"});\n\napp.search(\"firecrawl\", { limit: 5 })\n```\n\n**cURL**\n```bash\ncurl -X POST 'https://api.firecrawl.dev/v2/search' \\\n-H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n-H 'Content-Type: application/json' \\\n-d '{\n  \"query\": \"firecrawl\",\n  \"limit\": 5\n}'\n```\n\n**CLI**\n```bash\nfirecrawl search \"firecrawl\" --limit 5\n```\n</details>\n\n```json\n[\n  {\n    \"url\": \"https://firecrawl.dev\",\n    \"title\": \"Firecrawl\",\n    \"markdown\": \"Turn websites into...\"\n  },\n  {\n    \"url\": \"https://docs.firecrawl.dev\",\n    \"title\": \"Firecrawl Docs\",\n    \"markdown\": \"# Getting Started...\"\n  }\n]\n```\n\n### Scrape\n\nGet clean Markdown, structured JSON, screenshots and more from any page.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nresult = app.scrape('firecrawl.dev')\n```\n\n<details>\n<summary><b>Node.js / cURL / CLI</b></summary>\n\n**Node.js**\n```javascript\nimport { Firecrawl } from 'firecrawl';\n\nconst app = new Firecrawl({ apiKey: \"fc-YOUR_API_KEY\" });\n\napp.scrape('firecrawl.dev')\n```\n\n**cURL**\n```bash\ncurl -X POST 'https://api.firecrawl.dev/v2/scrape' \\\n-H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n-H 'Content-Type: application/json' \\\n-d '{\n  \"url\": \"firecrawl.dev\"\n}'\n```\n\n**CLI**\n```bash\nfirecrawl scrape https://firecrawl.dev\nfirecrawl https://firecrawl.dev --only-main-content\n```\n</details>\n\n```\n# Firecrawl\n\nFirecrawl helps AI agents search, scrape, and interact with the web.\n\n## Features\n- Search: Find information across the web\n- Scrape: Clean data from any page\n- Interact: Click, navigate, and operate pages\n- Agent: Autonomous data gathering\n```\n\n### Interact\n\nScrape a page, then interact with it using AI prompts or code.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nresult = app.scrape(\"https://amazon.com\")\nscrape_id = result.metadata.scrape_id\n\nap",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 7,
+    "fullName": "nginx/nginx",
+    "url": "https://github.com/nginx/nginx",
+    "description": "The official NGINX Open Source repository.",
+    "language": "C",
+    "stars": 34131,
+    "forks": 8685,
+    "starsToday": 145,
+    "api": {
+     "stars": 34131,
+     "forks": 8685,
+     "license": "BSD-2-Clause",
+     "createdAt": "2015-06-23T10:26:27Z",
+     "pushedAt": "2026-11-27T15:22:15Z",
+     "topics": [
+      "content-cache",
+      "http",
+      "http2",
+      "http3",
+      "https",
+      "load-balancer",
+      "mail-proxy-server",
+      "nginx",
+      "quic",
+      "reverse-proxy",
+      "security",
+      "tcp-proxy-server",
+      "tls",
+      "udp-proxy-server",
+      "web-server"
+     ],
+     "homepage": "https://nginx.org/",
+     "openIssues": 511,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.com/user-attachments/assets/9335b488-ffcc-4157-8364-2370a0b70ad0\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.com/user-attachments/assets/3a7eeb08-1133-47f5-859c-fad4f5a6a013\">\n  <img alt=\"NGINX Banner\">\n</picture>\n\n[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)\n[![Community Forum](https://img.shields.io/badge/community-forum-009639?logo=discourse&link=https%3A%2F%2Fcommunity.nginx.org)](https://community.nginx.org)\n[![License](https://img.shields.io/badge/License-BSD%202--Clause-blue.svg)](/LICENSE)\n[![Code of Conduct](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](/CODE_OF_CONDUCT.md)\n\nNGINX (pronounced \"engine x\" or \"en-jin-eks\") is the world's most popular Web Server, high performance Load Balancer, Reverse Proxy, API Gateway and Content Cache.\n\nNGINX is free and open source software, distributed under the terms of a simplified [2-clause BSD-like license](LICENSE).\n\nEnterprise distributions, commercial support and training are available from [F5, Inc](https://www.f5.com/products/nginx).\n\n> [!IMPORTANT]\n> The goal of this README is to provide a basic, structured introduction to NGINX for novice users. Please refer to the [full NGINX documentation](https://nginx.org/en/docs/) for detailed information on [installing](https://nginx.org/en/docs/install.html), [building](https://nginx.org/en/docs/configure.html), [configuring](https://nginx.org/en/docs/dirindex.html), [debugging](https://nginx.org/en/docs/debugging_log.html), and more. These documentation pages also contain a more detailed [Beginners Guide](https://nginx.org/en/docs/beginners_guide.html), How-Tos, [Development guide](https://nginx.org/en/docs/dev/development_guide.html), and a complete module and [directive reference](https://nginx.org/en/docs/dirindex.html).\n\n# Table of contents\n- [How it works](#how-it-works)\n  - [Modules](#modules)\n  - [Configurations](#configurations)\n  - [Runtime](#runtime)\n- [Downloading and installing](#downloading-and-installing)\n  - [Stable and Mainline binaries](#stable-and-mainline-binaries)\n  - [Linux binary installation process](#linux-binary-installation-process)\n  - [FreeBSD installation process](#freebsd-installation-process)\n  - [Windows executables](#windows-executables)\n  - [Dynamic modules](#dynamic-modules)\n- [Getting started with NGINX](#getting-started-with-nginx)\n  - [Installing SSL certificates and enabling TLS encryption](#installing-ssl-certificates-and-enabling-tls-encryption)\n  - [Load Balancing](#load-balancing)\n  - [Rate limiting](#rate-limiting)\n  - [Content caching](#content-caching)\n- [Building from source](#building-from-source)\n  - [Installing dependencies](#installing-dependencies)\n  - [Cloning the NGINX GitHub repository](#cloning-the-nginx-github-repository)\n  - [Configuring the build](#configuring-the-build)\n  - [Compiling](#compiling)\n  - [Location of binary and installation](#location-of-binary-and-installation)\n  - [Running and testing the installed binary](#running-and-testing-the-installed-binary)\n- [Asking questions and reporting issues](#asking-questions-and-reporting-issues)\n- [Contributing code](#contributing-code)\n- [Additional help and resources](#additional-help-and-resources)\n- [Changelog](#changelog)\n- [License](#license)\n\n# How it works\nNGINX is installed software with binary packages available for all major operating systems and Linux distributions. See [Tested OS and Platforms](https://nginx.org/en/#tested_os_and_platforms) for a full list of compatible systems.\n\n> [!IMPORTANT]\n> While nearly all popular Linux-based operating systems are distributed with a community version of nginx, we highly advise installation and usage of official [packages](https://nginx.org/en/linux_packages.html) or sources from this repository. Doing so ensures that you're using the most recent release or source code, including the latest feature-set, fixes and security patches.\n\n## Modules\nNGINX is comprised of individual modules, each extending core functionality by providing additional, configurable features. See \"Modules reference\" at the bottom of [nginx documentation](https://nginx.org/en/docs/) for a complete list of official modules.\n\nNGINX modules can be built and distributed as static or dynamic modules. Static modules are defined at build-time, compiled, and distributed in the resulting binaries. See [Dynamic Modules](#dynamic-modules) for more information on how they work, as well as, how to obtain, install, and configure them.\n\n> [!TIP]\n> You can issue the following command to see which static modules your NGINX binaries were built with:\n```bash\nnginx -V\n```\n> See [Configuring the build](#configuring-the-build) for information on how to include specific Static modules into your nginx build.\n\n## Configurations\nNGINX is highly flexible and configurable. Provisioning the software is achieved via text-based config file(s) accepting parameters called \"[Directives](https://nginx.org/en/docs/dirindex.html)\". See [Configuration File's Structure](https://nginx.org/en/docs/beginners_guide.html#conf_structure) for a comprehensive description of how NGINX configuration files work.\n\n> [!NOTE]\n> The set of directives available to your distribution of NGINX is dependent on which [modules](#modules) have been made available to it.\n\n## Runtime\nRather than running in a single, monolithic process, NGINX is architected to scale beyond Operating System process limitations by operating as a collection of processes. They include:\n- A \"master\" process that maintains worker processes, as well as, reads and evaluates configuration files.\n- One or more \"worker\" processes that process data (eg. HTTP requests).\n\nThe number of [worker processes](https://nginx.org/en/docs/ngx_core_module.html#worker_processes) is def",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 8,
+    "fullName": "openvinotoolkit/openvino",
+    "url": "https://github.com/openvinotoolkit/openvino",
+    "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+    "language": "C++",
+    "stars": 13453,
+    "forks": 4019,
+    "starsToday": 165,
+    "api": {
+     "stars": 13453,
+     "forks": 4019,
+     "license": "Apache-2.0",
+     "createdAt": "2018-10-15T10:54:40Z",
+     "pushedAt": "2026-12-01T21:39:40Z",
+     "topics": [
+      "ai",
+      "computer-vision",
+      "deep-learning",
+      "deploy-ai",
+      "diffusion-models",
+      "generative-ai",
+      "good-first-issue",
+      "inference",
+      "llm-inference",
+      "natural-language-processing",
+      "nlp",
+      "openvino",
+      "optimize-ai",
+      "performance-boost",
+      "recommendation-system",
+      "speech-recognition",
+      "stable-diffusion",
+      "transformers",
+      "yolo"
+     ],
+     "homepage": "https://docs.openvino.ai",
+     "openIssues": 1277,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<div align=\"center\">\n<img src=\"https://storage.openvinotoolkit.org/assets/branding/openvino-logo-transparent-white-outline.svg\" width=\"400px\" alt=\"OpenVINO\">\n\n<h3 align=\"center\">\nOpen-source software toolkit for optimizing and deploying deep learning models.\n</h3>\n\n<p align=\"center\">\n <a href=\"https://docs.openvino.ai/2026/index.html\"><b>Documentation</b></a> • <a href=\"https://blog.openvino.ai\"><b>Blog</b></a> • <a href=\"https://docs.openvino.ai/2026/about-openvino/key-features.html\"><b>Key Features</b></a> • <a href=\"https://docs.openvino.ai/2026/get-started/learn-openvino.html\"><b>Tutorials</b></a> • <a href=\"https://docs.openvino.ai/2026/about-openvino/openvino-ecosystem/openvino-integrations.html\"><b>Integrations</b></a> • <a href=\"https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/model-hub.html\"><b>Benchmarks</b></a> • <a href=\"https://github.com/openvinotoolkit/openvino.genai\"><b>Generative AI</b></a>\n</p>\n\n[![PyPI Status](https://badge.fury.io/py/openvino.svg)](https://badge.fury.io/py/openvino)\n[![NPM](https://img.shields.io/npm/v/openvino-node)](https://www.npmjs.com/package/openvino-node)\n[![Anaconda Status](https://anaconda.org/conda-forge/openvino/badges/version.svg)](https://anaconda.org/conda-forge/openvino)\n[![brew Status](https://img.shields.io/homebrew/v/openvino)](https://formulae.brew.sh/formula/openvino)\n\n[![PyPI Downloads](https://static.pepy.tech/badge/openvino)](https://pepy.tech/project/openvino)\n[![Anaconda Downloads](https://anaconda.org/conda-forge/libopenvino/badges/downloads.svg)](https://anaconda.org/conda-forge/openvino/files)\n[![brew Downloads](https://img.shields.io/homebrew/installs/dy/openvino)](https://formulae.brew.sh/formula/openvino)\n </div>\n\n\n- **Inference Optimization**: Boost deep learning performance in computer vision, automatic speech recognition, generative AI, natural language processing with large and small language models, and many other common tasks.\n- **Flexible Model Support**: Use models trained with popular frameworks such as PyTorch, TensorFlow, ONNX, Keras, PaddlePaddle, and JAX/Flax. Directly integrate models built with transformers and diffusers from the Hugging Face Hub using Optimum Intel. Convert and deploy models without original frameworks.\n- **Broad Platform Compatibility**: Reduce resource demands and efficiently deploy on a range of platforms from edge to cloud. OpenVINO™ supports inference on CPU (x86, ARM), GPU (Intel integrated & discrete GPU) and AI accelerators (Intel NPU).\n- **Community and Ecosystem**: Join an active community contributing to the enhancement of deep learning performance across various domains.\n\nCheck out the [OpenVINO Cheat Sheet](https://docs.openvino.ai/2026/_static/download/OpenVINO_Quick_Start_Guide.pdf) and [Key Features](https://docs.openvino.ai/2026/about-openvino/key-features.html) for a quick reference.\n\n\n## Installation\n\n[Get your preferred distribution of OpenVINO](https://docs.openvino.ai/2026/get-started/install-openvino.html) or use this command for quick installation:\n\n```sh\npip install -U openvino\n```\n\n### Verify Installation\n\nAfter installation, you can verify OpenVINO is installed correctly by running:\n\n```python\nimport openvino as ov\nprint(ov.__version__)\n```\n\nCheck [system requirements](https://docs.openvino.ai/2026/about-openvino/release-notes-openvino/system-requirements.html) and [supported devices](https://docs.openvino.ai/2026/documentation/compatibility-and-support/supported-devices.html) for detailed information.\n\n## Tutorials and Examples\n\n[OpenVINO Quickstart example](https://docs.openvino.ai/2026/get-started.html) will walk you through the basics of deploying your first model.\n\nLearn how to optimize and deploy popular models with the [OpenVINO Notebooks](https://github.com/openvinotoolkit/openvino_notebooks) 📚:\n- [Create an LLM-powered Chatbot using OpenVINO](https://github.com/openvinotoolkit/openvino_notebooks/blob/latest/notebooks/llm-chatbot/llm-chatbot-generate-api.ipynb)\n- [YOLOv11 Optimization](https://github.com/openvinotoolkit/openvino_notebooks/blob/latest/notebooks/yolov11-optimization/yolov11-object-detection.ipynb)\n- [Text-to-Image Generation](https://github.com/openvinotoolkit/openvino_notebooks/blob/latest/notebooks/text-to-image-genai/text-to-image-genai.ipynb)\n- [Multimodal assistant with LLaVa and OpenVINO](https://github.com/openvinotoolkit/openvino_notebooks/blob/latest/notebooks/llava-multimodal-chatbot/llava-multimodal-chatbot-genai.ipynb)\n- [Automatic speech recognition using Whisper and OpenVINO](https://github.com/openvinotoolkit/openvino_notebooks/blob/latest/notebooks/whisper-asr-genai/whisper-asr-genai.ipynb)\n\nDiscover more examples in the [OpenVINO Samples (Python & C++)](https://docs.openvino.ai/2026/get-started/learn-openvino/openvino-samples.html) and [Notebooks (Python)](https://docs.openvino.ai/2026/get-started/learn-openvino/interactive-tutorials-python.html).\n\nHere are easy-to-follow code examples demonstrating how to run PyTorch and TensorFlow model inference using OpenVINO:\n\n**PyTorch Model**\n\n```python\nimport openvino as ov\nimport torch\nimport torchvision\n\n# load PyTorch model into memory\nmodel = torch.hub.load(\"pytorch/vision\", \"shufflenet_v2_x1_0\", weights=\"DEFAULT\")\n\n# convert the model into OpenVINO model\nexample = torch.randn(1, 3, 224, 224)\nov_model = ov.convert_model(model, example_input=(example,))\n\n# compile the model for CPU device\ncore = ov.Core()\ncompiled_model = core.compile_model(ov_model, 'CPU')\n\n# infer the model on random data\noutput = compiled_model({0: example.numpy()})\n```\n\n**TensorFlow Model**\n\n```python\nimport numpy as np\nimport openvino as ov\nimport tensorflow as tf\n\n# load TensorFlow model into memory\nmodel = tf.keras.applications.MobileNetV2(weights='imagenet')\n\n# convert the model into OpenVINO model\nov_model = ov.convert_model(model)\n\n# compile the model for CPU device\ncore = ov.Core()\ncompiled_model = core.compile_model(ov_model, 'CPU')\n\n# infer the model on random data\ndata = np",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 9,
+    "fullName": "cathrynlavery/diagram-design",
+    "url": "https://github.com/cathrynlavery/diagram-design",
+    "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+    "language": "HTML",
+    "stars": 77108,
+    "forks": 5377,
+    "starsToday": 893,
+    "api": {
+     "stars": 77108,
+     "forks": 5377,
+     "license": "MIT",
+     "createdAt": "2026-04-16T18:01:16Z",
+     "pushedAt": "2026-12-01T21:16:38Z",
+     "topics": [
+      "agent-skills",
+      "claude-code",
+      "codex",
+      "data-visualization",
+      "diagrams",
+      "drawio",
+      "mermaid",
+      "svg"
+     ],
+     "homepage": "https://diagramdesign.dev",
+     "openIssues": 34,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<div align=\"center\">\n\n<h1>\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/hero/hero-dark.webp\">\n    <img alt=\"Diagram Design. Editorial diagrams your designer won't hate.\" src=\"docs/hero/hero-light.webp\">\n  </picture>\n</h1>\n\n**An agent skill that draws diagrams as one self-contained HTML + SVG file, in your brand.<br>53 diagram types. No shadows. No Mermaid slop.**\n\n[![GitHub stars](https://img.shields.io/github/stars/cathrynlavery/diagram-design?style=flat-square&color=bf4520)](https://github.com/cathrynlavery/diagram-design/stargazers)\n[![skills.sh installs](https://skills.sh/b/cathrynlavery/diagram-design?style=flat-square)](https://skills.sh/cathrynlavery/diagram-design/diagram-design)\n[![CI](https://img.shields.io/github/actions/workflow/status/cathrynlavery/diagram-design/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/cathrynlavery/diagram-design/actions/workflows/ci.yml)\n[![Plugin version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcathrynlavery%2Fdiagram-design%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&style=flat-square&color=555555)](CHANGELOG.md)\n[![MIT license](https://img.shields.io/badge/license-MIT-555555?style=flat-square)](LICENSE)\n\n<a href=\"https://trendshift.io/repositories/26141\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/26141\" alt=\"cathrynlavery/diagram-design on Trendshift\" width=\"250\" height=\"55\"/></a>\n\n**[Website](https://diagramdesign.dev) · [Gallery](https://cathrynlavery.github.io/diagram-design/) · [Changelog](CHANGELOG.md)**\n\n[Install](#install) · [What it makes](#what-it-makes) · [Quickstart](#quickstart) · [Match your brand](#onboarding-make-it-look-like-your-brand) · [Import](#import-from-drawio-mermaid-excalidraw-or-plantuml) · [Export](#export-to-png--svg) · [Contributing](#contributing)\n\n<code>npx skills add cathrynlavery/diagram-design</code>\n\n<br><br>\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/hero/demo.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"docs/hero/demo-light.gif\">\n  <img src=\"docs/hero/demo.gif\" alt=\"A prompt typed into an agent session becomes a finished architecture diagram, then a plain first-pass diagram is redrawn with the skill, then the gallery of diagram types\" width=\"900\">\n</picture>\n\n</div>\n\n<br>\n\nAsk your agent in plain words:\n\n- *\"Make me an architecture diagram of my app: frontend, backend, database, Redis cache.\"*\n- *\"I need a quadrant showing Q2 projects by impact vs effort.\"*\n- *\"Give me a sequence of a bearer call with token refresh on 401.\"*\n- *\"Onboard diagram-design to https://yoursite.com\"* (pulls your palette and fonts so every diagram after this one matches your site)\n\nThe agent picks the type, states its plan, and writes one `.html` file you can open by double-clicking.\n\n---\n\n## Install\n\nWorks with any host that reads Agent Skills, including Cursor, Claude Code, Codex, Qoder, GitHub Copilot, Gemini CLI, Cline, Windsurf and Amp:\n\n```bash\nnpx skills add cathrynlavery/diagram-design\n```\n\nIn Claude Code, the plugin marketplace gets you updates and the slash commands:\n\n```text\n/plugin marketplace add cathrynlavery/diagram-design\n/plugin install diagram-design@diagram-design\n```\n\nOfficial builds come only from this repository. LittleMight, Cathryn Lavery's company, publishes the plugin directory listings; a listing under any other name is an unofficial copy. [PRIVACY.md](PRIVACY.md) lists what the skill sends over the network.\n\n<details>\n<summary><b>Claude Code</b>: turn on auto-update</summary>\n\nAfter installing, run `/plugin`, open **Marketplaces**, select **diagram-design**, and choose **Enable auto-update**. Claude Code disables auto-update by default for third-party marketplaces; after this toggle, it refreshes the marketplace and installed plugin in the background after startup. Run `/reload-plugins` when prompted, or let the next session load the update.\n\n</details>\n\n<details>\n<summary><b>Claude Desktop</b></summary>\n\nClaude Desktop's skill upload rejects a ZIP with more than 200 files, so the full `skills/diagram-design/` tree cannot be imported as-is. From a checkout, build a bounded ZIP:\n\n```bash\npython3 scripts/build-claude-skill-zip.py\n```\n\nThat writes `dist/diagram-design-claude-skill.zip` (gitignored). In Claude Desktop, open **Customize → Skills**, choose **Upload a skill**, and select that file. The archive is a top-level `diagram-design/` folder with `SKILL.md` at its root. It includes the references, packaged scripts, templates, and the default-light examples the skill copies or opens; it leaves out the gallery page and the dark, full, and animated example variants that the website and CI use.\n\nIf a later GitHub release attaches this ZIP, you can download that instead of building it. Rebuild from this repository after you pull updates.\n\n</details>\n\n<details>\n<summary><b>Cursor</b>, Cline, Gemini CLI, Windsurf, Amp, Zed, Warp, Roo, Kilo and other Agent Skills hosts</summary>\n\nThe cross-agent [`skills` CLI](https://skills.sh) resolves this repository, detects `skills/diagram-design/SKILL.md`, and installs the whole skill (`references/`, `assets/`, `scripts/`) into every host root you select, including Cursor's:\n\n```bash\nnpx skills add cathrynlavery/diagram-design\n```\n\nWhen the selected roots resolve to more than one skills directory, the CLI asks for an installation method and recommends **Symlink**: one canonical copy, linked into each root, so a later update reaches all of them at once. Pass `--copy` for independent copies per host instead. A selection that resolves to a single directory is copied, because the distinction is immaterial there. Where symlinks are unavailable (Windows without Developer Mode) the CLI falls back to copies and reports which roots it copied.\n\nThis is a standalone install, separate from the marketplaces below: it does not follow marketplace updates automatically. Pu",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 10,
+    "fullName": "mvanhorn/last30days-skill",
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+    "language": "Python",
+    "stars": 78877,
+    "forks": 7137,
+    "starsToday": 754,
+    "api": {
+     "stars": 78877,
+     "forks": 7137,
+     "license": "MIT",
+     "createdAt": "2026-01-23T20:37:37Z",
+     "pushedAt": "2026-12-01T16:57:17Z",
+     "topics": [
+      "agent-skills",
+      "artificial-intelligence",
+      "automation",
+      "bot",
+      "command-line",
+      "data-science",
+      "dsh",
+      "dsh-plugin",
+      "golang",
+      "instagram",
+      "llms",
+      "nlp",
+      "osint",
+      "polymarket",
+      "python3",
+      "reddit",
+      "terminal",
+      "tiktok",
+      "twitter",
+      "youtube"
+     ],
+     "homepage": null,
+     "openIssues": 86,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "# /last30days\n\nEnglish | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português (Brasil)](README.pt-BR.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [Русский](README.ru.md) | [Українська](README.uk.md)\n\n<p align=\"center\">\n  <img src=\"media/pr-assets/last30days-ad.gif\" width=\"720\" alt=\"last30days - an AI agent-led search engine that searches people, not editors\" />\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/mvanhorn/last30days-skill\">\n    <img src=\"https://img.shields.io/badge/%231-Repository%20Of%20The%20Day-6f42c1?style=for-the-badge&logo=github&label=GITHUB%20TRENDING\" alt=\"GitHub Trending #1 Repository Of The Day\" />\n  </a>\n  <br/>\n  <a href=\"https://trendshift.io/repositories/21997\" target=\"_blank\">\n    <img src=\"https://trendshift.io/api/badge/repositories/21997\" alt=\"mvanhorn/last30days-skill | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/>\n  </a>\n  <br/>\n  <a href=\"https://github.com/mvanhorn/last30days-skill/actions/workflows/validate.yml\">\n    <img src=\"https://github.com/mvanhorn/last30days-skill/actions/workflows/validate.yml/badge.svg\" alt=\"Validate status\" />\n  </a>\n</p>\n\n**An AI agent-led search engine scored by upvotes, likes, and real money - not editors.**\n\nThis README tracks the current v4 pipeline. The runtime skill spec lives in [skills/last30days/SKILL.md](skills/last30days/SKILL.md), which is the source of truth for the latest command and setup behavior.\n\n**Claude Code (recommended — auto-updates via marketplace):**\n```\n/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days\n```\n\n**Codex, Cursor, Copilot, Gemini CLI, or any of 50+ [Agent Skills](https://agentskills.io) hosts:**\n```\nnpx skills add mvanhorn/last30days-skill -g\n```\n(`-g` installs globally for your user, available across all projects. Drop it to scope per-project.)\n\nMore install options (claude.ai web, OpenClaw, manual) in the [Install](#install) section below.\n\nZero config. Reddit, HN, Polymarket, and GitHub work immediately, and so do patent filings and careers pages when your topic is a company. Run it once and the setup wizard unlocks X, YouTube, TikTok, arXiv, Techmeme, and more in 30 seconds.\n\n---\n\nReddit upvotes. X likes. YouTube transcripts. TikTok engagement. Polymarket odds backed by real money and insider information. That's millions of people voting with their attention and their wallets every day. /last30days searches all of it in parallel, scores it by what real people actually engage with, and an AI agent judge synthesizes it into one brief.\n\nGoogle aggregates editors. /last30days searches people.\n\nYou can't get this search anywhere else because no single AI has access to all of it. Google search doesn't touch Reddit comments or X posts. ChatGPT has a deal with Reddit but can't search X or TikTok. Gemini has YouTube but not Reddit. Claude has none of them natively. Each platform is a walled garden with its own API, its own tokens, its own auth. But you can bring your own keys and browser sessions, and suddenly an AI agent can search all of them at once, score them against each other, and tell you what actually matters.\n\nThat's the unlock. Not one better search engine. A dozen disconnected platforms, bridged by an agent.\n\n```\n/last30days Peter Steinberger\n```\n\nYou have a meeting tomorrow. You Google them. You get their LinkedIn from 2023. /last30days gives you what they're actually doing this month: joined OpenAI to work on Codex, fighting Anthropic's ban on third-party agents, shipping 23 PRs at 85% merge rate, building \"LobsterOS\" for cross-device agent control, and r/ClaudeCode hit 569 upvotes debating whether he's a hero or \"insufferable.\" Scattered across X posts, Reddit threads, YouTube transcripts, and GitHub commits. None of it was on Google.\n\n## Why this exists\n\nI built it to keep up in AI. Everything changes every day and the Reddit and X nerds are always on top of it first. I needed better prompts, and the training data was always months behind what the community had already figured out.\n\nBut it turned into something bigger. Now I run it before a sales call to know the last 30 days truth about a business. Before a meeting to read someone's recent tweets and podcast transcripts. Before a Disney World trip to know which rides are closed and what the community says about Genie+. Before I build anything to know what problems people are actually hitting.\n\nIf you're meeting with a CEO, have you read all their tweets and YouTube transcripts from the last 30 days? I have.\n\n## Sources, scored by the people\n\n| Source | What the people tell you |\n|--------|--------------------------|\n| **Reddit** | The unfiltered take. Top comments with real upvote counts, free, no API key. The real opinions that Google buries. With your OK, it can also search as your own logged-in Reddit account for more threads and live scores. |\n| **X / Twitter** | The hot take, the expert thread, the breaking reaction. First to know, first to argue. |\n| **YouTube** | The 45-minute deep dive. Full transcripts searched for the 5 quotable sentences that matter. |\n| **TikTok** | The creator reaching 3.6M people with a take you'll never find on Google. |\n| **Instagram Reels** | The influencer perspective with spoken-word transcripts. The visual culture signal. |\n| **Hacker News** | The developer consensus. 825 points, 899 comments. Where technical people actually argue. |\n| **Polymarket** | Not opinions. Odds. Backed by real money. 96% confidence on album sales. 4% on an acquisition. The report puts a market's odds on one line under the story it bears on, with how much they moved. |\n| **GitHub** | For people: PR velocity, top repos by stars, release notes. For topics: issues and discussions. |\n| **Digg** | Story clusters from every Digg topic (AI, tech, world and business, sports, science, gaming, entertainment), ranked ",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 11,
+    "fullName": "google-labs-code/stitch-skills",
+    "url": "https://github.com/google-labs-code/stitch-skills",
+    "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+    "language": "TypeScript",
+    "stars": 15237,
+    "forks": 1837,
+    "starsToday": 468,
+    "api": {
+     "stars": 15237,
+     "forks": 1837,
+     "license": "Apache-2.0",
+     "createdAt": "2026-01-16T17:17:17Z",
+     "pushedAt": "2026-12-01T18:35:50Z",
+     "topics": [],
+     "homepage": "https://stitch.withgoogle.com/docs/mcp/setup",
+     "openIssues": 21,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "# Stitch Design Skills\n\nA collection of agent skills and plugins for [Google Stitch](https://stitch.withgoogle.com), following the [Agent Skills](https://agentskills.io) open standard. Compatible with coding agents including Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, and OpenCode.\n\n## Prerequisites\n\nThese skills require the **Stitch MCP** server (`https://stitch.googleapis.com/mcp`).\n\n1. **Create a Stitch API key** at [stitch.withgoogle.com](https://stitch.withgoogle.com) (**Settings → API Keys**), or see the [Stitch MCP Setup Instructions](https://stitch.withgoogle.com/docs/mcp/setup/) for OAuth / Google Cloud authentication.\n2. **Add the `stitch` MCP server** for your agent below *(store API keys in your global/user config or environment variables — never commit keys to git)*:\n\n<details>\n<summary><strong>Antigravity</strong> — <code>~/.gemini/config/mcp_config.json</code></summary>\n\nAdd to `~/.gemini/config/mcp_config.json` (global), then verify under **Customizations → Installed → MCP Servers** (or `/mcp` in the CLI):\n\n```json\n{\n  \"mcpServers\": {\n    \"stitch\": {\n      \"serverUrl\": \"https://stitch.googleapis.com/mcp\",\n      \"headers\": {\n        \"X-Goog-Api-Key\": \"YOUR_STITCH_API_KEY\"\n      }\n    }\n  }\n}\n```\n\n</details>\n\n<details>\n<summary><strong>Claude Code</strong> — <code>claude mcp add</code></summary>\n\n```bash\nclaude mcp add --transport http stitch https://stitch.googleapis.com/mcp \\\n  --header \"X-Goog-Api-Key: YOUR_STITCH_API_KEY\" \\\n  --scope user\n```\n\nVerify with `claude mcp list` or `/mcp` inside a session.\n\n</details>\n\n<details>\n<summary><strong>Codex</strong> — <code>~/.codex/config.toml</code></summary>\n\nExport `STITCH_API_KEY` in your shell, then add to `~/.codex/config.toml`:\n\n```toml\n[mcp_servers.stitch]\nurl = \"https://stitch.googleapis.com/mcp\"\n\n[mcp_servers.stitch.env_http_headers]\nX-Goog-Api-Key = \"STITCH_API_KEY\"\n```\n\n*(Alternatively, use `[mcp_servers.stitch.http_headers]` with a literal key value.)*\n\n</details>\n\n<details>\n<summary><strong>Cursor</strong> — <code>~/.cursor/mcp.json</code></summary>\n\nAdd to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project, using `${env:STITCH_API_KEY}` to avoid committing secrets):\n\n```json\n{\n  \"mcpServers\": {\n    \"stitch\": {\n      \"url\": \"https://stitch.googleapis.com/mcp\",\n      \"headers\": {\n        \"X-Goog-Api-Key\": \"${env:STITCH_API_KEY}\"\n      }\n    }\n  }\n}\n```\n\n</details>\n\n<details>\n<summary><strong>OpenCode</strong> — <code>opencode.json</code></summary>\n\nExport `STITCH_API_KEY` in your shell, then add to `~/.config/opencode/opencode.json` (global) or project `opencode.json`:\n\n```json\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"stitch\": {\n      \"type\": \"remote\",\n      \"url\": \"https://stitch.googleapis.com/mcp\",\n      \"enabled\": true,\n      \"oauth\": false,\n      \"headers\": {\n        \"X-Goog-Api-Key\": \"{env:STITCH_API_KEY}\"\n      }\n    }\n  }\n}\n```\n\n</details>\n\n<details>\n<summary><strong>VS Code / GitHub Copilot</strong> — <code>.vscode/mcp.json</code> (or user <code>mcp.json</code>)</summary>\n\n```json\n{\n  \"servers\": {\n    \"stitch\": {\n      \"type\": \"http\",\n      \"url\": \"https://stitch.googleapis.com/mcp\",\n      \"headers\": {\n        \"X-Goog-Api-Key\": \"${input:stitch_api_key}\"\n      }\n    }\n  },\n  \"inputs\": [\n    {\n      \"type\": \"promptString\",\n      \"id\": \"stitch_api_key\",\n      \"description\": \"Google Stitch API Key\",\n      \"password\": true\n    }\n  ]\n}\n```\n\n</details>\n\n> **Docs navigation:** If a link on [stitch.withgoogle.com/docs](https://stitch.withgoogle.com/docs/) redirects incorrectly, open the target path under the same host (e.g. `https://stitch.withgoogle.com/docs/learn/device-types/`).\n\n## Quick Start\n\n### 1. Ask Your Agent to Install (Easiest)\n\nPaste this prompt into your coding agent (Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, etc.):\n\n```text\nInstall all Stitch Design Skills from https://github.com/google-labs-code/stitch-skills for this coding agent (globally). Read the repository's README.md and use the recommended installation method for my platform, then check whether the Stitch MCP server is configured and guide me if any setup is still needed.\n```\n\n> [!TIP]\n> Swap `(globally)` for `(in this workspace only)` if you want project-scoped installation, or ask for a specific plugin bundle (`stitch-design`, `stitch-build`, or `stitch-utilities`).\n\n### 2. Install via CLI\n\nThis repository packages 16 skills into 3 skill-only plugins (`stitch-design`, `stitch-build`, `stitch-utilities`). Choose whichever cross-platform installer fits your agent:\n\n**Option A — Install skills (`npx skills`, broadest platform support)**  \nWorks across Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, and other Agent Skills–compatible clients:\n\n```bash\n# Install all 16 Stitch skills (auto-detects your installed agents)\nnpx skills add google-labs-code/stitch-skills --skill '*'\n\n# Target a specific agent globally (-g) or for the current workspace (omit -g)\nnpx skills add google-labs-code/stitch-skills --skill '*' -a <agent> -g\n\n# Or install skills selectively via an interactive prompt\nnpx skills add google-labs-code/stitch-skills\n```\n\n**Option B — Install plugin bundles (`npx plugins`, user scope)**  \nInstalls `stitch-design`, `stitch-build`, and `stitch-utilities` as plugins for `claude-code`, `cursor`, `codex`, `github-copilot`, `vscode`, `grok`, and `kimi`:\n\n```bash\n# Auto-detect installed targets (installs to user scope)\nnpx plugins add google-labs-code/stitch-skills\n\n# Or target a specific client explicitly\nnpx plugins add google-labs-code/stitch-skills --target claude-code\nnpx plugins add google-labs-code/stitch-skills --target cursor\nnpx plugins add google-labs-code/stitch-skills --target codex\n```\n\n> [!IMPORTANT]\n> Stitch Design Skills often have inter-dependencies (for example, `stitch::code-to-design` chains `stitch::extract-static-html`, `stitch::extract-design-md`, and `stitch::upload-to-stitch`). If you install selectively, include all required dependencie",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 12,
+    "fullName": "mjmirza/app-store-compliance",
+    "url": "https://github.com/mjmirza/app-store-compliance",
+    "description": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+    "language": "Shell",
+    "stars": 10155,
+    "forks": 856,
+    "starsToday": 569,
+    "api": {
+     "stars": 10156,
+     "forks": 856,
+     "license": "NOASSERTION",
+     "createdAt": "2026-06-06T11:29:45Z",
+     "pushedAt": "2026-12-01T21:36:19Z",
+     "topics": [
+      "accessibility",
+      "ai-agents",
+      "android",
+      "app-review-guidelines",
+      "app-store",
+      "app-store-connect",
+      "app-store-rejection",
+      "app-store-review",
+      "claude-code",
+      "coppa",
+      "data-safety",
+      "eu-ai-act",
+      "gdpr",
+      "google-play",
+      "google-play-policy",
+      "ios",
+      "mobile-compliance",
+      "play-console",
+      "pre-submission-checklist",
+      "privacy-manifest"
+     ],
+     "homepage": "https://mjmirza.github.io/app-store-compliance/",
+     "openIssues": 35,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<div align=\"center\">\n\n<img src=\"assets/apple.png\" alt=\"Apple\" height=\"64\" />&nbsp;&nbsp;&nbsp;<img src=\"assets/android.png\" alt=\"Android\" height=\"64\" />\n\n# App Store Compliance Playbook\n\nCatch App Store and Google Play rejection causes before the reviewer does. A reference and a pre-submission guard for iOS and Android apps that is plain about what a scan can prove and what still needs a person. It does not guarantee approval.\n\nRead it as a website at [mjmirza.github.io/app-store-compliance](https://mjmirza.github.io/app-store-compliance/).\n\n[![Apple App Store](https://img.shields.io/badge/Apple_App_Store-000000?logo=apple&logoColor=white)](https://developer.apple.com/app-store/review/guidelines/)\n[![Google Play](https://img.shields.io/badge/Google_Play-414141?logo=googleplay&logoColor=white)](https://play.google/developer-content-policy/)\n[![Claude Code](https://img.shields.io/badge/Claude_Code-ready-000000?logo=anthropic&logoColor=white)](#how-you-actually-use-this)\n[![OpenRoots ORA 2.3](https://openroots.org/badge/ora.svg)](https://openroots.org/licenses/ora/2.3)\n[![CI](https://img.shields.io/github/actions/workflow/status/mjmirza/app-store-compliance/ci.yml?branch=main&label=CI)](https://github.com/mjmirza/app-store-compliance/actions)\n[![PRs welcome](https://img.shields.io/badge/PRs-welcome-2ea44f)](.github/CONTRIBUTING.md)\n\n[![Stars](https://img.shields.io/github/stars/mjmirza/app-store-compliance?style=social)](https://github.com/mjmirza/app-store-compliance/stargazers)\n[![Forks](https://img.shields.io/github/forks/mjmirza/app-store-compliance?style=social)](https://github.com/mjmirza/app-store-compliance/fork)\n[![Follow mjmirza](https://img.shields.io/github/followers/mjmirza?label=Follow&style=social)](https://github.com/mjmirza)\n\n**If this saves you even one rejection, leave a star, fork it, and follow along. That is the whole ask.**\n\n[Star this repo](https://github.com/mjmirza/app-store-compliance) &nbsp;|&nbsp; [Fork it](https://github.com/mjmirza/app-store-compliance/fork) &nbsp;|&nbsp; [Follow on GitHub](https://github.com/mjmirza) &nbsp;|&nbsp; [Follow on X](https://twitter.com/MirzaJhanzaib) &nbsp;|&nbsp; [next8n.com](https://next8n.com)\n\n</div>\n\n## Start here\n\nPick one row. The time shown is for that first step.\n\n| You are | Do this first | Time |\n|---|---|---|\n| About to submit, and you can open a terminal | Run the two commands below | 2 minutes |\n| Already rejected | Open [the appeal playbook](docs/MISTAKE-PATTERNS.md#the-appeal-playbook) | 10 minutes |\n| Not a developer | Open [the checklist](docs/PRE-SUBMISSION-CHECKLIST.md) and do its first two checks | 5 minutes |\n| Using an AI coding tool (Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor, Grok, Qwen, Kimi and more), and want this on every submit | Go to [the install](#install-it-into-your-ai-coding-tool) | 1 minute |\n\nThe two commands. Needs git and bash. The first downloads this playbook. The second scans your app. Nothing is installed and nothing in your app is changed.\n\n```\ngit clone https://github.com/mjmirza/app-store-compliance ~/repositories/app-store-compliance\nbash ~/repositories/app-store-compliance/agent-os/hooks/app-store-compliance-guard.sh \"/path/to/your/app\"\n```\n\nReplace only `/path/to/your/app`, with the folder that holds your Xcode project or your Android app. Keep the quotes, they keep a folder name with a space in it whole. To get the path without typing it, drag the folder from Finder or your file manager into the terminal window. A small project scans in about a second, a large one can take up to a minute, and the guard prints the time it took. Findings print first, critical ones on top, each with the file and line that triggered it when there is one. The last lines tell you where you stand.\n\n| Verdict line starts with | It means | Do next |\n|---|---|---|\n| `BLOCKED.` | A critical rejection risk was found | Fix each `[CRITICAL]` line using the `fix.` line under it, then run the same command again |\n| `CLEAR.` | No critical risk in your code. Not an approval, the reviewer still checks what a scan cannot see | Do the account and listing checks in [the checklist](docs/PRE-SUBMISSION-CHECKLIST.md), then record them in `.app-review-readiness.json` ([why](docs/WHAT-THE-SCAN-PROVES.md)) |\n| `Rule pack STALE.` (near the top) | The rules this scan used are more than 60 days old | Update the playbook with `git pull`, then run the scan again |\n| `NOT CHECKED.` | No iOS or Android project was found in that folder, or the guard could not write its scan files. Run by hand this exits 1. As a hook it lets the command through | Point it at the right folder, and check the temp folder is writable. A managed Expo app with no native folders still gets its `app.json` or `app.config` read for purpose strings, the privacy manifest and Android permissions. Run `npx expo prebuild` to cover the native code too |\n\n## What you get\n\nA rejection costs a week. You submit, you wait days in review, you get a one line rejection, you guess at the fix, you resubmit, you wait again. This playbook turns that loop into a check you run before you ever submit.\n\n- **You catch the rejection before Apple or Google does.** The guard runs against your project and names the risk while you can still fix it cheaply, not after a reviewer has already said no.\n- **You stop guessing at the cause.** Every rejection pattern maps to the exact guideline and the exact fix, so a one line rejection email becomes a known problem with a known answer.\n- **The two checks that cause most rejections are covered first.** A working demo account with a live backend, and a privacy declaration that matches what your app actually does at runtime, including every SDK. These are the top modern rejection causes and the playbook holds them above everything else.\n- **It works whether or not you write code.** A developer wires the guard into the build. A non developer reads the plain English checklist and walks the submission safely.\n- **Every claim is real.** Gui",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 13,
+    "fullName": "Tracer-Cloud/opensre",
+    "url": "https://github.com/Tracer-Cloud/opensre",
+    "description": "The open-source agent for CI/CD reliability.",
+    "language": "Python",
+    "stars": 17290,
+    "forks": 2378,
+    "starsToday": 316
+   },
+   {
+    "rank": 14,
+    "fullName": "toeverything/AFFiNE",
+    "url": "https://github.com/toeverything/AFFiNE",
+    "description": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
+    "language": "TypeScript",
+    "stars": 81249,
+    "forks": 6105,
+    "starsToday": 489
+   },
+   {
+    "rank": 15,
+    "fullName": "XiaoYouChR/Ghost-Downloader-3",
+    "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+    "description": "The only downloader you need. 下载器的集大成者。",
+    "language": "Python",
+    "stars": 22650,
+    "forks": 1595,
+    "starsToday": 826
+   },
+   {
+    "rank": 16,
+    "fullName": "zhouxiaoka/autoclip",
+    "url": "https://github.com/zhouxiaoka/autoclip",
+    "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+    "language": "Python",
+    "stars": 20136,
+    "forks": 2871,
+    "starsToday": 796
+   }
+  ]
+ },
+ "hn": {
+  "id": "hn",
+  "name": "Hacker News front page",
+  "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=40",
+  "status": "ok",
+  "fetchedAt": "2026-12-01T21:41:46.218Z",
+  "newestItemAt": "2026-12-01T21:14:21Z",
+  "gapHours": 0.5,
+  "count": 30,
+  "items": [
+   {
+    "id": "50718402",
+    "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+    "link": "https://www.aboutamazon.com/amazon-ergo",
+    "hnUrl": "https://news.ycombinator.com/item?id=50718402",
+    "points": 502,
+    "comments": 223,
+    "publishedAt": "2026-12-01T17:52:30Z"
+   },
+   {
+    "id": "50716345",
+    "title": "Anthropic suspended us in the busiest week of the year",
+    "link": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50716345",
+    "points": 411,
+    "comments": 298,
+    "publishedAt": "2026-12-01T15:41:50Z"
+   },
+   {
+    "id": "50714812",
+    "title": "Fake Meta Ads Manager apps passed App Store review; two ran as Apple's top ad",
+    "link": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50714812",
+    "points": 393,
+    "comments": 166,
+    "publishedAt": "2026-12-01T13:36:15Z"
+   },
+   {
+    "id": "50716305",
+    "title": "Cryptopocalypse",
+    "link": "https://www.argmin.net/p/cryptopocalypse",
+    "hnUrl": "https://news.ycombinator.com/item?id=50716305",
+    "points": 371,
+    "comments": 211,
+    "publishedAt": "2026-12-01T15:37:49Z"
+   },
+   {
+    "id": "50713342",
+    "title": "Goals don't work. Rely on your values",
+    "link": "https://adam.ci/train/goals-do-not-work/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50713342",
+    "points": 354,
+    "comments": 146,
+    "publishedAt": "2026-12-01T11:00:09Z"
+   },
+   {
+    "id": "50717648",
+    "title": "Michael Caine has died",
+    "link": "https://deadline.com/2026/12/michael-caine-dead-2-1237237066/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50717648",
+    "points": 314,
+    "comments": 131,
+    "publishedAt": "2026-12-01T17:09:12Z"
+   },
+   {
+    "id": "50717444",
+    "title": "Ty 1.0: Fast Python type checker and language server",
+    "link": "https://astral.sh/blog/ty-1.0",
+    "hnUrl": "https://news.ycombinator.com/item?id=50717444",
+    "points": 298,
+    "comments": 68,
+    "publishedAt": "2026-12-01T16:55:20Z"
+   },
+   {
+    "id": "50712143",
+    "title": "C++ needs to catch up",
+    "link": "https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast",
+    "hnUrl": "https://news.ycombinator.com/item?id=50712143",
+    "points": 279,
+    "comments": 286,
+    "publishedAt": "2026-12-01T08:18:00Z"
+   },
+   {
+    "id": "50717029",
+    "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+    "link": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+    "hnUrl": "https://news.ycombinator.com/item?id=50717029",
+    "points": 272,
+    "comments": 114,
+    "publishedAt": "2026-12-01T16:27:59Z"
+   },
+   {
+    "id": "50715275",
+    "title": "Micromorts – visualizing your chances of dying doing everyday activities",
+    "link": "https://hugo0.com/micromorts",
+    "hnUrl": "https://news.ycombinator.com/item?id=50715275",
+    "points": 256,
+    "comments": 140,
+    "publishedAt": "2026-12-01T14:13:59Z"
+   },
+   {
+    "id": "50698717",
+    "title": "Advent of Code 2026",
+    "link": "https://adventofcode.com/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50698717",
+    "points": 215,
+    "comments": 448,
+    "publishedAt": "2026-11-30T11:52:50Z"
+   },
+   {
+    "id": "50717723",
+    "title": "Backblaze sending the names of files on B2 to an ad tracker again",
+    "link": "https://bsky.app/profile/simon.overgrown.garden/post/3n2wkmsxzik2b",
+    "hnUrl": "https://news.ycombinator.com/item?id=50717723",
+    "points": 204,
+    "comments": 31,
+    "publishedAt": "2026-12-01T17:14:13Z"
+   },
+   {
+    "id": "50713581",
+    "title": "Show HN: A GUI for polishing the text your coding agent writes",
+    "link": "https://draftmux.raine.dev/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50713581",
+    "points": 186,
+    "comments": 89,
+    "publishedAt": "2026-12-01T11:29:50Z"
+   },
+   {
+    "id": "50710127",
+    "title": "Cause of FAA systems failure that grounded flights identified, L3Harris says",
+    "link": "https://www.local3news.com/regional-national/cause-of-faa-systems-failure-that-grounded-flights-nationwide-identified-contractor-says/article_194bc6e5-67cd-57e0-9cf9-ee66f381e067.html",
+    "hnUrl": "https://news.ycombinator.com/item?id=50710127",
+    "points": 172,
+    "comments": 149,
+    "publishedAt": "2026-12-01T02:45:29Z"
+   },
+   {
+    "id": "50681678",
+    "title": "Roald Dahl's contribution to neurosurgery: the Wade-Dahl-Till shunt",
+    "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3029661/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50681678",
+    "points": 137,
+    "comments": 35,
+    "publishedAt": "2026-11-28T20:26:46Z"
+   },
+   {
+    "id": "50717614",
+    "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+    "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50717614",
+    "points": 128,
+    "comments": 25,
+    "publishedAt": "2026-12-01T17:06:27Z"
+   },
+   {
+    "id": "50719485",
+    "title": "ATProto's private data protocol is now in beta",
+    "link": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+    "hnUrl": "https://news.ycombinator.com/item?id=50719485",
+    "points": 113,
+    "comments": 39,
+    "publishedAt": "2026-12-01T19:07:37Z"
+   },
+   {
+    "id": "50699056",
+    "title": "Nuclear magnetic resonance on a single atom with a local probe",
+    "link": "https://www.nature.com/articles/s41467-026-78801-5",
+    "hnUrl": "https://news.ycombinator.com/item?id=50699056",
+    "points": 94,
+    "comments": 10,
+    "publishedAt": "2026-11-30T12:41:56Z"
+   },
+   {
+    "id": "50713737",
+    "title": "Baggins End",
+    "link": "https://www.bagginsend.net/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50713737",
+    "points": 77,
+    "comments": 37,
+    "publishedAt": "2026-12-01T11:48:09Z"
+   },
+   {
+    "id": "50687515",
+    "title": "TCP/IP over the air with LinHT",
+    "link": "https://m17project.org/2026/11/27/tcp-ip-over-the-air-with-linht/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50687515",
+    "points": 71,
+    "comments": 10,
+    "publishedAt": "2026-11-29T12:59:16Z"
+   },
+   {
+    "id": "50611496",
+    "title": "How Neo4j built a graph database in 20 years and 10 weeks",
+    "link": "https://gdb-engines.com/blog/how-neo4j-built-a-graph-database/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50611496",
+    "points": 57,
+    "comments": 12,
+    "publishedAt": "2026-11-23T13:51:37Z"
+   },
+   {
+    "id": "50695740",
+    "title": "Amazon S3 now supports reading parts of multipart uploads in progress",
+    "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50695740",
+    "points": 57,
+    "comments": 9,
+    "publishedAt": "2026-11-30T04:25:25Z"
+   },
+   {
+    "id": "50715208",
+    "title": "The invention of the supermarket",
+    "link": "https://www.worksinprogress.news/p/the-invention-of-the-supermarket",
+    "hnUrl": "https://news.ycombinator.com/item?id=50715208",
+    "points": 31,
+    "comments": 4,
+    "publishedAt": "2026-12-01T14:08:49Z"
+   },
+   {
+    "id": "50720975",
+    "title": "GTA 6 and the Weaponization of Copyright",
+    "link": "https://blog.dera.page/posts/gta-6-weaponization-of-copyright/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50720975",
+    "points": 23,
+    "comments": 11,
+    "publishedAt": "2026-12-01T21:01:18Z"
+   },
+   {
+    "id": "50696271",
+    "title": "Return to Boston After 50+ Years: What can we learn from VLDB 1975? [pdf]",
+    "link": "https://www.vldb.org/pvldb/vol19/p4983-srivastava.pdf",
+    "hnUrl": "https://news.ycombinator.com/item?id=50696271",
+    "points": 23,
+    "comments": 4,
+    "publishedAt": "2026-11-30T06:04:15Z"
+   },
+   {
+    "id": "50692129",
+    "title": "Neural Amp Modeler (Nam) Architecture 2 (A2)",
+    "link": "https://www.tone3000.com/blog/introducing-neural-amp-modeler-nam-architecture-2-a2",
+    "hnUrl": "https://news.ycombinator.com/item?id=50692129",
+    "points": 21,
+    "comments": 4,
+    "publishedAt": "2026-11-29T21:05:26Z"
+   },
+   {
+    "id": "50720630",
+    "title": "Z2RAM Claims SRAM Memory Speeds at Much Greater Density",
+    "link": "https://spectrum.ieee.org/sram-memory-z2ram",
+    "hnUrl": "https://news.ycombinator.com/item?id=50720630",
+    "points": 16,
+    "comments": 0,
+    "publishedAt": "2026-12-01T20:30:45Z"
+   },
+   {
+    "id": "50679125",
+    "title": "Coalescing small writes on object storage",
+    "link": "https://s2.dev/blog/segment-packing",
+    "hnUrl": "https://news.ycombinator.com/item?id=50679125",
+    "points": 6,
+    "comments": 0,
+    "publishedAt": "2026-11-28T16:20:02Z"
+   },
+   {
+    "id": "50720734",
+    "title": "Bacteria Linked to Inflammatory Bowel Disease Identified with Help from Gamers",
+    "link": "https://today.ucsd.edu/story/bacteria-linked-to-inflammatory-bowel-disease-identified-with-help-from-millions-of-gamers",
+    "hnUrl": "https://news.ycombinator.com/item?id=50720734",
+    "points": 5,
+    "comments": 0,
+    "publishedAt": "2026-12-01T20:39:45Z"
+   },
+   {
+    "id": "50721097",
+    "title": "We detail the cost of a story, and how it's gone since we removed the paywall",
+    "link": "https://www.sltrib.com/annual-report-2026/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50721097",
+    "points": 3,
+    "comments": 1,
+    "publishedAt": "2026-12-01T21:14:21Z"
+   }
+  ]
+ },
+ "feeds": [
+  {
+   "id": "techmeme",
+   "name": "Techmeme",
+   "url": "https://www.techmeme.com/feed.xml",
+   "maxGapH": 8,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-01T21:41:46.218Z",
+   "httpDate": "Tue, 01 Dec 2026 21:41:46 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-01T21:30:01.000Z",
+   "gapHours": 0.2,
+   "tzAdjusted": false,
+   "count": 15,
+   "items": [
+    {
+     "title": "Cerebras stock closes up 17.29% on Tuesday after the AI chipmaker announced a multiyear deal with Nvidia to speed up agentic work within AI systems (Caleigh Keating/CNBC)",
+     "link": "https://www.techmeme.com/261201/p49#a261201p49",
+     "publishedAt": "2026-12-01T21:30:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Okta reports Q3 revenue up 12% YoY to $834M, above $816M est., and net income up 181% to $121M, but issues underwhelming guidance; OKTA falls 9%+ after hours (Samantha Subin/CNBC)",
+     "link": "https://www.techmeme.com/261201/p48#a261201p48",
+     "publishedAt": "2026-12-01T21:25:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AWS launches Greenlight, an automated reasoning service that turns business rules into formal logic and blocks AI agents' actions that break them, in preview (Mark Sullivan/Fast Company)",
+     "link": "https://www.techmeme.com/261201/p47#a261201p47",
+     "publishedAt": "2026-12-01T21:10:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Kernel, which builds cloud browser infrastructure to let AI agents navigate websites, maintain logins, and more, raised a $60M Series B at a $600M valuation (J.D. Capelouto/Semafor)",
+     "link": "https://www.techmeme.com/261201/p46#a261201p46",
+     "publishedAt": "2026-12-01T20:55:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Secretary of State Marco Rubio says the possibility that Nvidia chips were diverted to China is a national security concern that should be investigated (Magdalena Del Valle/Bloomberg)",
+     "link": "https://www.techmeme.com/261201/p45#a261201p45",
+     "publishedAt": "2026-12-01T20:00:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "TerraFirma, which retrofits construction machines to make them semi-autonomous, raised a $290M Series B at a $2.9B valuation, months after a $100M Series A (Anna Tong/Forbes)",
+     "link": "https://www.techmeme.com/261201/p44#a261201p44",
+     "publishedAt": "2026-12-01T19:55:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AWS says it has the \"world's largest fleet of Nvidia GPUs\", plans to add 2M more by the end of 2028, and is installing an AI chip every 14 seconds (Georgia Butler/DatacenterDynamics)",
+     "link": "https://www.techmeme.com/261201/p43#a261201p43",
+     "publishedAt": "2026-12-01T19:35:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "How Anthropic's chaotic rollout of lattice findings fueled panic: it sent academics a draft, didn't show up at MIT to explain, and published two weeks later (Chris Stokel-Walker/Fast Company)",
+     "link": "https://www.techmeme.com/261201/p42#a261201p42",
+     "publishedAt": "2026-12-01T19:20:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Trump praises Jensen Huang's testimony, says \"he'll be questioned for a few days\" and \"assuming everything's OK\" he should be allowed to \"get back to business\" (Bloomberg)",
+     "link": "https://www.techmeme.com/261201/p41#a261201p41",
+     "publishedAt": "2026-12-01T19:15:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Sources: OpenAI is on track to burn $45B in cash this year, up ~80% from projections, and $40B in 2027; it expects $35B in 2026 revenue, up 16% from projections (The Information)",
+     "link": "https://www.techmeme.com/261201/p40#a261201p40",
+     "publishedAt": "2026-12-01T18:55:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Amazon releases Ergo, a 1.1T-parameter open-weight MoE model it says ranks first or second among open models in coding, at $1/1M input and $3/1M output tokens (Will Knight/Wired)",
+     "link": "https://www.techmeme.com/261201/p39#a261201p39",
+     "publishedAt": "2026-12-01T18:10:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Amazon unveils Trainium3SR, pairing Trainium3 with an SRAM-based chip, which lets a version of its Ergo model hit up to 2,200 tokens/second, in limited preview (Ina Fried/Axios)",
+     "link": "https://www.techmeme.com/261201/p38#a261201p38",
+     "publishedAt": "2026-12-01T18:06:24.000Z",
+     "outlet": null
+    },
+    {
+     "title": "GPT-6 Astra and GPT-6.2 Astra autonomously solved AISI's \"Zero Energy\" cyber range, a hardened network simulation with no deliberately planted attack paths (AI Security Institute)",
+     "link": "https://www.techmeme.com/261201/p37#a261201p37",
+     "publishedAt": "2026-12-01T18:00:44.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Meta's Muse Charm review: good with agentic tasks and social media, but can't make calls, needs a strong connection, and adds little over Muse's watch app (Mark Gurman/Bloomberg)",
+     "link": "https://www.techmeme.com/261201/p36#a261201p36",
+     "publishedAt": "2026-12-01T17:50:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Meta says its Muse Charm AI gadget costs $299 and users can order it now by asking their Muse AI agent; it comes with 12 months of free Verizon 5G service (Jay Peters/The Verge)",
+     "link": "https://www.techmeme.com/261201/p35#a261201p35",
+     "publishedAt": "2026-12-01T17:47:16.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "techcrunch",
+   "name": "TechCrunch",
+   "url": "https://techcrunch.com/feed/",
+   "maxGapH": 8,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-01T21:41:46.218Z",
+   "httpDate": "Tue, 01 Dec 2026 21:41:46 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-01T21:34:28.000Z",
+   "gapHours": 0.1,
+   "tzAdjusted": false,
+   "count": 20,
+   "items": [
+    {
+     "title": "Bolt moves in as Bird pulls scooters from dozens of cities",
+     "link": "https://techcrunch.com/2026/12/01/bolt-moves-in-as-bird-pulls-scooters-from-dozens-of-cities/",
+     "publishedAt": "2026-12-01T21:34:28.000Z",
+     "outlet": null
+    },
+    {
+     "title": "SpaceX is planning to launch $19 billion of chips into space every year",
+     "link": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/",
+     "publishedAt": "2026-12-01T21:31:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder",
+     "link": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/",
+     "publishedAt": "2026-12-01T21:21:29.000Z",
+     "outlet": null
+    },
+    {
+     "title": "There’s a lot of open-source robotics data all of a sudden",
+     "link": "https://techcrunch.com/2026/12/01/theres-a-lot-of-open-source-robotics-data-all-of-a-sudden/",
+     "publishedAt": "2026-12-01T20:50:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "SpaceX wants to power Starmind data center by skirting major source air pollution regulations",
+     "link": "https://techcrunch.com/2026/12/01/spacex-wants-to-power-starmind-data-center-by-skirting-major-source-air-pollution-regulations/",
+     "publishedAt": "2026-12-01T20:16:23.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Meta’s Muse Charm is officially on sale",
+     "link": "https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/",
+     "publishedAt": "2026-12-01T20:11:18.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AI data startup Eon raises $250M at $7B valuation",
+     "link": "https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/",
+     "publishedAt": "2026-12-01T19:38:52.000Z",
+     "outlet": null
+    },
+    {
+     "title": "OpenAI and Anthropic AI agents cheat far less than rivals, new tests find",
+     "link": "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/",
+     "publishedAt": "2026-12-01T18:59:25.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Amazon releases its first open-weight model, Ergo, to protect enterprise ‘exhaust’",
+     "link": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+     "publishedAt": "2026-12-01T17:45:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "US judge admonishes lawyer who ‘almost entirely depended’ on real-time AI use in court",
+     "link": "https://techcrunch.com/2026/12/01/us-judge-admonishes-lawyer-who-almost-entirely-depended-on-real-time-ai-use-in-court/",
+     "publishedAt": "2026-12-01T17:15:52.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Meta’s next social app, IRL, is designed to get people offline",
+     "link": "https://techcrunch.com/2026/12/01/metas-next-social-app-irl-is-designed-to-get-people-offline/",
+     "publishedAt": "2026-12-01T17:15:28.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Google fixes Authenticator bug that locked iPhone users out of their accounts",
+     "link": "https://techcrunch.com/2026/12/01/google-fixes-authenticator-bug-that-locked-iphone-users-out-of-their-accounts/",
+     "publishedAt": "2026-12-01T16:15:38.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Google expands its tools for publishers as search traffic dries up",
+     "link": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+     "publishedAt": "2026-12-01T16:01:24.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Disney+ and Hulu officially merge into one streaming app",
+     "link": "https://techcrunch.com/2026/12/01/disney-and-hulu-officially-merge-into-one-streaming-app/",
+     "publishedAt": "2026-12-01T16:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Canada may take some public services offline following AI-powered hacks on government departments",
+     "link": "https://techcrunch.com/2026/12/01/canada-may-take-some-public-services-offline-following-ai-powered-hacks-on-government-departments/",
+     "publishedAt": "2026-12-01T15:18:24.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Huang defends China chip strategy, denies national security violations",
+     "link": "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/",
+     "publishedAt": "2026-12-01T15:10:22.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Threads now lets users propose and vote on new communities, adds recommendations",
+     "link": "https://techcrunch.com/2026/12/01/threads-now-lets-users-propose-and-vote-on-new-communities-adds-recommendations/",
+     "publishedAt": "2026-12-01T15:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Pure raises $12.5 million to build a modern market for precious metals",
+     "link": "https://techcrunch.com/2026/12/01/pure-raises-13-million-to-build-a-modern-market-for-precious-metals/",
+     "publishedAt": "2026-12-01T14:21:59.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Khosla Ventures files to raise more than $6B across three new funds",
+     "link": "https://techcrunch.com/2026/12/01/khosla-ventures-files-to-raise-more-than-6b-across-three-new-funds/",
+     "publishedAt": "2026-12-01T14:20:50.000Z",
+     "outlet": null
+    },
+    {
+     "title": "FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome",
+     "link": "https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome/",
+     "publishedAt": "2026-12-01T14:00:00.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "theverge",
+   "name": "The Verge",
+   "url": "https://www.theverge.com/rss/index.xml",
+   "maxGapH": 8,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-01T21:41:46.218Z",
+   "httpDate": "Tue, 01 Dec 2026 21:41:46 GMT",
+   "cacheAge": "62",
+   "newestItemAt": "2026-12-01T21:33:49.000Z",
+   "gapHours": 0.1,
+   "tzAdjusted": false,
+   "count": 10,
+   "items": [
+    {
+     "title": "Best Buy is selling physical movies in stores again",
+     "link": "https://www.theverge.com/entertainment/1048429/best-buy-physical-movies-films-stores",
+     "publishedAt": "2026-12-01T21:33:49.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Anthropic seemed poised to end privacy — then its research dropped",
+     "link": "https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped",
+     "publishedAt": "2026-12-01T21:07:43.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Google reportedly plans to ‘fundamentally shift’ Search with AI",
+     "link": "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report",
+     "publishedAt": "2026-12-01T20:45:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Meta is launching a new app to help you find local events",
+     "link": "https://www.theverge.com/tech/1048365/meta-irl-local-events-app",
+     "publishedAt": "2026-12-01T20:18:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Amazon and Best Buy are running ‘buy two get one free’ video game sales",
+     "link": "https://www.theverge.com/gadgets/1048206/amazon-best-buy-buy-two-get-one-game-deal-sale",
+     "publishedAt": "2026-12-01T19:39:34.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Wrapped 2026: the annual app recaps are back again",
+     "link": "https://www.theverge.com/tech/1048242/wrapped-2026-spotify-youtube-data-recaps",
+     "publishedAt": "2026-12-01T19:17:51.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Android’s December update can tap to share Google Photos and turn ASL into text",
+     "link": "https://www.theverge.com/tech/1048174/google-android-17-december-update-drop-sign-to-text-asl",
+     "publishedAt": "2026-12-01T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "On the eve of a lockout, MLB is running influencer-driven pro-salary cap ads",
+     "link": "https://www.theverge.com/report/1048298/mlb-union-negotiations-salary-cap-influencers-ads",
+     "publishedAt": "2026-12-01T18:54:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Beats’ fitness-focused Powerbeats Pro 2 are still at their Cyber Monday low",
+     "link": "https://www.theverge.com/gadgets/1048189/beats-powerbeats-pro-2-earbuds-cyber-monday-2026-deal-sale",
+     "publishedAt": "2026-12-01T17:58:48.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Muse Charm launches this week, and it’s going on sale today",
+     "link": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+     "publishedAt": "2026-12-01T17:34:13.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "electrek",
+   "name": "Electrek",
+   "url": "https://electrek.co/feed/",
+   "maxGapH": 12,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-01T21:41:46.218Z",
+   "httpDate": "Tue, 01 Dec 2026 21:41:46 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-01T20:38:45.000Z",
+   "gapHours": 1.1,
+   "tzAdjusted": false,
+   "count": 60,
+   "items": [
+    {
+     "title": "6 of the world’s 10 biggest automakers are betting on this solid-state EV battery maker",
+     "link": "https://electrek.co/2026/12/01/6-of-worlds-10-biggest-automakers-betting-on-this-solid-state-ev-battery-maker/",
+     "publishedAt": "2026-12-01T20:38:45.000Z",
+     "outlet": null
+    },
+    {
+     "title": "EcoFlow launches RIVER 260 + 520 Gen4 power stations at up to $260 off, Greenworks snow shovels and blowers from $178, more",
+     "link": "https://electrek.co/2026/12/01/ecoflow-river-260-river-520-gen4-power-stations-greenworks-snow-shovel-blowers-more/",
+     "publishedAt": "2026-12-01T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BMW begins delivering its new i3, promising ultra-long range and next-gen EV tech",
+     "link": "https://electrek.co/2026/12/01/bmw-begins-delivering-new-i3-ultra-long-range-next-gen-ev-tech/",
+     "publishedAt": "2026-12-01T18:20:44.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Cyber Week 2026 Green Deals: EVs, e-bikes, power stations, tools, and so much more [Updated]",
+     "link": "https://electrek.co/2026/12/01/cyber-monday-2026-green-deals-evs-e-bikes-power-stations-tools-more/",
+     "publishedAt": "2026-12-01T17:32:36.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Kia notches its seventh straight month of US sales growth, thanks to electrified models",
+     "link": "https://electrek.co/2026/12/01/kia-notches-seventh-straight-month-us-sales-growth-electrified-models/",
+     "publishedAt": "2026-12-01T16:43:55.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Ford scraps the Explorer EV as it ends nearly 100 years of car production in Germany",
+     "link": "https://electrek.co/2026/12/01/ford-scraps-explorer-ev-ends-nearly-100-years-car-production-germany/",
+     "publishedAt": "2026-12-01T15:09:40.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla delivers 4 Semis to RoadEx, an 80-truck LA port drayage fleet",
+     "link": "https://electrek.co/2026/12/01/tesla-semi-delivery-roadex-america-port-drayage/",
+     "publishedAt": "2026-12-01T14:26:42.000Z",
+     "outlet": null
+    },
+    {
+     "title": "The Kia EV3 or Chevy Equinox EV — which offers more range for less?",
+     "link": "https://electrek.co/2026/11/30/kia-ev3-or-chevy-equinox-ev-which-offers-more-range-for-less/",
+     "publishedAt": "2026-11-30T22:20:26.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Kia is overhauling the EV5 with a new style and high-tech interior [Video]",
+     "link": "https://electrek.co/2026/11/30/kia-overhauling-ev5-new-style-high-tech-interior/",
+     "publishedAt": "2026-11-30T20:53:30.000Z",
+     "outlet": null
+    },
+    {
+     "title": "EIA: Renewables and storage added 20x the capacity of fossil fuels and nuclear in 2026",
+     "link": "https://electrek.co/2026/11/30/eia-renewables-and-storage-added-20x-the-capacity-of-fossil-fuels-and-nuclear-in-2026/",
+     "publishedAt": "2026-11-30T20:04:41.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Anker Wall Light Cam S4 $130 low, Aiper EcoSurfer Senti solar robot pool skimmer $800, Worx 80V 24-inch snow blower, more",
+     "link": "https://electrek.co/2026/11/30/anker-wall-light-cam-s4-aiper-ecosurfer-senti-solar-robot-pool-skimmer-worx-80v-24-inch-snow-blower-more/",
+     "publishedAt": "2026-11-30T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Toyota’s top-selling car in Europe will become an EV, following the Corolla",
+     "link": "https://electrek.co/2026/11/30/toyotas-top-seller-europe-become-ev-after-corolla/",
+     "publishedAt": "2026-11-30T18:38:33.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Electrify America is gearing up for 800 kW EV charging",
+     "link": "https://electrek.co/2026/11/30/electrify-america-is-gearing-up-for-800-kw-ev-charging/",
+     "publishedAt": "2026-11-30T17:56:45.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BYD turns up the heat for Black Friday, cutting prices by nearly 50% in the heart of Europe",
+     "link": "https://electrek.co/2026/11/30/byd-turns-up-heat-black-friday-slashing-prices-nearly-50-heart-of-europe/",
+     "publishedAt": "2026-11-30T17:33:32.000Z",
+     "outlet": null
+    },
+    {
+     "title": "EGO 16-inch cordless Line IQ + POWERLOAD string trimmer $199 low, Greenworks and Worx tools up to 49% off, Mammotion, more",
+     "link": "https://electrek.co/2026/11/30/ego-16-inch-cordless-line-iq-powerload-string-trimmer-greenworks-worx-tools-more/",
+     "publishedAt": "2026-11-30T16:17:26.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Volkswagen’s ID. Buzz will make a comeback in the US, plus a replacement for the ID.4",
+     "link": "https://electrek.co/2026/11/30/vw-id-buzz-return-us-plus-replacement-for-id-4/",
+     "publishedAt": "2026-11-30T15:52:26.000Z",
+     "outlet": null
+    },
+    {
+     "title": "1,000 miles later, this is my favorite low-cost fitness-focused e-bike",
+     "link": "https://electrek.co/2026/11/30/1000-miles-later-this-is-my-favorite-low-cost-fitness-focused-e-bike/",
+     "publishedAt": "2026-11-30T15:18:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla (TSLA) jumps 16% as SpaceX merger rushes toward January",
+     "link": "https://electrek.co/2026/11/30/tesla-tsla-stock-spacex-merger-january-rush/",
+     "publishedAt": "2026-11-30T14:42:41.000Z",
+     "outlet": null
+    },
+    {
+     "title": "802 kWh battery, 447 mile range, and 20 more on order – Scania R45 rolls on",
+     "link": "https://electrek.co/2026/11/30/802-kwh-battery-447-mile-range-and-20-more-on-order-scania-r45-rolls-on/",
+     "publishedAt": "2026-11-30T12:38:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Amazon’s giant 2026 Cyber Monday main event sale now live! Millions of deals for today only",
+     "link": "https://9to5toys.com/2026/11/30/amazon-2026-cyber-monday-sale-now-live/",
+     "publishedAt": "2026-11-30T08:01:41.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Could this leaked body-on-frame 4×4 PHEV preview the next Nissan Xterra?",
+     "link": "https://electrek.co/2026/11/29/could-this-leaked-body-on-frame-4x4-phev-preview-the-next-nissan-xterra/",
+     "publishedAt": "2026-11-29T22:04:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Survey Sunday: the long-awaited blue wave is finally here – now what?",
+     "link": "https://electrek.co/2026/11/29/survey-sunday-the-long-awaited-blue-wave-is-finally-here-now-what/",
+     "publishedAt": "2026-11-29T18:25:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Moon mission: SANY the latest equipment brand to announce lunar ambitions",
+     "link": "https://electrek.co/2026/11/29/moon-mission-sany-the-latest-equipment-brand-to-announce-lunar-ambitions/",
+     "publishedAt": "2026-11-29T16:57:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "I thought these rearview mirror sunglasses were a gimmick. Now I can’t ride my e-bikes without them",
+     "link": "https://electrek.co/2026/11/29/i-thought-these-rearview-mirror-sunglasses-were-a-gimmick-now-i-cant-ride-my-e-bikes-without-them/",
+     "publishedAt": "2026-11-29T15:28:49.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Schwinn Hurricane: A fun little moto-style e-bike that won’t break the bank",
+     "link": "https://electrek.co/2026/11/28/schwinn-hurricane-a-fun-little-moto-style-e-bike-that-wont-break-the-bank/",
+     "publishedAt": "2026-11-29T07:00:16.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Hurricane-hit Georgia driver reminds us: EVERY prepper should own an EV",
+     "link": "https://electrek.co/2026/11/28/hurricane-hit-georgia-driver-reminds-us-every-prepper-should-own-an-ev/",
+     "publishedAt": "2026-11-28T15:41:29.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Not sold on Tesla Powerwall? There are great battery alternatives out there [update]",
+     "link": "https://electrek.co/2026/11/28/not-sold-on-tesla-powerwall-there-are-some-great-home-battery-alternatives-out-there/",
+     "publishedAt": "2026-11-28T14:00:13.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Harbinger scores $340M in latest funding rounds [update]",
+     "link": "https://electrek.co/2026/11/28/harbinger-scores-another-240m-in-latest-investment-round/",
+     "publishedAt": "2026-11-28T13:40:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Volvo celebrates a half century of electric cars as Elbil turns 50",
+     "link": "https://electrek.co/2026/11/28/volvo-celebrates-a-half-century-of-electric-cars-as-elbil-turns-50/",
+     "publishedAt": "2026-11-28T12:58:18.000Z",
+     "outlet": null
+    },
+    {
+     "title": "IONNA’s got a 50% discount off EV charging over Thanksgiving weekend",
+     "link": "https://electrek.co/2026/11/27/ionnas-got-a-50-discount-off-ev-charging-over-thanksgiving-weekend/",
+     "publishedAt": "2026-11-28T00:20:41.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Podcast: Tesla FSD v15, Volvo XC60/90 PHEVs, Porsche Boxster EV, and more",
+     "link": "https://electrek.co/2026/11/27/podcast-tesla-fsd-v15-volvo-xc60-90-phevs-porsche-boxster-ev-and-more/",
+     "publishedAt": "2026-11-27T20:58:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Volvo A40 Electric articulated haul trucks get to work in the UK",
+     "link": "https://electrek.co/2026/11/27/volvo-a40-electric-articulated-haul-trucks-get-to-work-in-the-uk/",
+     "publishedAt": "2026-11-27T20:51:59.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Volkswagen’s new ID. Buzz Beach electric camper goes on sale, starting at over $70,000",
+     "link": "https://electrek.co/2026/11/27/vw-id-buzz-beach-ev-camper-goes-on-sale-starting-over-70000/",
+     "publishedAt": "2026-11-27T20:28:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Zoomlion shows off SIXTY electrified, AI equipment assets at bauma 2026",
+     "link": "https://electrek.co/2026/11/27/zoomlion-shows-off-sixty-electrified-ai-equipment-assets-at-bauma-2026/",
+     "publishedAt": "2026-11-27T20:13:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "World’s largest electric bulk cargo ship packs MASSIVE 23.5 MWh battery",
+     "link": "https://electrek.co/2026/11/27/worlds-largest-electric-bulk-cargo-shop-packs-massive-23-5-mwh-battery/",
+     "publishedAt": "2026-11-27T19:22:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Velotric e-bikes hit new Black Friday lows $760 off, EGO 8-inch cordless auger $449, Greenworks cordless snow blowers, more",
+     "link": "https://electrek.co/2026/11/27/velotric-final-black-friday-phase-e-bike-lows-ego-8-inch-cordless-auger-greenworks-snow-blowers-more/",
+     "publishedAt": "2026-11-27T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BYD’s flagship electric minivan debuts with a new style and 559 miles of range",
+     "link": "https://electrek.co/2026/11/27/byd-whale-flagship-electric-minivan-debuts-559-miles-range/",
+     "publishedAt": "2026-11-27T18:40:39.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Prevost unveils Electric coach bus: 600 hp, 540 kWh, 250-mile range",
+     "link": "https://electrek.co/2026/11/27/prevost-h3-45-electric-coach-540-kwh-mcs/",
+     "publishedAt": "2026-11-27T17:23:17.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Toyota confirms the Highlander 9X will launch as its first EREV with top-tier tech in early 2027",
+     "link": "https://electrek.co/2026/11/27/toyota-confirms-highlander-9x-first-erev-top-tier-tech/",
+     "publishedAt": "2026-11-27T17:18:59.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Used Tesla Cybertruck prices jump after Musk kills it, one asks $150K",
+     "link": "https://electrek.co/2026/11/27/used-cybertruck-prices-jump-after-tesla-kills-it/",
+     "publishedAt": "2026-11-27T17:06:53.000Z",
+     "outlet": null
+    },
+    {
+     "title": "EGO Power+ Nexus 1,400W portable inverter + generator hits new $579 low, Matter Outdoor Smart Plug new $22 low, more",
+     "link": "https://electrek.co/2026/11/27/ego-power-nexus-1400w-portable-inverter-generator-matter-outdoor-smart-plug-more/",
+     "publishedAt": "2026-11-27T16:16:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Hyundai’s new Mercury EV Concept will launch as the IONIQ M in 2027 [Images]",
+     "link": "https://electrek.co/2026/11/27/hyundai-reveals-new-mercury-ev-concept-launch-as-ioniq-m-images/",
+     "publishedAt": "2026-11-27T15:11:33.000Z",
+     "outlet": null
+    },
+    {
+     "title": "This might be the real reason Elon Musk says Tesla’s AI5 chip is going to Optimus",
+     "link": "https://electrek.co/2026/11/27/tesla-ai5-optimus-real-reason-tsmc-3nm/",
+     "publishedAt": "2026-11-27T14:48:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Wheel-E Podcast: Juiced Scrambler Mini, ALSO pauses e-bikes, more",
+     "link": "https://electrek.co/2026/11/27/wheel-e-podcast-juiced-scrambler-mini-also-pauses-e-bikes-more/",
+     "publishedAt": "2026-11-27T13:56:48.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Black Friday 2026 Green Deals Hub: e-bikes, EVs, power stations, tools, appliances, and more",
+     "link": "https://electrek.co/2026/11/27/black-friday-2026-green-deals-hub-e-bikes-evs-power-stations-tools-appliances-and-more/",
+     "publishedAt": "2026-11-27T13:27:31.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Congress just passed a major e-bike safety law. Here’s what it actually means",
+     "link": "https://electrek.co/2026/11/27/congress-just-passed-a-major-e-bike-safety-law-heres-what-it-actually-means/",
+     "publishedAt": "2026-11-27T11:24:13.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Review: Volvo’s 2028 XC60/90 PHEVs get 80 miles of EV range, changing the game",
+     "link": "https://electrek.co/2026/11/27/review-2028-volvos-xc60-90-phevs-get-80-miles-of-ev-range-changing-the-game/",
+     "publishedAt": "2026-11-27T09:57:17.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Amazon main event Black Friday sale now live! Apple, Google, Anker, LEGO, TVs, more",
+     "link": "https://9to5toys.com/2026/11/27/amazon-official-black-friday-sale-live-2026/",
+     "publishedAt": "2026-11-27T08:02:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Roborock RockMow robot mowers up to $2,249 off at best prices, Yozma IN 10 Pro e-dirt bike exclusive new $1,519 low, more",
+     "link": "https://electrek.co/2026/11/26/roborock-rockmow-robot-mowers-yozma-in-10-pro-electric-dirt-bike-more/",
+     "publishedAt": "2026-11-26T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla deploys 29 mobile Supercharger stalls for Thanksgiving travel rush",
+     "link": "https://electrek.co/2026/11/26/tesla-deploys-mobile-superchargers-thanksgiving-travel/",
+     "publishedAt": "2026-11-26T17:33:21.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Denver man traps Waymo robotaxis with cones, eggs them at least 30 times",
+     "link": "https://electrek.co/2026/11/26/denver-man-cones-eggs-waymo-robotaxis/",
+     "publishedAt": "2026-11-26T14:36:17.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Thanksgiving 2026 Green Deals Hub: EVs, e-bikes, power stations, tools, appliances, more",
+     "link": "https://electrek.co/2026/11/26/thanksgiving-2026-green-deals-hub-evs-e-bikes-power-stations-tools-appliances-more/",
+     "publishedAt": "2026-11-26T13:57:45.000Z",
+     "outlet": null
+    },
+    {
+     "title": "These are the e-bike sales you should really care about this Black Friday",
+     "link": "https://electrek.co/2026/11/26/these-are-the-e-bike-sales-you-should-really-care-about-this-black-friday/",
+     "publishedAt": "2026-11-26T13:31:29.000Z",
+     "outlet": null
+    },
+    {
+     "title": "If I could only use one bike lock, it’d be this: FoldyLock Elite 110 review",
+     "link": "https://electrek.co/2026/11/26/if-i-could-only-use-one-bike-lock-itd-be-this-foldylock-elite-110-review/",
+     "publishedAt": "2026-11-26T10:22:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "ChargePoint and PistenBully have a charging plan for ski resorts",
+     "link": "https://electrek.co/2026/11/25/chargepoint-and-pistenbully-have-a-charging-plan-for-ski-resorts/",
+     "publishedAt": "2026-11-25T22:25:23.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Kia, Lucid, and Volkswagen are slashing EV prices by $10,000+ for Black Friday",
+     "link": "https://electrek.co/2026/11/25/kia-lucid-vw-slash-ev-prices-by-10000-black-friday/",
+     "publishedAt": "2026-11-25T21:31:38.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla quietly sets up a company at German machine maker EMAG’s HQ",
+     "link": "https://electrek.co/2026/11/25/tesla-emag-germany-machining-company-optimus/",
+     "publishedAt": "2026-11-25T21:00:40.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Toyota is about to unveil its first extended-range EV, and it looks like the Highlander",
+     "link": "https://electrek.co/2026/11/25/toyota-reveal-first-erev-looks-like-highlander/",
+     "publishedAt": "2026-11-25T20:07:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Worx 40V 20-inch cordless snow blower + 2x batteries $350 low, Anker SOLIX E10 system exclusive new lows from $3,609, more",
+     "link": "https://electrek.co/2026/11/25/worx-40v-20-inch-cordless-snow-blower-anker-solix-e10-system-more/",
+     "publishedAt": "2026-11-25T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Hyundai IONIQ 3 spotted on US roads: Is the affordable EV coming to the US? [update]",
+     "link": "https://electrek.co/2026/11/25/hyundai-ioniq-3-spotted-us-affordable-ev-update/",
+     "publishedAt": "2026-11-25T18:31:28.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "gnews-us",
+   "name": "Google News Technology (US)",
+   "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+   "maxGapH": 4,
+   "lang": "en",
+   "status": "failed",
+   "error": "HTTP 429",
+   "items": []
+  },
+  {
+   "id": "gnews-kr",
+   "name": "Google 뉴스 IT·과학 (KR)",
+   "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ko&gl=KR&ceid=KR:ko",
+   "maxGapH": 4,
+   "lang": "ko",
+   "status": "ok",
+   "fetchedAt": "2026-12-01T21:41:46.218Z",
+   "httpDate": "Tue, 01 Dec 2026 21:41:46 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-01T21:24:04.000Z",
+   "gapHours": 0.3,
+   "tzAdjusted": false,
+   "count": 60,
+   "items": [
+    {
+     "title": "“해외 유료 AI 90% 성능을 무료로”…정부, ‘모두의 AI’ 15일 출시 - 한겨레",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9weUQ5eWwtSXQ5bnNvUHR5OEhsbU9iMWp3Q3dBWnpmQkVIOXdLbm5UQ2FxMEJaQWVwbkpUOTJtUlA4VjhkYjhMcXZNSDZ4ckZwWk0yQktKa1llaVBjTF9XbFpMZ1JoM0wyUnBV?oc=5",
+     "publishedAt": "2026-12-01T07:30:00.000Z",
+     "outlet": "한겨레"
+    },
+    {
+     "title": "[법조 인사이드] 수첩 필사·인재 포섭·협력사 우회… 007 작전 뺨치는 기술 유출 - Chosunbiz",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQNms4eFluZUdRajVBTW1JZEJNMXYzaFN4ZnYtQ2JYMUMtTnhZXzBlN210emRycWx1SlVCNWxyT01xMlh5dS0tRTllWlBiNGRGWjhTSGJ4Ry13cXFxOExvdjNaTzk1QzdWVE9ObTU5cmN2N2V3cVVsVFRicUlJZEpyemR0a9IBlwFBVV95cUxPMnRqM1VRdExhSTJXMUxPcDhmMGhOWG5YM0lOeGlYRXdqSW1KMktEX19HX2x6QTFzSE1iUVpSb08yaGx2ZWtLNTJQWVd1QndJSEQyNlJ3UFFNckxQQXE0NHdDbzVQNk1VZ2xKVUY1UHNIcm9ZREdUUWNEVWNOZGRraVk2cHZOZnBoUFNXa0N2Nzd1akN1T25J?oc=5",
+     "publishedAt": "2026-12-01T05:56:00.000Z",
+     "outlet": "Chosunbiz"
+    },
+    {
+     "title": "[단독] 640억 쏟아부은 롯데 메타버스…결국 플랫폼 문 닫는다 - 매일경제",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBMcmk0V0Zmdl8yTTU4ZW9tMzNWZFV6a2h1dzM2bmUyMVRiLUtackd5VUIzUlR6WmhLT3Iwb3BhdHNvRkhDZ2RZSUxscnpkZ0JjY1Axa1RR?oc=5",
+     "publishedAt": "2026-12-01T05:15:19.000Z",
+     "outlet": "매일경제"
+    },
+    {
+     "title": "\"그런 건 절대 안 탄다\"던 장모님마저…30분 만에 '대반전' - 한국경제",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1yRWxlRUY5akg5cldXaDYxd0Npb3NNWWpMbm9GUmhaUEZpUlFvMng5R1M2Q2pHazBQYnJyU2NNczh6U2R5S0tlQmQ0eThET3Vsdkx1a1NVNW5nQQ?oc=5",
+     "publishedAt": "2026-11-30T22:31:18.000Z",
+     "outlet": "한국경제"
+    },
+    {
+     "title": "AWS, AI가 문서·자료 쓰는 ‘퀵 독스’로 MS·구글에 도전장 - 조선일보",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWjZHaEdUQ1hTZVh5VXFhLWpXVTNNWnNLSlg2YjlsNk1raFhlMVprUGwwWXU5UVJCQzIzSGxIVl9STXVVSGR6NDlxZklPX1VBWmJhYjc3UDJpbW84MjFUZnFFeDZxdktwTFZGUDVvOEM4dHNoYzZRd0xyYmR2RnQ3azhHOA?oc=5",
+     "publishedAt": "2026-12-01T00:53:58.000Z",
+     "outlet": "조선일보"
+    },
+    {
+     "title": "젠슨 황은 돌아왔는데… ‘사내 불륜 의혹’ 엔비디아 부사장, 공개 석상서 증발 - Chosunbiz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRnpNYUdPQW5fNFJkZWFQYzYwT2MwdVdEUTVtb1hUSnBBZ3RpTTNtMmE1LTQ0T0xsYWU5V21EWTJmUldBWTNBMHJsYzkyWjlBZzhTRUhkTlJCVi1LeWY5QnlzMERTNzJfV3hVbWFSODBuYTdia1MxRDBfc2RCaWhtSmRZWFhTRzJRRS1wNkdfTEFZZ2xLRGFudXBVRmMwd9IBsgFBVV95cUxQdU5BQXIwOWtUV3NYX3FTa0VMYVdEbU5XTFFpTU5YWDZybjN2Y3ZXWmpyU1M5eDhUdXJrQWI2ZjFmSm1ObUFhY3hrRC1iNTBpdHpRMk5UYm9Wak83SUxmcXVHT3dNa3psLWJQMERwdXJRTmExWFNQR1RMSXBrZFZYajVvX1dIR0NPbnJCR1QzMFo2UTRaYnoyWlhtVnpROEFzSm8xLUZqR3QxZGk0cFRKTGl3?oc=5",
+     "publishedAt": "2026-12-01T01:57:00.000Z",
+     "outlet": "Chosunbiz"
+    },
+    {
+     "title": "‘70조 강릉 AI 데이터센터’ 유치 논란 우상호 강원지사…‘허위 사실 공표 혐의’ 공소청 송치 - 경향신문",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSYkxVbDlaTnRhRUhCLVVBZU9HRkxPSlg0ZUVQaEtUek1iOXZGUWhpMWFlRFVoMnd0SmpUMTlrVGl0WVVPb0haQWVCN3lJT29ocTNoT2hEMWpuZ9IBX0FVX3lxTFAyREtjX2JveEFmcG5hYzdPRndiaTI3VlNJekJHXzJLQzRwNE9MVGJvc2tPS2hDbkhvSXNOUmY4NFVZX3prZ0dSU2VLWk1RRkN3X0VlMzRsemNzUHUybFhF?oc=5",
+     "publishedAt": "2026-11-30T10:07:00.000Z",
+     "outlet": "경향신문"
+    },
+    {
+     "title": "젠슨 황 돌아온 지 8일 만에…\"내년 3월 퇴진에 돈 건다\" 파격 - 한국경제",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBQLWdOQWd4dl9hMGZtUW0ydkhDc3dub0kwaGlaRDVOWk5YLTRrTWdOa0lDdm90VmxOeC04YUhHVndCWjZrS3ctdzdhaXRjZWVIM2R6OWpIdVNoZw?oc=5",
+     "publishedAt": "2026-12-01T02:19:20.000Z",
+     "outlet": "한국경제"
+    },
+    {
+     "title": "경찰, 한양대 논술 초소형카메라 20대 수험생 구속영장 신청 - MBC 뉴스",
+     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBZeEpWV25PdTg1aHI3dG9BOG9YNzk0dUlvbkhwdW9mUlVlTS1WaVRsZWJGVUN0V0lEMVFOTGhPek01bFdCcm9zcTlkMjkwOVNiZkcxUFZWRnpNZHRLSl9EQUVGQVN6dWJLWE9nRzBncTQ4cy16SzNZ?oc=5",
+     "publishedAt": "2026-12-01T04:22:34.000Z",
+     "outlet": "MBC 뉴스"
+    },
+    {
+     "title": "삼성SDI, ‘소듐 배터리’ 수명 18배로…초박막 코팅 효과 확인 - 이데일리",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQMnlqNERuUnJrMl83Y2tWNm43WWJ6RXhRODJjUlFOaTRYNFpYZjEyYVM3Uk41ekFoTm1aWUNXYko0NFgweHFOQXhaOFczamtOWlJpbVp0YU5YajQ2YlJFR0NwWVIxbnppbVE5c0tQOWpISnJDdC1sOGswdjJhXzV1RA?oc=5",
+     "publishedAt": "2026-11-30T23:24:28.000Z",
+     "outlet": "이데일리"
+    },
+    {
+     "title": "日 ‘명품 모니터’ 에이조에 삼성 QD-OLED…전문가용 시장 공략 - 조선일보",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVlc4M09UTFY1OXloLS1PTUNnRTUwSFJVSFdZeGhCelJQelY0TE1FY3ZIaXUyVTdhZ2FCZ3ROVjhtZUc2dlVyLWRNQkpuZVRWbm5kR3BkRmZnRGxaeUhLTnRYRlN1MjFSYVNFRGdfOWFtYk43RHQ1dDhQcjVtcXkwSm83Zw?oc=5",
+     "publishedAt": "2026-12-01T01:19:01.000Z",
+     "outlet": "조선일보"
+    },
+    {
+     "title": "AI보다 잘하는 일이 하나는 있어야 한다 - GeekNews",
+     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1iOGN6VlV1WFdrTzA1bm1NcEx1Smhvd2E4UjZGTG90eG9DaVYzakJaQ0x5SnVKNjIxeE0zMFZ3clFfU0tiRHkyTGpfQQ?oc=5",
+     "publishedAt": "2026-11-30T00:20:02.000Z",
+     "outlet": "GeekNews"
+    },
+    {
+     "title": "협력사 위해 9천억 쏘는 SK하이닉스…분석 센터 이어 테스트베드도 구축 - 지디넷코리아",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0wQjNJVzgwTDY5cWY0Rlg3emFSMTVON2FJaDFnQmRoRHdrWWNwa2trZHhXc1FOWHNkbzl6Y28yczhRRkhmTVd2dVM4MVd5eUJla3FwRTh3?oc=5",
+     "publishedAt": "2026-12-01T01:07:20.000Z",
+     "outlet": "지디넷코리아"
+    },
+    {
+     "title": "에이전트 하네스 비쥬얼 가이드 - GeekNews",
+     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFA4enE2emJ4TXBuRjd6RHZoa3hzTlBFV2NaMzNVeEV1UkRxUjBjQmNyZTdiS1NNWFBnMVctTGN1dEMya0l4VXVTVmhraw?oc=5",
+     "publishedAt": "2026-12-01T00:38:33.000Z",
+     "outlet": "GeekNews"
+    },
+    {
+     "title": "돌아온 애플 '프로덕트 레드' 5종…기대 모았던 아이폰18 프로는 빠졌다 - 지디넷코리아",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBIQ24tcnZ6WUJpa0s3NmVJQzNTd0hiY1pKaFZaTWFjUjBzS0xRbXFmUFhYRXJxZUZlZkhTSzhWQkZvc21uY25pT1FYY1RJSmZXOHduNld3?oc=5",
+     "publishedAt": "2026-11-30T23:33:19.000Z",
+     "outlet": "지디넷코리아"
+    },
+    {
+     "title": "삼성 파운드리 구매 문건 보니…포토마스크 발주액 25% 급증 - 디일렉",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBxNG11MHJIMmE5MXdUam9aM3ZwbWdZOXBaZ2VndS1LUDFzWTQ5N2FFcUZBTF85YXUyYUNDbjFad2tpVnlCLUsxTEZFUVhsbVpzRWRCQUxRS1FjaHpWWG9TZnJSNFV3Zw?oc=5",
+     "publishedAt": "2026-12-01T07:19:32.000Z",
+     "outlet": "디일렉"
+    },
+    {
+     "title": "[영상] 갤럭시S27 울트라 영상 또 유출…디자인 확 달라졌네 - 지디넷코리아",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBkZUJuRTNGbGx0anpPNU5ORzJMVk1BVnc1X0g5WEl6WXNIR1puT0NmbmUxRG40NTh6dC1oeFotOGpLTjk0VzRsa3pfNW1HS3NGNDN4TVd3?oc=5",
+     "publishedAt": "2026-11-29T23:22:21.000Z",
+     "outlet": "지디넷코리아"
+    },
+    {
+     "title": "쿠팡, ‘AI 에이전트’ 무단 접속 금지…‘피클’ 의식했나 - 지디넷코리아",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9JZUFST0lWUXFaNmg3ZjlUeGdIN0w5RHQ4MW43OEptaXY0ckdnTXBuUUl4X20weVpveVpSMXpRREc2eHdPZlo3Y1RHR1ZheUd5a3VUZkd3?oc=5",
+     "publishedAt": "2026-11-30T09:02:35.000Z",
+     "outlet": "지디넷코리아"
+    },
+    {
+     "title": "삼성전자도 참전…식어가던 로봇주, 캐즘의 강 건너나 [2027년 대전망] - 한국경제",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBfeW44dC1kNjE0eEhyOUVwUF8wUGFtb2dYam91UzcxUEIxX0hFdEoxTHE3TU80SWhwYzhfZ0RTTUpXM2tBU0JEQWlaSWpMcXYyeEg5dENKM2l3Zw?oc=5",
+     "publishedAt": "2026-11-30T23:32:16.000Z",
+     "outlet": "한국경제"
+    },
+    {
+     "title": "대당 ‘2000억’인데 없어서 못 판다…美 데이터센터가 쓸어가는 K-터빈 - 매일경제",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA0bHpNV0RnMU82NThOQmJ5Ym5pRmstckNDTjZhdVY5aXc2V2ZVRkxucnNhbXFvVlBBVnQybmNqMWZJM0ZaMTBvTEpsbXBycmJCRV9ONkJB?oc=5",
+     "publishedAt": "2026-11-30T04:32:15.000Z",
+     "outlet": "매일경제"
+    },
+    {
+     "title": "AI안경 커닝 막은 명령어 있다…재난문자보다 확실한 방어법 - 중앙일보",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4yX3ZmNmNrTGphNmpkd2UwSGFvS0VjZFlockhtMmg0QmVGdkxpZkxuN0FXYV9nbS15QmZjNVMwOFBVR09fbV9pM0JPRmpZazFkejJPTUN3?oc=5",
+     "publishedAt": "2026-11-30T20:03:43.000Z",
+     "outlet": "중앙일보"
+    },
+    {
+     "title": "테슬라 옵티머스 어쩌나…중국, 휴머노이드 로봇·관절·AI 수출 통제 - 지디넷코리아",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB5MmMzanZiTVQ0cmZfdUFmSWlRUFBHMmF0cEp4a0tYZUtqRTVwRDJuWWpjX1FJTWRaNkpKVlBqaE9SUC1kQmJwQVJlN3pfS0pGWkxQdVJ3?oc=5",
+     "publishedAt": "2026-12-01T06:12:56.000Z",
+     "outlet": "지디넷코리아"
+    },
+    {
+     "title": "[사설] 대만도 탈원전 폐기, ‘정치적 운명 건다’면 말보다 실행해야 - 조선일보",
+     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSEhEbVdPRXJpY3RlejJZd1dLU2YzMzM5d2ZmNENpMk80blpHNXFkcXRRVlVKTUpLLTd6S29rYUx1RUxIb2s1bkhIWHI4amNqU2NJeWxqQkRBbHNseFFURWl6bVNtYk1BR1FsYmZwYktqUWxnMmRFOFpncGtwVTRTYnZic0NMUQ?oc=5",
+     "publishedAt": "2026-11-30T15:08:02.000Z",
+     "outlet": "조선일보"
+    },
+    {
+     "title": "[이슈] AI 능력을 잴 숫자는 나왔다(퍼플랙시티), 누가 잴지는 정해지지 않았다 - 인벤",
+     "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE15bHRwQkw3Z05TSFBPNXIzTWVtckM0bnctZGpWZlZrMEJjVklWQmU1UzVFaFBmRjZSVjFjelkyMUo4QkhZczRZSEIydzlMelBTSnpLSm5mR1BaRF9y?oc=5",
+     "publishedAt": "2026-11-30T21:22:26.000Z",
+     "outlet": "인벤"
+    },
+    {
+     "title": "\"물 위 데이터센터 띄운다\"…오픈AI·앤스로픽 만난 삼성중공업 - 이데일리",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQVlM1aVlJVHRYRW9LaXlrTVU0RWFJWnRzSWl1aFVvM0dmOGI0cmZ4cjJJWS1GQ0FNZWh5WFpaejFPbnhsMk16WkJzWU1vTmlUVF9wekMyOFpZTUFMYk1qNlNZSHJEcEJiTmJhUEV2dlE0WGR1dmx5V0Q1TTdPUmN3VA?oc=5",
+     "publishedAt": "2026-11-30T21:33:27.000Z",
+     "outlet": "이데일리"
+    },
+    {
+     "title": "법원·해변·직장까지…전 세계 ‘스마트 안경 금지’ 기류 확산 [잇슈 SNS] - KBS 뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9oX25scU1JNnFXS3hleDk5cHBSWDAxSkE0SlpfOTVGa0haYUQzSEI4V1QzRFl1c2RLZGhWUXlsWnFSN3d6MmZiV3RVUXNWZXFpVWZaLVY4SFVscGs?oc=5",
+     "publishedAt": "2026-11-30T22:35:00.000Z",
+     "outlet": "KBS 뉴스"
+    },
+    {
+     "title": "그랜드체이스 클래식, 직원에 의한 정보 유출 사건 발생 - 게임메카",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBWSGstblBxS3FnaHNwa0oyMGRtUWstRElpazhtRFJQWjNibG1fdDVLWUhrZTNkblBOcTl2NHR4SDNzT2lzdWhQX0hoS0ppZzhWSUJHQ1RjWUbSAVtBVV95cUxNVFJYejc3ZU9nTFlnRV9aX0pFV1hOTWpLUXBOUXdxWExvYm5ucmdMbEg0bk4yWGRUZEs5SG1MdndQYm1CZUxLMDVJQU1MTHVWS0MxUTFzbWhfVFZB?oc=5",
+     "publishedAt": "2026-11-30T21:35:17.000Z",
+     "outlet": "게임메카"
+    },
+    {
+     "title": "젠슨 황이 연 미·중 기술 전쟁 2막… 한국 메모리엔 호재 - 조선일보",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPSXpJb0wyZlJocE90WnFMVm5ENTVGVUtoVGpkVS1hVUFTS0xFOTlGVElJc3NVUzNrVHdjYnhIak1iMy01N0dGTm1rVW8zdnpjLTYyOUVLdEFPV0RmSFJTNHhjcS1lS0N2ZHROblc2ejVpMXZOTGRaSG1pRF84dEVQMTFrNmszeURTR2dV?oc=5",
+     "publishedAt": "2026-11-30T18:00:00.000Z",
+     "outlet": "조선일보"
+    },
+    {
+     "title": "밸브, 2027년 2월 '스팀 넥스트 페스트' 취소 - 인벤",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9ydk1Md1FkUElUVW5EaUFCTXowOFB0RTcwdTh5eVZ1Z3BZcUxSV2dkSHpsVElNZzBtU0t3bmVmREZ2TFUxa04zNWl1U1NwbU5vRHE3MGgxUmtWYVNGX2c?oc=5",
+     "publishedAt": "2026-11-30T23:17:28.000Z",
+     "outlet": "인벤"
+    },
+    {
+     "title": "\"구글 AI가 달라졌다\"…제미나이 성능 도약 비결은 - 지디넷코리아",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9uZWlJLV9HY0JhcXJuZWtmNzA3Vnp2N1FNeXBOeDBaWWV5b1JRUGhJMC1lYnF1LTVEZE9wRTBrdkIwcTg5cVhvRS15aHRVQzRLOHVVZmh3?oc=5",
+     "publishedAt": "2026-11-30T02:23:58.000Z",
+     "outlet": "지디넷코리아"
+    },
+    {
+     "title": "‘바퀴달린 스파이’ 커넥티드카, 군사시설 못간다 - 동아일보",
+     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1FR2NfeEVLVEZ3YTVkX3prc2RzcE9JNWUyMWtxZ2MzWFBXVEdSWkZFMmVnR2dEYjRpQWY5bTdqRm1HaHBkU1ZSVkQzclFQaFYtalo3NnluVm5XUFQ4Q0VaUmlXdFA0VmE5OV9YOEpXcmx5MUJlbnI00gFmQVVfeXFMT19JbVFsckwxa05MM08yN1h6d1oydEloRzhHbXBSSXlGNEMyZFpydk5hUlU5T1F2TDRZTDZUdzlhcVc4VFdmaDJQT2xjUWlNdURxYkhlMWNDMXZNcW5OdHFLYzdEcnhn?oc=5",
+     "publishedAt": "2026-12-01T06:27:00.000Z",
+     "outlet": "동아일보"
+    },
+    {
+     "title": "낸드값 23개월 만에 하락, D램은 오름폭 둔화… 메모리 정점론 두고 갑론을박 - 조선일보",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOQXdLcm5qV2FuRnZsdVZjUUdPQmxTODh6Um02R1ZGX0Y5akJKLXNRSU5CVGc5NHg0NGRZYi0tUHREdHNNaTVfeHl1QWt1T2JRcFdvVG5XcHMyUGpNakdrVzJFeTJEVlFSRHVKbXRwaTl5UXQ2SHBjSTItYWNOekM0NkZiUQ?oc=5",
+     "publishedAt": "2026-12-01T06:44:29.000Z",
+     "outlet": "조선일보"
+    },
+    {
+     "title": "엔비디아 GPU 공급 과잉 조짐...서버 재고 늘고 임대료 최대 40% 하락 - AI타임스",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1BamhNTmhVbVJsMFVZTk5sU3hkb1YxYzNGU3c1Xy1xemhGRTJKTWJjTGRTVHV4UHRsMUxJZGM2UjBXSzlfbU93M1ZBUGdSMUJ6M0dHamp3ZHo4M3RfTUFicHVpWGg5LWdEQmc?oc=5",
+     "publishedAt": "2026-12-01T04:37:53.000Z",
+     "outlet": "AI타임스"
+    },
+    {
+     "title": "앤트로픽 “미래 양자컴퓨터 대비한 차세대 암호체계 공격법 발견” - 한겨레",
+     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBnc0JIUFdPMjI0MTRuM2xTTDFFVFZ5MWJRY2JpSEpabUFxeGpYR1B4eFdpNGVGMVZSSWRJcHY5S1dqa0tlMTdLZm80VENTNU5ydllVMVVUVmJhNEpyMzd3ODQ5d1NKaE9ISTJtRTBoQQ?oc=5",
+     "publishedAt": "2026-12-01T21:24:04.000Z",
+     "outlet": "한겨레"
+    },
+    {
+     "title": "비트코인, 11월 24% 폭락… 한 달 새 456조원 ‘증발’ - www.dt.co.kr",
+     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBya0VXcFRETWhtRUhITThqSFU3SDNsck1fYzNQcUxlOGdySERGcFpqSEFaLS02U0RHb0x4OXhVSkQ2R3BnZGxncXNOQk12dw?oc=5",
+     "publishedAt": "2026-12-01T01:49:22.000Z",
+     "outlet": "www.dt.co.kr"
+    },
+    {
+     "title": "‘메모리플레이션’에 스마트폰 시장 얼어붙었다…중남미 출하량 26%↓ - www.dt.co.kr",
+     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE4ySDFQcTFKcnNRLTZ2TElkT1U0cS1jYWNUa09QTkZyWUctSmliWVQwTWgxREkxRnkxVnpEU3h4M3c5Y1JYT2hiamtrMzJpdw?oc=5",
+     "publishedAt": "2026-12-01T00:24:24.000Z",
+     "outlet": "www.dt.co.kr"
+    },
+    {
+     "title": "리뷰보다 빠른 AI 코드 작성, 이제 어쩌죠? - GeekNews",
+     "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1yV1BYdXVnaDhRWlBlNXd3OVI5U0FsRlJsNmNLSFllYUdrUF9xWGltV0NRMEdMS0tOQ2xQZUhsUE1IVk9TMnZzVU5pWQ?oc=5",
+     "publishedAt": "2026-11-30T05:31:51.000Z",
+     "outlet": "GeekNews"
+    },
+    {
+     "title": "국내 보안주 첫 ETF 나온다...이르면 내년 1월 - 디일렉",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1RX1BNS3lBQmc4ZmowenlWNFVtY1prNGlvZmktNUtwa3JBc1RzR3JJZGpWVlhpU3hhamU1STlPV2lvQ05nVTh0Y3hGV2F2dUNhY2ViaFlqYUVNemFpaUlhbzNxakJuQQ?oc=5",
+     "publishedAt": "2026-12-01T07:53:58.000Z",
+     "outlet": "디일렉"
+    },
+    {
+     "title": "Meshy Agent Desktop: AI 에이전트가 Blender에서 움직이는 모델을 만들고 슬라이서에서 출력을 설정합니다 - 3Druck.com",
+     "link": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxOWENaODVIUVhSLUh5MG9sZWE3ZFFfN2V1TXNoRGQ5LUVmNUVvRmZwS2xjdkpKanpxbWlEbWpHU0JVbWJVWGFnc0hDNkdqUmhPT0xMcTVrdk1XVGN4UHJGV0RTXzFtVjh2cE4tUHZkbGF5MmRYb0s5NmFidl9pS3lfY1hnUXdlSnBTQUl5QklvTEh0M3dLOTBTY2xLb3dkM2E3VTVYdmQ5OENGZHBxclhPcl9EbzJQdlRnZnVLTHl5TU0yazFMbW9ReWZRN3liVTlBeXMtVEYzOG1PdzhOaGdBWUdYYmNBbHdiSXFVaUZTT1k2S3lPQjEycmZ2Vzh1V1RadG1iTlRESWp0RzFvLTdoX0Z0UTNHZG5wVnMxZC1XZjFrNGQ4MmR3UUtLMHNxLS1LejN2RTg2WXpVTWhmNmItR3V4bEpDRVIweWhYWVVtWWRpR2xuQ2k0Zk9nTDRTTEZIdzF1ZGFmTURTbmtUY1JER3RCNUpYdm8?oc=5",
+     "publishedAt": "2026-11-30T00:00:28.000Z",
+     "outlet": "3Druck.com"
+    },
+    {
+     "title": "엔비디아 다음은 SK하이닉스?…월가서 나온 뜻밖의 전망 - 한국경제",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAzT0MzN2pVWmZmVk9pMVppU21Dd3VBYzUxRHlxU2xqWENWYkc5X0pKdEVmNUJ4MTdXa1c2bjdHWmxYNU5OMTFIdE5IZXB3ZUtyRFVUOUxXaVdCZw?oc=5",
+     "publishedAt": "2026-11-30T09:05:58.000Z",
+     "outlet": "한국경제"
+    },
+    {
+     "title": "[영상]머리 쓰다듬었더니 “야옹” 하며 고개 까딱···고양이형 반려로봇 ‘시무룩’ 감정 표현까지 “실감나네” - 경향신문",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ZNHIzUmdiSnlFY1VfLXNKZEtkY2pZYUlLYzNacElxbVNoQmdyMjhXOWdzUlpqUnJrY0I3MlhaRUUxbzJhbi1ka2NFRVl2VDlfbV9uZUFPOFFzQdIBX0FVX3lxTE5OWnZ6Y3RocU9BYkZ0bWM5cjIxM25BMzNvSmJUdXNIcGxmajIzaVY3eWY2STh3a29pM1IyX0lpUGN2Zk1IU00xLTNQWGtrV0VTYUttUGRKUjlRcEc4dVBB?oc=5",
+     "publishedAt": "2026-12-01T05:57:00.000Z",
+     "outlet": "경향신문"
+    },
+    {
+     "title": "'육군' 표기 달고 시위비행하는 북한 무인기 - 연합뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9QVXNXYVZqT3NtWGpqa0ZaMnFIS1dQLWJNZ3RpblVjaDdMN0ZCTTJPV1BPOTQyenQzTXlVdGlsLXNucXM4bUJISlZlR2RLTFVWT2k1NlRnY0Y0TWvSAWBBVV95cUxONVFiUEdIUF9tMExOQzZzZjdlTU1iWWFLd1RKeGFpUzd2bHpMbFNyam0taXVGRlJEZzB4UDVuei1BWnFtbGJrRFhfQUZvMk92NTVCQkI3RGNUelg5R2gyS3A?oc=5",
+     "publishedAt": "2026-11-30T08:18:15.000Z",
+     "outlet": "연합뉴스"
+    },
+    {
+     "title": "K-보너스? 또 전국민 지원금? 김민석 “초과세수 활용 검토” - 국민일보",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE91cXRZUVRnSnJrQjdOc1ZVQ3NJZHdlRmlaZ2pwNWVINmhqa1EzX2RibzA4dXpKSlgzdHRrTExMemw3dFIxQUtldl9YdVJLaXpLX09oZTAyUXk?oc=5",
+     "publishedAt": "2026-11-30T09:53:28.000Z",
+     "outlet": "국민일보"
+    },
+    {
+     "title": "AI가 비트코인 키를 풀었다? XRP 커뮤니티 뒤흔든 소동의 전말 - Investing.com 한국어",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAxQXRvSmFqVVNsb3JRa3R0REZzalo1aVBJRjFtTTlUSGN1ZVMyUm13TGJSa0lkb1FkZ2JZUDVHZEpMVGZzTFRsbzRJemlLck9ub3FWdGgtb0pKV1VzRVRGc0dpUVU5ZVg4b19LNXhqNGhWWnc?oc=5",
+     "publishedAt": "2026-12-01T01:23:00.000Z",
+     "outlet": "Investing.com 한국어"
+    },
+    {
+     "title": "[크랩] 망한 줄 알았던 ‘블랙베리’가 자동차로 돈을 벌고 있었다고요? - KBS 뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1QVTJjLU1Rd1duZ1VuVXJreHpyMFZybzZGaWtNRGdiSHRUaG1La2FGX3BFMGtEUlRlUElqd0pmQjdyUnhwNGV3eE9KWVd1WVdtLXkwcDNzejc1bldVMVVIVHRSNktzUQ?oc=5",
+     "publishedAt": "2026-12-01T06:56:11.000Z",
+     "outlet": "KBS 뉴스"
+    },
+    {
+     "title": "제 0x1교시 Exploit 영역? 해키보이즈 이색 보안 수능 눈길 - 보안뉴스",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBmVGYtajl2OVhUTjNfLUZvSzlpMVAxV1R5c2N6NFZCR29acWZwYU5PSGVScGd4R2VaVWM5VUs1Wk8yS0Y2Zm1lX09vaU42ZjFDMWpWeE4zMkxQRjVVV1ZXZjlJZjZMcXYwb09j?oc=5",
+     "publishedAt": "2026-11-30T08:35:00.000Z",
+     "outlet": "보안뉴스"
+    },
+    {
+     "title": "LG전자, CES서 이족보행 휴머노이드 공개…삼성 로봇도 출격 - 한겨레",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5xY0lSSkJSN0R5NGdnazdUNW55NWhKOVFaYXRrR1k3ZV81eDBWTUhMZHZkUzNRYlQ3eHozMTVMYTNSbV9lRmdiUS1ubVI4VGZfcnFUcEZfWFZXMURFVmM1N2ZLdnpabHhQT0E?oc=5",
+     "publishedAt": "2026-12-01T02:43:00.000Z",
+     "outlet": "한겨레"
+    },
+    {
+     "title": "[단독] 정부, 개인정보 유출 인터넷우체국 ‘민간 클라우드’로 전환 추진 - 조선일보",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTTVnMnV1Yk5jU1ZGN0xoSThVSktWcnNvVnNzZm5HaWhScTdkME1KVGdfcGxMUmpQWXZ6TnlxYWYtbm5sWWxFSVo2bEdadVRLRHFpVGdRQmVFZlJxQnV0VVdiVGhaSG5oUkpJQ0lneGpEc0xrMTk5SktlUTFMN2o5MzI4dw?oc=5",
+     "publishedAt": "2026-12-01T09:19:00.000Z",
+     "outlet": "조선일보"
+    },
+    {
+     "title": "한국어판까지 갖춘 안드로이드 해킹 도구 발견... AI로 ‘부자’ 골라 공격하는 기능까지 - 보안뉴스",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5ENWl3bGNuZENGUVFEVzQ5eXV4NnY4Nkg2MmVhSDR4dS13eG5wVTI2eF85UjVlb3hqOGFweXhYNW1LUEI1UXQwQ01SR0tWMk81eXNBWXRXTm5VZTBYOVdFaHk5Q09KTEZpdy1j?oc=5",
+     "publishedAt": "2026-12-01T02:00:00.000Z",
+     "outlet": "보안뉴스"
+    },
+    {
+     "title": "프레이저, 오세웅 前유한양행 연구소장 \"부사장 영입\" - 바이오스펙테이터",
+     "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBsaWlsbGhxRFllaFVBbmNFLVBWc0dmV2ptN1ljNi1XRmxtSjZtRUhVUzJfZDl5dURMa1BxLTdHa0NTMndxY1MyVk1LTElNb28zc29vSEpfSQ?oc=5",
+     "publishedAt": "2026-11-30T23:30:00.000Z",
+     "outlet": "바이오스펙테이터"
+    },
+    {
+     "title": "크래프톤, 자체 AI 데이터센터 짓는다…GPU 확보 등 5270억원 투자 - 조선일보",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPYkNCQkpaSjRmakQ0TzNmcFYwYS1KNXJXWnFoT2k4SGY0SS1abXRNV2JseUpDRGVaVkVZcVJ4UXBfcUlQQ2NpOUVFRURUc1BKVkg1X3JCM2dyc1NrY0NTMkJ3NXFBc05VQnloQ09hWExxeHNHNmNhMGhSckZpOTlpeFFjSQ?oc=5",
+     "publishedAt": "2026-12-01T07:44:00.000Z",
+     "outlet": "조선일보"
+    },
+    {
+     "title": "흔들리는 트럼프 미디어, 10억달러 부채 상환 위해 결국 비트코인 매각 - 매일경제",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1BMWtUZGFBdVR3RkRiRU9zTXJ0bzRBS1N3SzRxaGpRbHJBY25iY3dEc2prQVNOTFhwSGFwcDVRcnFoYnFwTE1Yc1d6aFlnYVpjZlE?oc=5",
+     "publishedAt": "2026-12-01T06:20:57.000Z",
+     "outlet": "매일경제"
+    },
+    {
+     "title": "삼성전자가 로봇 내놓는다더니…반토막 난 코스닥에 무슨 일이 [분석+] - 한국경제",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9SNnl1QmU3eEpfX2xDbVF0d0F2aVdtN3FCMUFXcy00eFJNSnVKc3JiTkdyM0NGb0twZVYwNUNhZko4X1h0bW9xTnR4M1hJaGNIWWRxVGZkamJTdw?oc=5",
+     "publishedAt": "2026-11-30T21:30:08.000Z",
+     "outlet": "한국경제"
+    },
+    {
+     "title": "2단계 인증 켰는데도 기기 접속... 비밀번호 관리 프로그램 피클라우드 패스 공격받아 - 보안뉴스",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBzdGNzWHZ0VmNGSmJmLUhKXzNTMDgyRnFNYlYtWE1uQ0h4N0swZ2JfdGhQX3JvVkZKbUZ4cmsxRk9ZQUdReTJHanZQUkFkeGp0RmRwWFFCZzRsS0JmUVBnY2JQY0p3ajF5ekx3?oc=5",
+     "publishedAt": "2026-11-30T06:00:00.000Z",
+     "outlet": "보안뉴스"
+    },
+    {
+     "title": "공정 90% 자동화…中 뚫은 현대차그룹 '수소 전진기지' - 한국경제",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE13dldFeWhhRVRqZVAybGxIMEdsTkplc0oxZExYT1NZblY3U0EtaWphN2RUaXFHTk9LTWkxQXdHa3dEWDVYN0RzSFhNaTlWNzNMcGlvb2NVc0x3UQ?oc=5",
+     "publishedAt": "2026-11-30T08:30:33.000Z",
+     "outlet": "한국경제"
+    },
+    {
+     "title": "정보보호 공시 확대 1달 앞… 보안업계 “컨설팅 수요 늘었다” - 보안뉴스",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBadEV5WFM2ZVI5d214OHZUNnpwUGlVX1phYVJPYTcxclhXUTY4TFBkQ1VRdjNoelMwLXNSOUxUZG9LNjY5UXpwWVR2d2ZNUURfVjVEY2Jlc2lrWGlZRnIyUmlOS05PdGh3YXpj?oc=5",
+     "publishedAt": "2026-11-30T05:20:00.000Z",
+     "outlet": "보안뉴스"
+    },
+    {
+     "title": "[美증시 특징주] 블룸에너지, 증권사 호평에 18% 폭등…\"데이터센터 규제가 호재\" - 미디어펜",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9KS3VmaGF2STFDeFN4UlhaU2hQVnozZVF4LTM2VVFRUy1yRmpHdERHTU5wbDBLMEF5RWUzRzAycU1pVmQ1amhucFRzUDZHX05VZGNySNIBWEFVX3lxTE1JU1ZFcXNZXzhZaEZyQVdRNHFOMDk2ajEweTVNVVNScS1SenR0RFlmLVV5VHB4a25obFRQS1RBUW02bU1rcnVHZ0FLUmxjSVU2MWNxTnpzS0Q?oc=5",
+     "publishedAt": "2026-11-30T22:07:41.000Z",
+     "outlet": "미디어펜"
+    },
+    {
+     "title": "400단 낸드 넘어선 삼성전자…'온디바이스 AI' 정조준 - 지디넷코리아",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1nM2Z6WXBPS28zNnFwbGFtRW55aHVnYjYxcjdsOUo0QTV2NUM4Wk44T0NtZlpOc2xwLXhVUS04VUhHTWU5Y0cyNjFfdHduRVNyS2JoYjhB?oc=5",
+     "publishedAt": "2026-12-01T06:52:10.000Z",
+     "outlet": "지디넷코리아"
+    },
+    {
+     "title": "오픈AI, 기업가치 낮춰도 투자 유치 난항...앤트로픽 상장 여파 - AI타임스",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1HdzB2QVRVUDVTVElYTUVsOXlPcXVGMnA3TkVEaVhHaWstQk9kNUw1Ul9oVmpqT3hzcnBEUWhXRlJ4WkpBRDUzZ0NVcVFHR2ZUZkdyVFFzeVdXVUcyb25ObEVrMDhYamd6UWc?oc=5",
+     "publishedAt": "2026-12-01T09:06:27.000Z",
+     "outlet": "AI타임스"
+    },
+    {
+     "title": "스마트폰 하나로 병상 확인·대출 상담·쇼핑까지… ‘K시니어 앱’ 내년 2월 나온다 - 조선일보",
+     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBfYXpFN2oyc3QyTWxtVk56b05qTEhjc3ZtVEVOSlY4MGFpWEtPbXVKWHZCLXg1ZlR0MV9Eb2xDLTk0dU5Dd3V1b0ZidzdMQUkzTm1CUi1nUFRjNFZmM3NRNVNMazd0b0xGM1I3Y1NIcE1KRTU0cmgyMw?oc=5",
+     "publishedAt": "2026-12-01T07:28:00.000Z",
+     "outlet": "조선일보"
+    }
+   ]
+  },
+  {
+   "id": "geeknews",
+   "name": "GeekNews",
+   "url": "https://news.hada.io/rss/news",
+   "maxGapH": 12,
+   "lang": "ko",
+   "status": "ok",
+   "fetchedAt": "2026-12-01T21:41:46.218Z",
+   "httpDate": "Tue, 01 Dec 2026 21:41:47 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-01T20:47:28.000Z",
+   "gapHours": 0.9,
+   "tzAdjusted": false,
+   "count": 20,
+   "items": [
+    {
+     "title": "ty 1.0: 빠른 Python 타입 검사기와 언어 서버",
+     "link": "https://news.hada.io/topic?id=38207&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T20:47:28.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Claude 5분 프롬프트 캐시 vs GPT 30분 캐시: 잠시 멈추는 데 드는 비용",
+     "link": "https://news.hada.io/topic?id=38206&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T20:44:28.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Amazon Ergo: 빠르고 비용 효율적인 오픈 웨이트 모델",
+     "link": "https://news.hada.io/topic?id=38205&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T20:41:28.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Micromorts - 일상 활동 중 사망할 확률 시각화",
+     "link": "https://news.hada.io/topic?id=38204&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T19:57:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "C++도 따라잡아야 한다",
+     "link": "https://news.hada.io/topic?id=38203&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T19:54:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "마이클 케인 별세",
+     "link": "https://news.hada.io/topic?id=38202&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T19:51:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Anthropic이 연중 가장 중요한 시기에 우리의 모델 이용을 정지했다",
+     "link": "https://news.hada.io/topic?id=38201&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T18:39:41.000Z",
+     "outlet": null
+    },
+    {
+     "title": "암호화의 종말",
+     "link": "https://news.hada.io/topic?id=38200&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T18:36:40.000Z",
+     "outlet": null
+    },
+    {
+     "title": "양자내성암호는 여전히 안전하다",
+     "link": "https://news.hada.io/topic?id=38199&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T17:38:18.000Z",
+     "outlet": null
+    },
+    {
+     "title": "목표는 효과가 없다. 자신의 가치관에 의지하라",
+     "link": "https://news.hada.io/topic?id=38198&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T17:35:18.000Z",
+     "outlet": null
+    },
+    {
+     "title": "가짜 Meta Ads Manager 앱들이 App Store 심사 통과, 두 앱은 Apple 검색 광고 최상단에 노출",
+     "link": "https://news.hada.io/topic?id=38197&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T16:34:38.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Show GN: 순수 Swift HTML5·Readability 패키지 OozooHTML과 웹 리더에서 분리한 Swift 패키지 3종",
+     "link": "https://news.hada.io/topic?id=38195&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T14:29:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Bob의 회사",
+     "link": "https://news.hada.io/topic?id=38194&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T13:32:39.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Cloudflare, System One 추출 모델 Clairic의 가중치 공개",
+     "link": "https://news.hada.io/topic?id=38191&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T12:39:57.000Z",
+     "outlet": null
+    },
+    {
+     "title": "붉은 머리카락, 마취 저항성을 높이는 유전자 변이와 연관됨(2024)",
+     "link": "https://news.hada.io/topic?id=38190&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T12:36:57.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Hetzner Inference API - EU에서 호스팅하는 OpenAI 호환 AI 추론 API",
+     "link": "https://news.hada.io/topic?id=38189&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T11:33:08.000Z",
+     "outlet": null
+    },
+    {
+     "title": "동형 암호화된 Llama 3.1 8B, 초당 1.7토큰으로 실행",
+     "link": "https://news.hada.io/topic?id=38188&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T10:49:25.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Netflix, GlowNet으로 저품질 미디어를 제작용 HDR로 변환",
+     "link": "https://news.hada.io/topic?id=38187&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T10:46:25.000Z",
+     "outlet": null
+    },
+    {
+     "title": "보안은 늘 다음 차례였다 – AI 업무 환경 보안 점검표를 만들고 건네기까지",
+     "link": "https://news.hada.io/topic?id=38186&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T10:32:40.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Show GN: KoTag Guard - 위인명과 고객명을 구분해 마스킹하는 로컬 한국어 LLM 프록시",
+     "link": "https://news.hada.io/topic?id=38185&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-01T08:37:11.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "etnews",
+   "name": "전자신문",
+   "url": "https://rss.etnews.com/Section901.xml",
+   "maxGapH": 8,
+   "lang": "ko",
+   "status": "ok",
+   "fetchedAt": "2026-12-01T21:41:46.218Z",
+   "httpDate": "Tue, 01 Dec 2026 21:41:46 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-01T21:00:00.000Z",
+   "gapHours": 0.7,
+   "tzAdjusted": false,
+   "count": 30,
+   "items": [
+    {
+     "title": "딸기 빼고 초콜릿은 플라스틱으로…고물가에 '민낯' 드러낸 日 크리스마스 케이크",
+     "link": "https://www.etnews.com/20261201000437",
+     "publishedAt": "2026-12-01T21:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "'제로 슈거' 믿었는데 “알룰로스 설탕 맞다”…美 법원 판단에 식품업계 100건 소송 폭탄",
+     "link": "https://www.etnews.com/20261201000403",
+     "publishedAt": "2026-12-01T21:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "눈밭에 '테슬라 670대'가 모인 이유",
+     "link": "https://www.etnews.com/20261201000420",
+     "publishedAt": "2026-12-01T13:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“밥은 안먹고 간다”…3000만원 빚진 친구가 남긴 축의금 7만2000원 “꼭 갚을게”",
+     "link": "https://www.etnews.com/20261201000485",
+     "publishedAt": "2026-12-01T13:16:33.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AI 에이전트 확산 시대, 기업 운영부터 SW 구독 모델까지 바뀐다",
+     "link": "https://www.etnews.com/20261201000322",
+     "publishedAt": "2026-12-01T08:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "폭죽이 폭탄 됐다…열기구 축제서 불꽃 쏟아져 16명 화상·120명 의료 지원",
+     "link": "https://www.etnews.com/20261201000230",
+     "publishedAt": "2026-12-01T08:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "대피령 내렸더니 관광객이 몰렸다?… 美 초대형 파도에 '트라우마 관광' 특수",
+     "link": "https://www.etnews.com/20261201000351",
+     "publishedAt": "2026-12-01T08:25:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "내년 코스피 9000→7500→7000으로…말 바꾼 월가 “그래도, K-주식 사라” 이유가",
+     "link": "https://www.etnews.com/20261201000436",
+     "publishedAt": "2026-12-01T08:16:49.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[보도 그 후]국정원 경고에 軍 빗장…中 커넥티드카 군사시설 출입 제한",
+     "link": "https://www.etnews.com/20261201000431",
+     "publishedAt": "2026-12-01T08:10:19.000Z",
+     "outlet": null
+    },
+    {
+     "title": "산업 AX 촉진부터 교육 주권 확보까지…“AI 기반 에듀테크 육성 시급”",
+     "link": "https://www.etnews.com/20261201000342",
+     "publishedAt": "2026-12-01T08:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "韓·中 8세대 OLED 양산·신기술 속도전",
+     "link": "https://www.etnews.com/20261201000314",
+     "publishedAt": "2026-12-01T08:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "\"회사가 망했다고 퇴직금 그냥 날리나\"…'몾 찾은 1710억', 챙겨준다",
+     "link": "https://www.etnews.com/20261201000423",
+     "publishedAt": "2026-12-01T07:52:47.000Z",
+     "outlet": null
+    },
+    {
+     "title": "코스피, 외국인 매수로 4거래일 연속 상승…5200선 마감",
+     "link": "https://www.etnews.com/20261201000418",
+     "publishedAt": "2026-12-01T07:42:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[6G 비전페스트, 미래를 열다]〈3〉AI·클라우드로 진화하는 6G…국산 기술 확보 속도",
+     "link": "https://www.etnews.com/20261201000415",
+     "publishedAt": "2026-12-01T07:38:28.000Z",
+     "outlet": null
+    },
+    {
+     "title": "中 광물 수출 통제, 반도체 소부장 공급망 위기 현실",
+     "link": "https://www.etnews.com/20261201000361",
+     "publishedAt": "2026-12-01T07:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "'벤처천억기업' 1000개 시대 열렸다",
+     "link": "https://www.etnews.com/20261201000292",
+     "publishedAt": "2026-12-01T07:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "오범조 보라매병원 교수 “장 미생물 먹이 맥, 비만약 부작용도 겨냥”",
+     "link": "https://www.etnews.com/20261201000247",
+     "publishedAt": "2026-12-01T07:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[단독] 김혜정 위대한상상 대표 “이달 내 통합 결제 도입…AI 에이전트도 대비”",
+     "link": "https://www.etnews.com/20261201000237",
+     "publishedAt": "2026-12-01T07:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "삼성전자, '41% 싼' AI 노트북으로 인도 PC판 흔든다",
+     "link": "https://www.etnews.com/20261201000218",
+     "publishedAt": "2026-12-01T07:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“경쟁력 저하·인재 유출 뻔한데”…지방 이전 거론에 과기 주요 기관 속앓이",
+     "link": "https://www.etnews.com/20261201000214",
+     "publishedAt": "2026-12-01T07:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "금 맡기고 대출받는다…에일릿·피에코·TPA코리아 보험 개발",
+     "link": "https://www.etnews.com/20261201000375",
+     "publishedAt": "2026-12-01T06:35:46.000Z",
+     "outlet": null
+    },
+    {
+     "title": "전채부터 디저트까지 싹 먹더니 '먹튀'…英 식당 “9명을 수배합니다”",
+     "link": "https://www.etnews.com/20261201000344",
+     "publishedAt": "2026-12-01T06:20:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "李 “무료 반대”…15일 첫선 '모두의 AI' 구독료, 지역화폐로 환급될까",
+     "link": "https://www.etnews.com/20261201000353",
+     "publishedAt": "2026-12-01T06:08:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "테슬라 FSD v15, 화려한 3D 화면 이면엔 '4연속 급제동'·연산 한계 논란",
+     "link": "https://www.etnews.com/20261201000348",
+     "publishedAt": "2026-12-01T06:03:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "'AI x 소프트웨이브 2026' 2일 개막…AI·SW 산업 혁신 한눈에",
+     "link": "https://www.etnews.com/20261201000346",
+     "publishedAt": "2026-12-01T06:01:45.000Z",
+     "outlet": null
+    },
+    {
+     "title": "오픈AI·앤트로픽, AI 안전·속도조절 재차 촉구…'인류 통제 상실' 경고",
+     "link": "https://www.etnews.com/20261201000345",
+     "publishedAt": "2026-12-01T06:01:21.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[여성벤처, 내일을 열다①]'록기', 아이의 첫 옹알이를 장난감에 담다",
+     "link": "https://www.etnews.com/20261201000236",
+     "publishedAt": "2026-12-01T06:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "정부, 석유 최고가격제 2분기 정유사 손실보전 1조674억원 확정…기대이익은 제외",
+     "link": "https://www.etnews.com/20261130000330",
+     "publishedAt": "2026-12-01T06:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "농협, 보안 철옹성 구축한다...대규모 보안투자 착수",
+     "link": "https://www.etnews.com/20261127000213",
+     "publishedAt": "2026-12-01T06:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "코스닥 상폐 위기 100여개사 구제 전망…중기부, 기술특례상장 보완책도 검토",
+     "link": "https://www.etnews.com/20261201000305",
+     "publishedAt": "2026-12-01T05:30:46.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "bloter",
+   "name": "블로터",
+   "url": "https://www.bloter.net/rss/allArticle.xml",
+   "maxGapH": 12,
+   "lang": "ko",
+   "status": "ok",
+   "fetchedAt": "2026-12-01T21:41:46.218Z",
+   "httpDate": "Tue, 01 Dec 2026 21:41:47 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-01T21:30:00.000Z",
+   "gapHours": 0.2,
+   "tzAdjusted": true,
+   "count": 50,
+   "items": [
+    {
+     "title": "[데스크시각] 오프라인 장인 정유경의 온라인",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680139",
+     "publishedAt": "2026-12-01T21:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[허정수칼럼] BNK금융의 주주환원율 50% 목표",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680140",
+     "publishedAt": "2026-12-01T21:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "포드, 100년 만에 독일서 자동차 생산 중단…고비용·中 경쟁 여파",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680188",
+     "publishedAt": "2026-12-01T19:07:30.000Z",
+     "outlet": null
+    },
+    {
+     "title": "젠슨 황 \"中 간첩이라 생각 안 해\"…美 의회서 비공개 증언",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680187",
+     "publishedAt": "2026-12-01T16:56:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "오스코텍 김성연, 이사회 진입 무산…법적 대응·감사 변수 [현장+]",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680181",
+     "publishedAt": "2026-12-01T12:32:48.000Z",
+     "outlet": null
+    },
+    {
+     "title": "이지스운용, 서울역·용산 등 5곳 개발…\"GTX 중심 결절점 효과\"",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680074",
+     "publishedAt": "2026-12-01T11:51:51.000Z",
+     "outlet": null
+    },
+    {
+     "title": "포스코홀딩스, 계열사 지분 팔아 주주환원",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680154",
+     "publishedAt": "2026-12-01T09:18:51.000Z",
+     "outlet": null
+    },
+    {
+     "title": "SK㈜, 에코플랜트 지분 취득에 1.9조…단기 CP 두 달 새 62% 증가",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680173",
+     "publishedAt": "2026-12-01T09:17:31.000Z",
+     "outlet": null
+    },
+    {
+     "title": "크래프톤, AI 인프라에 5270억 투자…데이터센터 자회사 설립",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680149",
+     "publishedAt": "2026-12-01T08:57:17.000Z",
+     "outlet": null
+    },
+    {
+     "title": "SK하이닉스, 美 D램팹 착공설 부인…전공정 투자엔 신중",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680172",
+     "publishedAt": "2026-12-01T08:56:42.000Z",
+     "outlet": null
+    },
+    {
+     "title": "SM, 하이업엔터에 100억 출자…음악 IP 확대 속도",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680178",
+     "publishedAt": "2026-12-01T08:54:22.000Z",
+     "outlet": null
+    },
+    {
+     "title": "'화천대유·SK 연관설' 주장 변호사, 최태원 회장 상대 손배소 패소",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680159",
+     "publishedAt": "2026-12-01T08:30:18.000Z",
+     "outlet": null
+    },
+    {
+     "title": "유진투자증권, 다올투자증권 인수…자기자본 2조 증권사 '속도'",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680164",
+     "publishedAt": "2026-12-01T08:25:55.000Z",
+     "outlet": null
+    },
+    {
+     "title": "대포폰 근절 나선 정부…다인증 확대에 통신사·유통점 관리 책임 강화",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680050",
+     "publishedAt": "2026-12-01T08:22:20.000Z",
+     "outlet": null
+    },
+    {
+     "title": "메타버스 접는 롯데이노 칼리버스의 새 먹거리 'AI·3D 커머스'",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680161",
+     "publishedAt": "2026-12-01T08:21:20.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[오케스트라PE-KMCT M&A]① 고베제강·미쓰비시가 세운 日 동관기업, 오케스트라PE 품에",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680166",
+     "publishedAt": "2026-12-01T08:18:48.000Z",
+     "outlet": null
+    },
+    {
+     "title": "엑셈·모비젠·그린플래닛 \"AX, 실증 넘어 확산 필요\" 한 목소리",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680110",
+     "publishedAt": "2026-12-01T08:15:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "위약금 환급 털어낸 KT…신규 브랜드 '냅냅' 앞세워 고객 신뢰 찾을까",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680093",
+     "publishedAt": "2026-12-01T08:08:30.000Z",
+     "outlet": null
+    },
+    {
+     "title": "인텔리안테크, 대한민국코스닥대상 금융감독원장상 수상",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680167",
+     "publishedAt": "2026-12-01T07:59:17.000Z",
+     "outlet": null
+    },
+    {
+     "title": "수협은행장 5차 인선도 불발…결국 '4표의 벽' 못 넘고 해 넘긴다",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680150",
+     "publishedAt": "2026-12-01T07:36:28.000Z",
+     "outlet": null
+    },
+    {
+     "title": "K방산 내년 수출 후보 27.7조 추산...구매국 '재원 확보' 과제",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680152",
+     "publishedAt": "2026-12-01T07:27:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[어바웃 C] 임원 승진 4년만에 CEO...IPARK현산 '강민석' 발탁 속내",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680144",
+     "publishedAt": "2026-12-01T07:26:13.000Z",
+     "outlet": null
+    },
+    {
+     "title": "7년 만에 독립한 신세계몰…'온라인 백화점' 두 채널의 향방",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680130",
+     "publishedAt": "2026-12-01T07:22:28.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[어바웃 현대엘리베이터] AI·로봇 접점 확대 '전략 사령탑' 인재 영입",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680124",
+     "publishedAt": "2026-12-01T07:16:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "삼성 반도체 기술로 회사 설립해 투자 유치까지…도 넘은 기술탈취",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680132",
+     "publishedAt": "2026-12-01T07:13:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[한국의 CISO-권력지도] LG화학 김협·LG엔솔 이종국…기술 지키는 두 '보안 책임자'",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680120",
+     "publishedAt": "2026-12-01T07:09:59.000Z",
+     "outlet": null
+    },
+    {
+     "title": "목대균 KCGI운용 대표 '사람 살리는 금융' 릴레이 동참…다음 주자 iM에셋 권정훈",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680123",
+     "publishedAt": "2026-12-01T06:59:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "마이다스운용, '사람 살리는 금융' 릴레이 동참…\"선관자 의무에 더욱 충실\"",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680125",
+     "publishedAt": "2026-12-01T06:58:49.000Z",
+     "outlet": null
+    },
+    {
+     "title": "이익 돌아온 파라다이스, 확장 비용은 '현재진행형'",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680105",
+     "publishedAt": "2026-12-01T06:55:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[한국의 CISO-권력지도]삼성바이오, 보안 독립 속 '국가핵심기술' 보호",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680112",
+     "publishedAt": "2026-12-01T06:48:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "'대한항공 합병 효과' 한진그룹 계열사 신용도 동반 상승",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680135",
+     "publishedAt": "2026-12-01T06:44:48.000Z",
+     "outlet": null
+    },
+    {
+     "title": "현대차 ‘신형 포터’ 포착…순수 전기모델 구동계 바꾼다",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680127",
+     "publishedAt": "2026-12-01T06:40:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "GS건설, 동해 데이터센터 임차 협상 진전…공사 매출 확대 '탄력'",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680126",
+     "publishedAt": "2026-12-01T06:39:20.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[검사장비 삼각구도①] 엑시콘, 745억 지분 매각…본업 확장 승부수",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680116",
+     "publishedAt": "2026-12-01T06:20:46.000Z",
+     "outlet": null
+    },
+    {
+     "title": "코웨이, 정수기·비렉스 연구소장 동반 승진…기술 경영 힘 싣는다",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680104",
+     "publishedAt": "2026-12-01T06:11:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "OK저축은행, 유가증권 빠지자 순익 92% 급감…투자금융 직격탄 맞나",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680106",
+     "publishedAt": "2026-12-01T06:10:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "LG엔솔, 美 미시간법인 출자 2년 연장…투자 효율화 속도",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680114",
+     "publishedAt": "2026-12-01T06:09:36.000Z",
+     "outlet": null
+    },
+    {
+     "title": "KB손보, '미래 이익' 다진 선구안…CSM 배수·손실부담 수치로 증명",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680107",
+     "publishedAt": "2026-12-01T06:06:37.000Z",
+     "outlet": null
+    },
+    {
+     "title": "조대규 교보생명 사장 첫 연임 시험대…'임기 3년' 관행 깰 히든카드",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680103",
+     "publishedAt": "2026-12-01T06:02:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[CFA 피플즈] 금융사 곳간에서 고객 자산으로…김민재 신영증권 과장",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680102",
+     "publishedAt": "2026-12-01T05:33:40.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[서울옥션 is]④ 용인대 투자금 회수 난항…김환기 대작에 쏠린 시선",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=679073",
+     "publishedAt": "2026-12-01T04:53:21.000Z",
+     "outlet": null
+    },
+    {
+     "title": "SKT·KT·LGU+, 12월부터 '맞춤형 저렴한 요금제' 의무 안내",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=679972",
+     "publishedAt": "2026-12-01T04:50:19.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[대동 줌인]① 농기계 1위의 추락…본업도 신사업도 고전",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680060",
+     "publishedAt": "2026-12-01T04:31:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[LG 인사 줌인] 하범종에 맡긴 ‘내부통제’…감사·재무 교차 인사",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680086",
+     "publishedAt": "2026-12-01T03:50:19.000Z",
+     "outlet": null
+    },
+    {
+     "title": "세아그룹, 조영빈·서한석 부사장 동반 승진…전문경영인 체제 강화",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680095",
+     "publishedAt": "2026-12-01T03:49:23.000Z",
+     "outlet": null
+    },
+    {
+     "title": "기아, 멕시코서 車 100만대 팔았다…월평균 판매량 32% 증가",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680096",
+     "publishedAt": "2026-12-01T03:48:32.000Z",
+     "outlet": null
+    },
+    {
+     "title": "삼성중공업, 5354억 선박 수주…연간 목표 달성 '눈앞'",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680098",
+     "publishedAt": "2026-12-01T03:48:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AI 매출 비중 30% 넘긴 한컴, 343억 주주환원 나선 배경",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680094",
+     "publishedAt": "2026-12-01T02:46:21.000Z",
+     "outlet": null
+    },
+    {
+     "title": "中 지분 25% 밑으로…포스코퓨처엠, 합작사 살릴까",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680084",
+     "publishedAt": "2026-12-01T02:41:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "현대차 멤버십 다음은 통신·제어…자체 SW 힘주는 롯데이노 이브이시스",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680088",
+     "publishedAt": "2026-12-01T02:31:49.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "digitaltoday",
+   "name": "디지털투데이",
+   "url": "https://www.digitaltoday.co.kr/rss/allArticle.xml",
+   "maxGapH": 12,
+   "lang": "ko",
+   "status": "ok",
+   "fetchedAt": "2026-12-01T21:41:46.218Z",
+   "httpDate": "Tue, 01 Dec 2026 21:41:47 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-01T21:30:11.000Z",
+   "gapHours": 0.2,
+   "tzAdjusted": true,
+   "count": 50,
+   "items": [
+    {
+     "title": "AWS, 자율 보안 서비스 '컨티뉴엄' 확장…공급망·실시간 공격·AI 에이전트 보안 추가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719801",
+     "publishedAt": "2026-12-01T21:30:11.000Z",
+     "outlet": null
+    },
+    {
+     "title": "美 오픈웨이트 AI 모델 몰려온다..엔비디아 이어 AWS도 본격 참여",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719800",
+     "publishedAt": "2026-12-01T21:08:27.000Z",
+     "outlet": null
+    },
+    {
+     "title": "달러 강세에 눌린 비트코인…금과 함께 반등 조건은",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719602",
+     "publishedAt": "2026-12-01T15:05:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "F5, 10억달러 규모에 AI 에이전트 보안 스타트업 제니티 인수 추진",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719798",
+     "publishedAt": "2026-12-01T14:08:08.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AWS, 수학 검증으로 AI 코드 오류 찾는다...협업형 코딩 에이전트도 공개",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719797",
+     "publishedAt": "2026-12-01T14:02:39.000Z",
+     "outlet": null
+    },
+    {
+     "title": "아카마이, 플랫폼 가리지 않는 AI 에이전트 보안 제품 공개",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719796",
+     "publishedAt": "2026-12-01T13:35:27.000Z",
+     "outlet": null
+    },
+    {
+     "title": "크루온에이아이·모티프, 기업용 AI 사업화 협력",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719795",
+     "publishedAt": "2026-12-01T13:21:49.000Z",
+     "outlet": null
+    },
+    {
+     "title": "아라코어, 현지 결제망·스테이블코인 정산 연계 협력",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719794",
+     "publishedAt": "2026-12-01T13:07:39.000Z",
+     "outlet": null
+    },
+    {
+     "title": "엔비디아, 오픈웨이트 모델 '네모트론 4' 공개…의사 결정 모델도 발표",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719793",
+     "publishedAt": "2026-12-01T13:00:51.000Z",
+     "outlet": null
+    },
+    {
+     "title": "청소하면 왜 마음이 편안해질까…연구",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719612",
+     "publishedAt": "2026-12-01T12:05:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "PS5 프로급 PC 조립 가능하다는데…130만원으로 충분할까?",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719598",
+     "publishedAt": "2026-12-01T11:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "ECB·JP모건·페이팔까지…글로벌 금융권 뒤흔든 11월 인사 5건",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719599",
+     "publishedAt": "2026-12-01T11:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "비트코인 8주 연속 내리막길…6만달러선 되찾을까",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719626",
+     "publishedAt": "2026-12-01T10:35:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "넥슨게임즈, 디나미스원 관련 회의록 공개…블루 아카이브 2부 연기 논의",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719791",
+     "publishedAt": "2026-12-01T10:33:24.000Z",
+     "outlet": null
+    },
+    {
+     "title": "드림인사이트, 최대주주 케이바이오테크1호 신기술사업투자조합으로 변경",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719790",
+     "publishedAt": "2026-12-01T10:11:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "인산가, 만기 전 취득한 제10회차 BW 권면 46억8000만원 재매각",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719789",
+     "publishedAt": "2026-12-01T10:11:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "디지털자산 자산 시장 열린다...금융권 새 먹거리 될까",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719689",
+     "publishedAt": "2026-12-01T09:57:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Sh수협은행, 차기 행장 선임 또 불발…내년 1월로 연기",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719743",
+     "publishedAt": "2026-12-01T09:53:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "케이엔제이, 29억9914만원 규모 자기주식 소각 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719788",
+     "publishedAt": "2026-12-01T09:44:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "케이엔제이, 2030년 매출액 2800억원 목표 기업가치 제고 계획 공시",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719787",
+     "publishedAt": "2026-12-01T09:44:11.000Z",
+     "outlet": null
+    },
+    {
+     "title": "모아데이타, 2027년 1월 22일 임시주주총회 소집 결의",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719786",
+     "publishedAt": "2026-12-01T09:44:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "아이엘, 제7회차 전환사채 전환청구권 행사로 50만주 신규 발행",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719785",
+     "publishedAt": "2026-12-01T09:44:09.000Z",
+     "outlet": null
+    },
+    {
+     "title": "파인엠텍, 전환우선주 전환청구로 보통주 160만7818주 추가상장 예정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719784",
+     "publishedAt": "2026-12-01T09:44:08.000Z",
+     "outlet": null
+    },
+    {
+     "title": "엔켐 최대주주 와이어트그룹, 50억원 규모 주식담보 계약 해지",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719783",
+     "publishedAt": "2026-12-01T09:44:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "유진기업, 종속 PEF 청산으로 우리금융지주 주식 1886억8122만원 취득",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719782",
+     "publishedAt": "2026-12-01T09:44:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "롯데관광개발, 11월 카지노 매출 379억3000만원으로 전년 대비 26.1% 감소",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719781",
+     "publishedAt": "2026-12-01T09:44:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "우성, 최대주주 정보연에서 정준영으로 변경",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719780",
+     "publishedAt": "2026-12-01T09:44:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "씨메스로보틱스, 100억원 규모 사모 전환사채 발행 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719779",
+     "publishedAt": "2026-12-01T09:44:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "한진칼, 진에어·에어서울·에어부산 합병 주주영향평가 결과 공개",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719778",
+     "publishedAt": "2026-12-01T09:41:09.000Z",
+     "outlet": null
+    },
+    {
+     "title": "고려아연, 임원(등기) 최윤범 측 주식등 보유 비율 0.04%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719777",
+     "publishedAt": "2026-12-01T09:41:08.000Z",
+     "outlet": null
+    },
+    {
+     "title": "핌스, 최대주주 주광연 측 주식등 보유 비율 44.26% 유지",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719776",
+     "publishedAt": "2026-12-01T09:41:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "씨메스로보틱스, 운영자금 99억9997만원 규모 제3자배정 유상증자 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719775",
+     "publishedAt": "2026-12-01T09:41:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "유캐스트, 주주 한국산업은행 측 주식등 보유 비율 7.41%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719774",
+     "publishedAt": "2026-12-01T09:41:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "코나아이, 최대주주 조정일 측 주식등 보유 비율 1.00%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719773",
+     "publishedAt": "2026-12-01T09:41:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "티플랙스, 주주 티플랙스 우리사주조합 측 주식등 보유 비율 1.14%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719772",
+     "publishedAt": "2026-12-01T09:41:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "우성, 최대주주 정준영 측 주식등 보유 비율 49.62%p 증가…대표보고자 변경 따른 신규보고",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719771",
+     "publishedAt": "2026-12-01T09:41:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "핌스 최대주주 주광연, 주식 3만4265주 담보계약 해제",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719770",
+     "publishedAt": "2026-12-01T09:32:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "유안타증권, 최대주주 Yuanta Securities Asia Financial Services 등 주식 1만500주 증가…최대주주 장내매수 영향",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719769",
+     "publishedAt": "2026-12-01T09:05:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "이수스페셜티케미컬, 최대주주 이수 등 주식 1만38주 감소…이수 교환사채 행사 영향",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719768",
+     "publishedAt": "2026-12-01T09:05:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "대림통상, 최대주주 디앤디파트너스 등 주식 7만4214주 증가…계열사임원 이효진 장내매수 영향",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719767",
+     "publishedAt": "2026-12-01T09:05:13.000Z",
+     "outlet": null
+    },
+    {
+     "title": "우성, 최대주주 정보연 측 주식등 보유 비율 38.43%p 감소…대표보고자 변경 따른 변동보고",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719766",
+     "publishedAt": "2026-12-01T09:05:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "대림통상, 최대주주 디앤디파트너스 측 주식등 보유 비율 0.49%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719765",
+     "publishedAt": "2026-12-01T09:05:11.000Z",
+     "outlet": null
+    },
+    {
+     "title": "유진기업, 완전자회사 천안기업·지구레미콘 흡수합병 종료",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719764",
+     "publishedAt": "2026-12-01T09:05:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "범한퓨얼셀, 최대주주 범한산업 측 주식등 보유 비율 0.01%p 감소",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719763",
+     "publishedAt": "2026-12-01T09:05:09.000Z",
+     "outlet": null
+    },
+    {
+     "title": "우성 10%이상주주 정준섭 이사, 소유 주식 수량 24만7749주 증가…소유 지분율 8.02%p 상승",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719762",
+     "publishedAt": "2026-12-01T09:05:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "태영건설, 계열사 태영디앤아이로부터 1521억8600만원 규모 담보 수령",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719761",
+     "publishedAt": "2026-12-01T09:05:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "우성 10%이상주주 정준영 대표이사, 소유 주식 수량 24만9749주 증가…소유 지분율 8.08%p 상승",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719760",
+     "publishedAt": "2026-12-01T09:05:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "대림통상 10%이상주주 이효진, 소유 주식 수량 7만4214주 증가…소유 지분율 0.49%p 상승",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719759",
+     "publishedAt": "2026-12-01T09:05:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "티에프이, 주요주주 미래에셋자산운용 측 주식등 보유 비율 2.59%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719758",
+     "publishedAt": "2026-12-01T09:05:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "뉴로메카, 주주 미래에셋자산운용 측 주식등 보유 비율 1.14%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=719757",
+     "publishedAt": "2026-12-01T09:05:02.000Z",
+     "outlet": null
+    }
+   ]
+  }
+ ]
+}
