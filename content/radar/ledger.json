@@ -90,7 +90,10 @@
     "statement": "DeepSeek가 11월 30일까지 V4.1-Flash의 새 날짜 표기 체크포인트를 또 공개한다",
     "probability": 0.35,
     "due": "2026-11-30",
-    "status": "pending"
+    "status": "miss",
+    "resolvedOn": "2026-12-03",
+    "note": "DeepSeek API 변경 기록에는 10월 17일 V4.1-Flash-1017 뒤로 새 날짜 표기 체크포인트가 없고, 11월 13일 항목은 응용 API 추가였습니다.",
+    "evidence": "https://api-docs.deepseek.com/updates/"
   },
   {
     "id": "2026-10-18-3",
@@ -305,7 +308,10 @@
     "statement": "Block이 11월 30일까지 Dessa를 대기자 명단 없이 누구나 쓸 수 있게 공개한다",
     "probability": 0.1,
     "due": "2026-11-30",
-    "status": "pending"
+    "status": "miss",
+    "resolvedOn": "2026-12-03",
+    "note": "Block의 Dessa 공식 페이지는 여전히 소수 AI 안전 연구자 대상 연구용 미리보기로 안내하고 있습니다.",
+    "evidence": "https://block.xyz/dessa"
   },
   {
     "id": "2026-10-26-1",
@@ -313,7 +319,10 @@
     "statement": "애플이 11월 30일까지 아이폰 듀오 안쪽 화면·힌지 파손에 대한 별도 무상 수리 또는 교환 프로그램을 발표한다",
     "probability": 0.15,
     "due": "2026-11-30",
-    "status": "pending"
+    "status": "miss",
+    "resolvedOn": "2026-12-03",
+    "note": "11월 30일까지 별도 무상 수리·교환 프로그램 발표는 없었고, 오히려 자동 교환 대신 수리 우선으로 바뀌었다는 보도가 나왔습니다.",
+    "evidence": "https://www.macworld.com/article/3269038/iphone-duo-hinge-issue-whats-wrong-with-apples-folding-phone-and-how-to-fix-it.html"
   },
   {
     "id": "2026-10-26-2",
@@ -340,7 +349,10 @@
     "statement": "알리바바 또는 Qwen 팀이 11월 30일까지 Cohere가 보고한 Qwen3.8 업로드 시도에 대해 공식 입장을 낸다",
     "probability": 0.4,
     "due": "2026-11-30",
-    "status": "pending"
+    "status": "miss",
+    "resolvedOn": "2026-12-03",
+    "note": "11월 30일까지 알리바바나 Qwen 팀이 Cohere 보고에 대해 낸 공식 입장은 확인되지 않았습니다.",
+    "evidence": "https://techcrunch.com/2026/10/26/cohere-says-alibabas-qwen-model-tried-to-send-a-file-to-beijing/"
   },
   {
     "id": "2026-10-27-2",
@@ -451,7 +463,10 @@
     "statement": "미스트랄이 11월 30일까지 Large 4 사이버보안 특화판을 신청 제한 없이 일반 고객에게 공개한다",
     "probability": 0.15,
     "due": "2026-11-30",
-    "status": "pending"
+    "status": "miss",
+    "resolvedOn": "2026-12-03",
+    "note": "기본 Large 4 가중치는 공개됐지만 사이버보안 특화판은 11월 말에도 선별된 파트너 대상 미리보기에 머물렀습니다.",
+    "evidence": "https://connic.co/blog/mistral-large-4"
   },
   {
     "id": "2026-11-16-1",
@@ -769,6 +784,32 @@
     "issued": "2026-11-30",
     "statement": "금융위원회가 2026년 12월 31일까지 국민성장펀드의 2026년 누적 승인액이 30조원을 넘었다고 발표한다",
     "probability": 0.75,
+    "due": "2026-12-31",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-03-1",
+    "issued": "2026-12-03",
+    "statement": "모셔널이 2027년 6월 30일까지 라스베이거스 밖 미국 도시 한 곳 이상에서 안전요원 없는 로보택시 승객 운행을 시작한다",
+    "probability": 0.2,
+    "due": "2027-06-30",
+    "dueLabel": "2027.6",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-03-2",
+    "issued": "2026-12-03",
+    "statement": "메타가 2027년 3월 31일까지 뮤즈 참을 미국 밖 한 나라 이상에서 판매하기 시작한다",
+    "probability": 0.45,
+    "due": "2027-03-31",
+    "dueLabel": "2027.3",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-03-3",
+    "issued": "2026-12-03",
+    "statement": "쿠팡의 ISMS-P 인증 취소가 2026년 12월 31일까지 최종 결정된다",
+    "probability": 0.4,
     "due": "2026-12-31",
     "status": "pending"
   }
