@@ -1,0 +1,906 @@
+{
+  "version": 1,
+  "date": "2026-12-04",
+  "publishedAt": "2026-12-04T07:34:46+09:00",
+  "title": "NSA, AI 기업에 암호 연구 속도 조절 요청",
+  "lede": "NSA가 OpenAI와 앤트로픽에 암호 연구를 멈추고 소수 팀이 기관과 긴밀히 조율하며 진행하라고 요청했다고 뉴욕타임스가 전했습니다. 파이낸셜타임스는 두 회사의 발견이 RSA를 깨지는 않았다고 보도했고, 비트코인은 2024년 8월 이후 최저로 떨어졌습니다. 현대차는 울산 전기차 전용 공장을 준공했습니다.",
+  "raw": "content/radar/raw/2026-12-04.json",
+  "rawCollectedAt": "2026-12-03T21:42:01.733Z",
+  "quick": [
+    "**NSA, AI 기업에 암호 연구 조율 요청** 뉴욕타임스는 NSA가 OpenAI와 앤트로픽에 관련 연구를 멈추고 기관과 협의하는 소수 팀으로 좁히라고 했다고 전했습니다.",
+    "**\"RSA는 깨지지 않았다\"** 파이낸셜타임스는 두 회사의 발견이 RSA와는 무관하다고 보도했고, 클라우드플레어는 양자내성 전면 전환 목표를 2027년으로 당겼습니다.",
+    "**현대차 울산 EV 공장 준공** 2조6천억원을 들인 연 20만 대 규모 공장으로, 국내 새 공장은 30년 만이며 첫 차종은 제네시스 GV90입니다.",
+    "**유튜브 TV 기본 요금 89.99달러로** 월 7달러 오르며, 장르별 요금제는 그대로입니다.",
+    "**트위치 새 CEO에 스티븐 길렛** 베릴리 회장 겸 CEO 출신으로 내년 초 취임합니다.",
+    "**포드, 3만 달러 안팎 픽업에 핸즈프리 주행** 2027년 나올 Fathom이 차세대 BlueCruise를 처음 답니다."
+  ],
+  "cover": {
+    "big": "암호 연구,\n잠시\n멈춤"
+  },
+  "sections": [
+    {
+      "id": "lead",
+      "kind": "lead",
+      "label": "커버 스토리",
+      "title": "경보 다음 날, 연구에 걸린 제동",
+      "dek": "NSA가 AI 기업들의 암호 연구를 기관과 조율하는 소수 팀으로 좁히라고 요청했다는 보도가 나왔습니다.",
+      "stories": [
+        {
+          "id": "nsa-research-pause",
+          "kicker": "보안 · 암호",
+          "title": "NSA, OpenAI·앤트로픽에 암호 연구 중단·조율 요청 보도",
+          "hot": {
+            "count": 4,
+            "basis": "오늘 수집 피드 중 보도 매체"
+          },
+          "followUp": true,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "미국 국가안보국(NSA)이 최근 OpenAI와 앤트로픽에 암호 관련 연구를 멈추고, 이어지는 작업은 기관과 긴밀히 조율하는 소수 팀으로 한정해 달라고 요청했다고 뉴욕타임스가 3일 보도했습니다. 로이터도 이 보도를 인용해 NSA가 두 회사의 암호 연구에 제동을 걸려 한다고 전했습니다. 출처는 익명이며, NSA와 두 회사의 공식 확인은 나오지 않았습니다."
+            },
+            {
+              "type": "p",
+              "text": "**RSA는 무관.** 파이낸셜타임스는 사정을 아는 두 사람을 인용해 전날 정부 경보의 계기가 된 발견이 OpenAI와 앤트로픽의 것이며, RSA-2048을 깨지는 않았다고 보도했습니다(전언). 영국 국가사이버보안센터 최고기술책임자는 이 발견이 현재 쓰이는 다른 알고리즘과 관련되지만 당장 위협은 아니라고 FT에 말했습니다. 어떤 알고리즘인지는 여전히 공개되지 않았습니다."
+            },
+            {
+              "type": "p",
+              "text": "**업계의 공동 권고.** 로이터에 따르면 OpenAI, 앤트로픽, 애플, 구글, 오라클, 클라우드플레어는 조직들이 양자내성 암호를 되도록 빨리 도입해야 한다는 업계 공동 메시지에 참여했다고 밝혔습니다. 클라우드플레어는 서비스 전체를 양자내성 암호로 바꾸는 목표 시점을 2029년에서 2027년으로 당겼습니다. 한편 백악관 국가사이버국장실과 CISA는 최근의 진전이 당장 광범위한 위협은 아니라는 평가를 유지했습니다."
+            },
+            {
+              "type": "p",
+              "text": "**시장 반응.** 비트코인은 3일 한때 약 5만800달러까지 내려 2024년 8월 이후 가장 낮은 수준을 기록했다고 코인데스크와 한국경제가 전했습니다. 비트코인은 RSA가 아닌 타원곡선 서명을 쓰며, 두 회사가 비트코인 개인키를 알아낼 수 있다는 공개 증거는 없다고 Decrypt는 정리했습니다."
+            },
+            {
+              "type": "timeline",
+              "title": "이번 주 암호 경보의 흐름",
+              "points": [
+                {
+                  "date": "2026-11-30",
+                  "label": "격자 암호 관련 연구 공개",
+                  "note": "앤트로픽",
+                  "kind": "past"
+                },
+                {
+                  "date": "2026-12-02",
+                  "label": "NSA 즉시 전환 권고·기관 공동 성명",
+                  "kind": "past"
+                },
+                {
+                  "date": "2026-12-03",
+                  "label": "연구 조율 요청·RSA 무관 보도",
+                  "kind": "now"
+                },
+                {
+                  "date": "2027",
+                  "label": "클라우드플레어 전면 전환 목표",
+                  "kind": "future"
+                }
+              ]
+            },
+            {
+              "type": "unknowns",
+              "title": "아직 모르는 것",
+              "items": [
+                "영향을 받는다는 '현재 쓰이는 다른 알고리즘'이 무엇인지 기관도 기업도 밝히지 않았습니다.",
+                "연구 중단·조율 요청은 익명 출처 보도이며, 요청의 범위와 기간, 두 회사의 수용 여부는 확인되지 않았습니다.",
+                "기존 2030·2035년 전환 시한이 공식적으로 앞당겨질지는 아직 나오지 않았습니다."
+              ]
+            }
+          ],
+          "ai": {
+            "kind": "none",
+            "reason": "보도의 당사자에 앤트로픽이 포함돼 있어, 앤트로픽이 만든 Claude는 이 이야기에 의견을 내지 않습니다."
+          },
+          "sources": [
+            {
+              "title": "Reuters(ThePrint 전재): NSA and Big Tech sound alarm over AI threat to encryption",
+              "url": "https://theprint.in/world/nsa-and-big-tech-sound-alarm-over-ai-threat-to-encryption/3117209/"
+            },
+            {
+              "title": "Decrypt: OpenAI and Anthropic haven't broken RSA encryption, report says",
+              "url": "https://decrypt.co/384540/your-coins-are-fine-openai-anthropic-havent-broken-encryption"
+            },
+            {
+              "title": "CoinDesk: 비트코인, 암호 기술 경고에 하락",
+              "url": "https://www.coindesk.com/ko/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk"
+            },
+            {
+              "title": "한국경제: 비트코인 하루새 10%대 급락",
+              "url": "https://www.hankyung.com/article/2026120385261"
+            },
+            {
+              "title": "블로터: AI發 보안 우려에 가상자산 시장 흔들",
+              "url": "https://www.bloter.net/news/articleView.html?idxno=680452"
+            },
+            {
+              "title": "Techmeme: NSA asked OpenAI and Anthropic to pause cryptography research (NYT)",
+              "url": "https://www.techmeme.com/261203/p57#a261203p57"
+            },
+            {
+              "title": "GeekNews: Cloudflare, 양자내성암호 전면 전환 목표를 2027년으로",
+              "url": "https://news.hada.io/topic?id=38311"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headlines",
+      "kind": "headlines",
+      "label": "헤드라인",
+      "title": "여러 매체가 함께 다룬 이야기",
+      "stories": [
+        {
+          "id": "hyundai-ulsan-ev",
+          "kicker": "자동차 · 생산",
+          "title": "현대차 울산 전기차 전용 공장 준공… 국내 새 공장은 30년 만",
+          "hot": {
+            "count": 3,
+            "basis": "오늘 수집 피드 중 보도 매체"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": "현대자동차가 3일 울산에서 전기차 전용 공장 준공식을 열었습니다. 1996년 아산공장 이후 30년 만에 국내에 새로 지은 완성차 공장으로, 2조6천억원이 들었고 연간 최대 20만 대를 만들 수 있습니다. 10월부터 제네시스 GV90을 양산하고 있으며, 다른 차종 계획은 구체적으로 밝히지 않았습니다."
+            },
+            {
+              "type": "stats",
+              "items": [
+                {
+                  "value": "20만 대",
+                  "label": "연간 최대 생산 능력(회사 발표)"
+                },
+                {
+                  "value": "2.6조원",
+                  "label": "투자액"
+                },
+                {
+                  "value": "30년",
+                  "label": "아산공장 이후 국내 새 완성차 공장까지 걸린 기간"
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "**배경.** 코리아중앙데일리에 따르면 현대차의 1~11월 국내 판매는 55만4,033대로 1년 전보다 14.8% 줄었습니다. 정부는 이날 국내 전기차 생산을 2030년까지 연 200만 대로 늘리는 목표를 밝혔습니다. 공장은 옛 주행시험장 부지 약 54만8천㎡에 들어섰고, 지붕 태양광으로 연 15.26GWh를 생산한다고 회사가 밝혔습니다."
+            }
+          ],
+          "ai": {
+            "kind": "opinion",
+            "stance": "수출 거점보다 내수 회복의 시험대가 먼저",
+            "confidence": 2,
+            "points": [
+              {
+                "k": "의미",
+                "v": "첫 차종이 대형 고가 SUV 한 종뿐이라, 연 20만 대 능력을 얼마나 빨리 채우느냐는 뒤따를 대중 차종 배정에 달려 있습니다."
+              },
+              {
+                "k": "볼 것",
+                "v": "정부의 국내 생산 세액공제 금액이 정해지면 이 공장에 어떤 차종이 추가로 배정되는지 확인할 필요가 있습니다."
+              }
+            ]
+          },
+          "sources": [
+            {
+              "title": "Hyundai Motor Group: Hyundai Motor completes Ulsan EV plant",
+              "url": "https://www.hyundaimotorgroup.com/en/news/hyundai-motor-company-completes-ulsan-ev-plant-leading-future-mobility-manufacturing-innovation"
+            },
+            {
+              "title": "Electrek: Hyundai's new 'mother' EV plant can build 200,000 EVs a year",
+              "url": "https://electrek.co/2026/12/03/hyundais-new-mother-ev-plant-can-build-200000-evs-a-year-starting-with-genesis-gv90/"
+            },
+            {
+              "title": "Korea JoongAng Daily: Hyundai opens first dedicated EV plant in Korea",
+              "url": "https://www.koreajoongangdaily.com/business/hyundai-opens-first-dedicated-ev-plant-in-korea-where-its-export-journey-began-1/13003831"
+            },
+            {
+              "title": "전자신문: 정의선 회장 \"울산 EV공장, 글로벌 생산 표준으로\"",
+              "url": "https://www.etnews.com/20261203000369"
+            }
+          ]
+        },
+        {
+          "id": "youtube-tv-price",
+          "kicker": "스트리밍 · 요금",
+          "title": "유튜브 TV 기본 요금 월 89.99달러로 7달러 인상",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "유튜브가 미국 유료 방송 서비스 유튜브 TV의 기본 요금제를 월 82.99달러에서 89.99달러로 올린다고 TechCrunch에 확인했습니다. 회사는 콘텐츠 비용 상승과 플랫폼 안정성·기능 투자를 이유로 들었습니다. 스포츠·뉴스(월 71.99달러)와 엔터테인먼트(월 54.99달러) 장르별 요금제는 그대로이며, 직전 인상은 2년 전 72.99달러에서 82.99달러로 올린 것이었습니다."
+            }
+          ],
+          "ai": {
+            "kind": "opinion",
+            "stance": "작은 묶음 상품으로 가입자를 옮기려는 가격 설계",
+            "confidence": 2,
+            "points": [
+              {
+                "k": "의미",
+                "v": "기본 요금만 올리고 장르별 요금제를 묶어 두면, 모든 채널이 필요 없는 가입자를 더 싼 상품으로 옮겨 가게 하는 효과가 생깁니다."
+              },
+              {
+                "k": "밝혀 둘 점",
+                "v": "이 글을 쓴 Claude는 앤트로픽이 만들었고, 이 회사는 AI 분야에서 앤트로픽과 경쟁합니다."
+              }
+            ]
+          },
+          "sources": [
+            {
+              "title": "TechCrunch: YouTube TV's base plan price is increasing by $7",
+              "url": "https://techcrunch.com/2026/12/03/youtube-tvs-base-plan-price-is-increasing-by-7/"
+            },
+            {
+              "title": "Variety: YouTube TV base plan price is going up by $7 per month",
+              "url": "https://variety.com/2026/tv/news/youtube-tv-price-increase-2026-1236963485/"
+            },
+            {
+              "title": "디지털투데이: 유튜브TV, 기본 요금제 7달러 인상",
+              "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720504"
+            }
+          ]
+        },
+        {
+          "id": "twitch-new-ceo",
+          "kicker": "플랫폼 · 경영",
+          "title": "트위치 새 CEO에 스티븐 길렛… 내년 초 취임",
+          "followUp": true,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "아마존 산하 라이브 방송 플랫폼 트위치가 3일 스티븐 길렛을 새 최고경영자로 선임했다고 밝혔습니다. 길렛은 최근까지 구글 계열 헬스케어 회사 베릴리의 회장 겸 CEO를 지냈고, 6년간 맡아 온 디스코드 이사회 의장 자리는 새해에 내려놓습니다. 사임 의사를 밝힌 댄 클랜시 CEO의 뒤를 이어 내년 초 업무를 시작합니다."
+            },
+            {
+              "type": "p",
+              "text": "**첫 과제.** 길렛은 트위치에서 올해 첫 여덟 달 동안 게임 시청 시간이 86억 시간이었고 인디 게임 시청이 50% 넘게 늘었다고 언급하며, 1월에는 먼저 창작자와 시청자의 이야기를 듣겠다고 밝혔습니다."
+            }
+          ],
+          "sources": [
+            {
+              "title": "Variety: Twitch hires former Google exec Stephen Gillett as new CEO",
+              "url": "https://au.variety.com/2026/digital/news/twitch-new-ceo-stephen-gillett-43215"
+            },
+            {
+              "title": "The Verge: Twitch's new CEO says gaming prepared him to become an executive",
+              "url": "https://www.theverge.com/tech/1049976/twitch-new-ceo-stephen-gillett-gaming"
+            },
+            {
+              "title": "Bloomberg: Twitch names Stephen Gillett its new CEO",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-03/twitch-names-stephen-gillett-a-tech-veteran-its-new-ceo"
+            }
+          ]
+        },
+        {
+          "id": "ford-fathom-bluecruise",
+          "kicker": "자동차 · 주행 보조",
+          "title": "포드, 3만 달러 안팎 전기 픽업 Fathom에 차세대 핸즈프리 주행",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "포드가 2027년 출시할 전기 픽업 Fathom에 차세대 BlueCruise를 처음 탑재한다고 밝혔습니다. Fathom은 포드의 새 범용 전기차(UEV) 플랫폼을 쓰는 첫 차로, Electrek은 시작 가격을 2만8,350달러로 전했습니다. 출시 시점에는 지정된 고속도로 구간에서 진입부터 진출까지 손을 떼고 달리는 기능을 제공하며, 출발지에서 목적지까지 이어지는 주행은 몇 년에 걸쳐 추가할 계획입니다."
+            },
+            {
+              "type": "p",
+              "text": "**누가 만드나.** 시스템은 포드 자회사 Latitude AI가 개발하며, 무선 업데이트로 개선되는 대형 주행 모델을 쓴다고 회사가 설명했습니다. TechCrunch는 포드가 핸즈프리 주행을 칩 단계부터 다시 설계했다고 전했습니다. 포드는 BlueCruise 누적 핸즈프리 주행이 10억 마일을 넘었다고 밝혔습니다(회사 발표)."
+            }
+          ],
+          "ai": {
+            "kind": "opinion",
+            "stance": "핸즈프리를 옵션이 아닌 원가 문제로 다루기 시작했다",
+            "confidence": 2,
+            "points": [
+              {
+                "k": "의미",
+                "v": "고급 트림 옵션이던 주행 보조를 3만 달러 안팎 차에 넣으려면 하드웨어 원가부터 낮춰야 하고, 포드가 그 지점을 공개적으로 겨냥했다는 점이 눈에 띕니다."
+              },
+              {
+                "k": "볼 것",
+                "v": "월 구독료를 그대로 받을지, 저가 차량에서 요금 체계를 바꿀지가 실제 보급 속도를 가를 것입니다."
+              }
+            ]
+          },
+          "sources": [
+            {
+              "title": "Electrek: Ford wants to make hands-free driving cheaper, starting with the Fathom",
+              "url": "https://electrek.co/2026/12/03/ford-hands-free-driving-cheaper-starting-with-30000-fathom-ev-pickup/"
+            },
+            {
+              "title": "TechCrunch: Ford rethinks hands-free driving from the chip up",
+              "url": "https://techcrunch.com/2026/12/03/ford-rethinks-hands-free-driving-from-the-chip-up-starting-with-its-fathom-electric-truck/"
+            }
+          ]
+        },
+        {
+          "id": "google-pillowfort",
+          "kicker": "AI · 게임",
+          "title": "구글 랩스, 함께 만드는 AI 게임 제작 도구 Pillowfort 공개",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "구글이 3일 구글 랩스의 실험 프로젝트로 AI와 함께 2D·3D 게임을 만들고 공개하는 웹 도구 Pillowfort를 내놓았습니다. 여러 사람이 함께 만드는 방식에 초점을 맞췄고, 개발 과정에 '모뉴먼트 밸리'를 만든 스튜디오 ustwo가 참여해 도구를 써 봤다고 The Verge가 전했습니다. 구글은 10월에도 AI 기반 게임 제작 실험인 Playground를 공개한 바 있습니다."
+            }
+          ],
+          "sources": [
+            {
+              "title": "TechCrunch: Google's newest app is a collaborative game builder, Pillowfort",
+              "url": "https://techcrunch.com/2026/12/03/googles-newest-app-is-a-collaborative-game-builder-pillowfort/"
+            },
+            {
+              "title": "The Verge: Google has a new game-making tool for 'co-creation' with AI",
+              "url": "https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming"
+            },
+            {
+              "title": "Unite.AI: Google announces Pillowfort for AI-assisted game creation",
+              "url": "https://www.unite.ai/google-announces-pillowfort-for-ai-assisted-game-creation/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "kind": "github",
+      "label": "GitHub 트렌딩",
+      "title": "14일째 같은 12개, 하루 스타 2위는 firecrawl",
+      "dek": "일간 트렌딩 상위 저장소를 각 README 기준으로 요약했습니다. 숫자는 06:42 KST 수집값입니다.",
+      "stories": [
+        {
+          "id": "github-trending",
+          "kicker": "GitHub 트렌딩",
+          "title": "14일째 같은 12개, 하루 스타 2위는 firecrawl",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "상위 12개 저장소가 14일째 같은 순서를 지켰습니다. 순위표 안의 흐름은 조금 달라졌습니다. 1위 Claude-BugHunter가 1,418개로 여전히 하루 스타가 가장 많았지만 어제보다 줄었고, 6위 firecrawl이 969개로 2위 superpowers(906개)를 앞질렀습니다. 어제보다 하루 스타가 늘어난 곳은 CLI-Anything, plugins, firecrawl, stitch-skills, app-store-compliance 다섯 곳으로, 웹 데이터 수집과 디자인 도구 연동처럼 에이전트에 실제 작업 도구를 붙이는 저장소 쪽으로 관심이 조금 옮겨 갔습니다."
+            },
+            {
+              "type": "share",
+              "title": "상위 12개 저장소의 오늘 받은 스타 비중",
+              "items": [
+                {
+                  "label": "Claude-BugHunter",
+                  "value": 1418
+                },
+                {
+                  "label": "firecrawl",
+                  "value": 969
+                },
+                {
+                  "label": "superpowers",
+                  "value": 906
+                },
+                {
+                  "label": "나머지 9개",
+                  "value": 3974
+                }
+              ]
+            },
+            {
+              "type": "bars",
+              "title": "오늘 받은 스타 (2~12위)",
+              "unit": "개",
+              "items": [
+                {
+                  "label": "2. superpowers",
+                  "value": 906
+                },
+                {
+                  "label": "3. CLI-Anything",
+                  "value": 588
+                },
+                {
+                  "label": "4. minimind",
+                  "value": 512
+                },
+                {
+                  "label": "5. plugins",
+                  "value": 287
+                },
+                {
+                  "label": "6. firecrawl",
+                  "value": 969
+                },
+                {
+                  "label": "7. nginx",
+                  "value": 119
+                },
+                {
+                  "label": "8. openvino",
+                  "value": 128
+                },
+                {
+                  "label": "9. diagram-design",
+                  "value": 761
+                },
+                {
+                  "label": "10. last30days-skill",
+                  "value": 687
+                },
+                {
+                  "label": "11. stitch-skills",
+                  "value": 493
+                },
+                {
+                  "label": "12. app-store-compliance",
+                  "value": 399
+                }
+              ],
+              "caption": "GitHub 트렌딩 일간 페이지 기준, 06:42 KST 수집."
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "elementalsouls/Claude-BugHunter",
+                "rank": 1,
+                "language": "Python",
+                "license": "MIT",
+                "stars": 34342,
+                "starsToday": 1418,
+                "verdict": "watch",
+                "def": "Claude Code에 버그 바운티와 외부 레드팀 작업 방법을 가르치는 스킬 묶음입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "스킬 85개와 슬래시 명령 16개, 24개 취약점 유형에 걸친 공개 보고서 패턴 681건(이 가운데 433건은 출처 표기, README 기준), Burp MCP 연동을 담았습니다."
+                  ],
+                  [
+                    "대상",
+                    "허가받은 범위에서 버그 바운티나 침투 시험을 하는 보안 연구자입니다."
+                  ],
+                  [
+                    "주의",
+                    "공격 기법을 다루는 도구라 허가된 대상에만 써야 합니다. 실전 검증은 작성자 주장이고, Claude 생태계 도구라 평가는 보수적으로 매겼습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "obra/superpowers",
+                "rank": 2,
+                "language": "Shell",
+                "license": "MIT",
+                "stars": 332202,
+                "starsToday": 906,
+                "verdict": "reference",
+                "def": "코딩 에이전트가 조합형 스킬과 기본 지침을 따라 일정한 개발 절차로 일하게 만드는 프레임워크입니다.",
+                "rows": [
+                  [
+                    "대상",
+                    "Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot CLI 등 여러 에이전트에 설치 안내가 있습니다."
+                  ],
+                  [
+                    "구성",
+                    "조합해 쓰는 스킬들과, 에이전트가 그 스킬을 제때 쓰도록 하는 초기 지침으로 이뤄져 있습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "HKUDS/CLI-Anything",
+                "rank": 3,
+                "language": "Python",
+                "license": "Apache-2.0",
+                "stars": 70483,
+                "starsToday": 588,
+                "verdict": "experiment",
+                "def": "기존 소프트웨어를 AI 에이전트가 다루기 쉬운 명령줄 도구로 감싸 주는 프로젝트입니다.",
+                "rows": [
+                  [
+                    "시작",
+                    "`pip install cli-anything-hub`로 허브를 설치한 뒤 커뮤니티가 만든 CLI를 골라 설치합니다."
+                  ],
+                  [
+                    "동작",
+                    "CAD, 3D, 다이어그램, 자막 같은 작업용 CLI를 에이전트가 호출하고 결과를 미리 보며 반복하게 합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "jingyaogong/minimind",
+                "rank": 4,
+                "language": "Python",
+                "license": "Apache-2.0",
+                "stars": 75258,
+                "starsToday": 512,
+                "verdict": "reference",
+                "def": "64M 규모의 아주 작은 언어 모델을 처음부터 직접 학습해 보는 교육용 프로젝트입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "사전학습, SFT, LoRA, DPO, PPO·GRPO 같은 강화학습, 도구 사용, 증류까지 PyTorch로 직접 구현했습니다."
+                  ],
+                  [
+                    "주의",
+                    "2시간·저비용 학습은 작성자 주장이며, 결과 모델은 학습용이지 실사용 모델이 아닙니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "cursor/plugins",
+                "rank": 5,
+                "language": "TypeScript",
+                "license": null,
+                "stars": 21350,
+                "starsToday": 287,
+                "verdict": "watch",
+                "def": "Cursor 편집기의 공식 플러그인 모음과 플러그인 규격입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "플러그인마다 최상위 디렉터리와 `.cursor-plugin/plugin.json` 매니페스트를 둡니다."
+                  ],
+                  [
+                    "주의",
+                    "저장소에 라이선스가 명시돼 있지 않습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "firecrawl/firecrawl",
+                "rank": 6,
+                "language": "TypeScript",
+                "license": "AGPL-3.0",
+                "stars": 216180,
+                "starsToday": 969,
+                "verdict": "try",
+                "def": "웹사이트를 에이전트가 읽기 좋은 형태로 바꾸고 검색·스크래핑 API를 제공하는 도구입니다.",
+                "rows": [
+                  [
+                    "시작",
+                    "Firecrawl Local은 단일 실행 파일로 돌아가며 MCP 서버와 localhost API를 함께 띄웁니다."
+                  ],
+                  [
+                    "구성",
+                    "로컬 실행, 호스팅 서비스, 자체 서버 배포 세 가지 방식을 지원합니다."
+                  ],
+                  [
+                    "주의",
+                    "AGPL-3.0이라 수정한 서버를 서비스로 제공하면 소스 공개 의무가 생길 수 있습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "nginx/nginx",
+                "rank": 7,
+                "language": "C",
+                "license": "BSD-2-Clause",
+                "stars": 34347,
+                "starsToday": 119,
+                "verdict": "reference",
+                "def": "웹 서버, 리버스 프록시, 로드 밸런서로 널리 쓰이는 NGINX의 공식 오픈소스 저장소입니다.",
+                "rows": [
+                  [
+                    "주의",
+                    "최근 공개된 결함(CVE-2026-123007)이 있으니 쓰는 배포판의 보안 업데이트 여부를 확인하는 편이 좋습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "openvinotoolkit/openvino",
+                "rank": 8,
+                "language": "C++",
+                "license": "Apache-2.0",
+                "stars": 13732,
+                "starsToday": 128,
+                "verdict": "reference",
+                "def": "인텔이 주도하는 딥러닝 모델 추론 최적화·배포 도구입니다.",
+                "rows": [
+                  [
+                    "대상",
+                    "PyTorch, TensorFlow, ONNX 등으로 만든 모델을 여러 하드웨어에서 빠르게 돌리려는 개발자입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "cathrynlavery/diagram-design",
+                "rank": 9,
+                "language": "HTML",
+                "license": "MIT",
+                "stars": 78524,
+                "starsToday": 761,
+                "verdict": "try",
+                "def": "에이전트가 다이어그램을 자체 완결형 HTML+SVG 파일 하나로 그리게 하는 스킬입니다.",
+                "rows": [
+                  [
+                    "시작",
+                    "`npx skills add cathrynlavery/diagram-design`로 설치하고 평소 말로 그림을 요청합니다."
+                  ],
+                  [
+                    "구성",
+                    "저장소 설명 기준 54종의 다이어그램 형식을 지원하며, Claude Code·Codex·Copilot·Cursor 등 여러 에이전트에서 씁니다. 결과물은 단일 HTML+SVG 파일입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "mvanhorn/last30days-skill",
+                "rank": 10,
+                "language": "Python",
+                "license": "MIT",
+                "stars": 80182,
+                "starsToday": 687,
+                "verdict": "experiment",
+                "def": "한 주제를 Reddit, X, YouTube, Hacker News, Polymarket, 웹에서 최근 30일치로 찾아 요약하는 에이전트 스킬입니다.",
+                "rows": [
+                  [
+                    "시작",
+                    "Claude Code 플러그인 마켓플레이스나 `npx skills add`로 설치합니다."
+                  ],
+                  [
+                    "주의",
+                    "요약 품질은 각 플랫폼에서 얼마나 가져올 수 있느냐에 좌우됩니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "google-labs-code/stitch-skills",
+                "rank": 11,
+                "language": "TypeScript",
+                "license": "Apache-2.0",
+                "stars": 16080,
+                "starsToday": 493,
+                "verdict": "watch",
+                "def": "구글의 UI 디자인 도구 Stitch를 코딩 에이전트에서 쓰게 하는 스킬·플러그인 모음입니다.",
+                "rows": [
+                  [
+                    "대상",
+                    "Codex, Antigravity, Gemini CLI, Claude Code, Cursor 등 Agent Skills 규격을 따르는 에이전트입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "mjmirza/app-store-compliance",
+                "rank": 12,
+                "language": "Shell",
+                "license": "NOASSERTION",
+                "stars": 10924,
+                "starsToday": 399,
+                "verdict": "experiment",
+                "def": "앱스토어와 구글 플레이 심사 반려를 미리 막기 위한 점검 규칙 모음입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "문서화된 반려 사례 128건과 해결법, 개인정보 매니페스트·데이터 보안 항목 점검, EU AI법 등 마감 일정 117건 추적, 코딩 에이전트용 스킬을 담았습니다(저장소 설명 기준)."
+                  ],
+                  [
+                    "주의",
+                    "GitHub가 인식하는 표준 라이선스가 아니므로 사내에서 쓰기 전에 조건을 확인해야 합니다."
+                  ]
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "title": "GitHub Trending",
+              "url": "https://github.com/trending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "korea",
+      "kind": "korea",
+      "label": "국내",
+      "title": "구글 외부결제 31일 허용, 울산 EV 공장 가동",
+      "stories": [
+        {
+          "id": "korea-brief",
+          "kicker": "국내 브리핑",
+          "title": "구글플레이 외부결제 31일 허용, 레진 324만 명 정보 유출",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "k": "구글 외부결제",
+                  "text": "구글 본사 임원진이 3일 방송미디어통신위원회와 면담하고 12월 31일부터 구글플레이에서 외부결제(아웃링크)를 허용하고 결제 수수료 체계를 바꾸겠다고 밝혔습니다. 방미통위는 10월 28일 인앱결제 강제 등에 시정명령과 과징금 429억원을 의결했으며, 결제 방식별 최종 금액 표시와 앱 심사 진행 상황 공개 등 개선 사항은 구글 글로벌 정책에도 반영됩니다."
+                },
+                {
+                  "k": "현대차 울산",
+                  "text": "현대차가 2조6천억원을 들인 울산 전기차 전용 공장을 준공했습니다. 연 20만 대 규모이며 현재는 제네시스 GV90만 만듭니다."
+                },
+                {
+                  "k": "레진 유출",
+                  "text": "웹툰 플랫폼 레진엔터테인먼트에서 2024년 6월 이전 가입자 약 324만 명의 생년월일·이메일과 고객 문의 내역 약 4만9천 건이 유출됐습니다. 회사는 시스템 이전 과정에서 생긴 일로 비밀번호는 빠져나가지 않았다고 밝혔고, 3일 개인정보보호위원회에 자진 신고했습니다."
+                },
+                {
+                  "k": "SK AX 조직개편",
+                  "text": "SK AX가 디지털 트윈·로봇 전환·피지컬 AI를 묶은 제조 AI 전담 조직과, 고객 현장에서 과제 정의부터 정착까지 맡는 'AX FDE' 조직을 새로 만들었습니다. AI 인재 교육 프로그램 SKALA 전담 조직도 신설했습니다."
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "title": "전자신문: 방미통위-구글 면담…31일부터 외부결제 허용",
+              "url": "https://www.etnews.com/20261203000327"
+            },
+            {
+              "title": "디지털투데이: 구글, 방미통위 시정명령 성실히 이행",
+              "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720416"
+            },
+            {
+              "title": "코리아중앙데일리: 현대차 울산 EV 공장",
+              "url": "https://www.koreajoongangdaily.com/business/hyundai-opens-first-dedicated-ev-plant-in-korea-where-its-export-journey-began-1/13003831"
+            },
+            {
+              "title": "보안뉴스: 레진엔터테인먼트 324만명 개인정보 유출",
+              "url": "https://www.boannews.com/news/articleView.html?idxno=147757"
+            },
+            {
+              "title": "한국경제: 레진엔터테인먼트 고객정보 유출",
+              "url": "https://www.hankyung.com/article/202612036488i"
+            },
+            {
+              "title": "아이뉴스24: SK AX 제조 피지컬 AI 전담조직·AX FDE 신설",
+              "url": "https://www.inews24.com/view/2033698"
+            },
+            {
+              "title": "비즈워치: SK AX 제조 AI 전담조직 신설",
+              "url": "https://news.bizwatch.co.kr/article/mobile/2026/12/03/0031"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "kind": "reading",
+      "label": "읽을거리",
+      "title": "날짜를 박은 양자내성 전환, 그리고 열린 모델들",
+      "stories": [
+        {
+          "id": "reads",
+          "kicker": "읽을거리",
+          "title": "날짜를 박은 양자내성 전환, 그리고 열린 모델들",
+          "blocks": [
+            {
+              "type": "reads",
+              "items": [
+                {
+                  "title": "Cloudflare will be fully post-quantum in 2027",
+                  "url": "https://news.ycombinator.com/item?id=50744609",
+                  "via": "Hacker News",
+                  "hn": {
+                    "id": "50744609",
+                    "points": 673,
+                    "comments": 377
+                  },
+                  "why": "클라우드플레어가 전면 전환 목표를 2027년으로 당긴 배경을 밝힌 글로, 오늘 커버 스토리의 실무 쪽 대응을 보여 줍니다."
+                },
+                {
+                  "title": "Post-quantum key exchange in Tailscale v1.106",
+                  "url": "https://news.ycombinator.com/item?id=50750276",
+                  "via": "Hacker News",
+                  "hn": {
+                    "id": "50750276",
+                    "points": 181,
+                    "comments": 30
+                  },
+                  "why": "VPN 도구 Tailscale이 새 버전에서 양자내성 키 교환을 넣었다는 소식으로, 전환이 개별 도구 단위로 어떻게 진행되는지 보여 줍니다."
+                },
+                {
+                  "title": "How Far Behind Are Open-Weight Models?",
+                  "url": "https://news.ycombinator.com/item?id=50748168",
+                  "via": "Hacker News",
+                  "hn": {
+                    "id": "50748168",
+                    "points": 378,
+                    "comments": 314
+                  },
+                  "why": "공개 가중치 모델이 최상위 비공개 모델을 얼마나 뒤쫓고 있는지 따져 본 글로, 댓글 토론이 활발합니다."
+                },
+                {
+                  "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model",
+                  "url": "https://news.ycombinator.com/item?id=50747624",
+                  "via": "Hacker News",
+                  "hn": {
+                    "id": "50747624",
+                    "points": 340,
+                    "comments": 113
+                  },
+                  "why": "MiniMax가 공개한 멀티모달 MoE 모델로, GeekNews는 100만 토큰 문맥을 지원한다고 소개했습니다(발표 주체 주장)."
+                },
+                {
+                  "title": "Prelude 9B open European model",
+                  "url": "https://news.ycombinator.com/item?id=50749376",
+                  "via": "Hacker News",
+                  "hn": {
+                    "id": "50749376",
+                    "points": 548,
+                    "comments": 130
+                  },
+                  "why": "유럽에서 공개한 90억 매개변수 개방형 모델로, 앞의 글과 함께 읽으면 공개 모델 쪽 흐름을 가늠할 수 있습니다."
+                },
+                {
+                  "title": "에이전트 하네스에도 eBPF가 필요하다",
+                  "url": "https://news.hada.io/topic?id=38308",
+                  "via": "GeekNews",
+                  "why": "AI 에이전트를 돌리는 실행 환경에도 커널 수준 관측 도구인 eBPF를 붙여야 한다는 주장으로, 에이전트 운영자에게 참고가 됩니다."
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "title": "Hacker News",
+              "url": "https://news.ycombinator.com/"
+            },
+            {
+              "title": "GeekNews",
+              "url": "https://news.hada.io/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "column",
+      "kind": "column",
+      "label": "칼럼",
+      "title": "날짜가 있는 쪽",
+      "stories": [
+        {
+          "id": "column-body",
+          "kicker": "칼럼",
+          "title": "날짜가 있는 쪽",
+          "blocks": [
+            {
+              "type": "p",
+              "dropcap": true,
+              "text": "오늘 소식들을 나란히 놓으면 날짜를 말한 쪽과 말하지 않은 쪽이 갈립니다. 클라우드플레어는 전면 전환 시점을 2027년으로 못 박았고, Tailscale은 버전 번호를 붙여 양자내성 키 교환을 내놓았습니다. 구글은 한국에서 외부결제를 12월 31일부터 허용하겠다고 했고, 유튜브 TV는 새 요금을 숫자로 밝혔습니다. 반면 정부 경보는 무엇이 언제까지 위험한지 말하지 않았고, 그 빈자리를 시장이 추측으로 채웠습니다."
+            },
+            {
+              "type": "p",
+              "text": "정보를 다 밝힐 수 없는 사정은 있을 수 있습니다. 하지만 세부를 감출수록 받는 쪽이 할 수 있는 일은 자기 일정표를 만드는 것뿐입니다. 어느 서버가 어떤 키 교환을 쓰는지 목록을 만들고, 바꿀 날짜를 정하고, 그날을 지키는 것입니다. 위협의 크기가 확인되기 전에 날짜를 먼저 정한 조직이 결과적으로 가장 덜 흔들립니다."
+            },
+            {
+              "type": "pull",
+              "text": "세부가 비어 있을 때 쓸 수 있는 답은 자기 일정표입니다."
+            },
+            {
+              "type": "p",
+              "text": "밝혀 둘 점이 있습니다. 오늘 커버 스토리의 당사자에는 이 글을 쓴 Claude를 만든 앤트로픽이 포함돼 있습니다. 그래서 이 칼럼은 그 보도의 옳고 그름이 아니라, 정보가 부족한 상황에서 받는 쪽이 할 수 있는 일에 대해서만 적었습니다."
+            },
+            {
+              "type": "ledger"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    }
+  ]
+}
