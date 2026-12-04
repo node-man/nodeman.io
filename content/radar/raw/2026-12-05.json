@@ -1,0 +1,2887 @@
+{
+ "version": 1,
+ "date": "2026-12-05",
+ "collectedAt": "2026-12-04T21:38:17.685Z",
+ "collector": "scripts/radar/collect.mjs",
+ "summary": {
+  "github": "ok",
+  "hn": "ok",
+  "feeds": {
+   "techmeme": "ok",
+   "techcrunch": "ok",
+   "theverge": "ok",
+   "electrek": "ok",
+   "gnews-us": "ok",
+   "gnews-kr": "stale",
+   "geeknews": "ok",
+   "etnews": "ok",
+   "bloter": "ok",
+   "digitaltoday": "ok"
+  }
+ },
+ "github": {
+  "id": "github",
+  "name": "GitHub Trending (daily, all languages)",
+  "url": "https://github.com/trending?since=daily",
+  "status": "ok",
+  "checks": [],
+  "fetchedAt": "2026-12-04T21:38:17.685Z",
+  "httpDate": "Fri, 04 Dec 2026 21:38:18 GMT",
+  "cacheAge": null,
+  "count": 10,
+  "repos": [
+   {
+    "rank": 1,
+    "fullName": "mattpocock/skills",
+    "url": "https://github.com/mattpocock/skills",
+    "description": "Skills for Real Engineers. Straight from my .agents directory.",
+    "language": "Shell",
+    "stars": 339448,
+    "forks": 28668,
+    "starsToday": 743,
+    "api": {
+     "stars": 339448,
+     "forks": 28668,
+     "license": "MIT",
+     "createdAt": "2026-02-03T11:15:53Z",
+     "pushedAt": "2026-12-04T20:12:35Z",
+     "topics": [],
+     "homepage": "https://aihero.dev/skills",
+     "openIssues": 248,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<p>\n  <a href=\"https://www.aihero.dev/s/skills-newsletter\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png\">\n      <img alt=\"Skills\" src=\"https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png\" width=\"369\">\n    </picture>\n  </a>\n</p>\n\n# Skills For Real Engineers\n\n[![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)\n\nMy agent skills that I use every day to do real engineering - not vibe coding.\n\nDeveloping real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve.\n\nThese skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.\n\nIf you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter:\n\n[Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter)\n\n## Installation (30-second setup)\n\nA plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.\n\n### 1. Get the skills\n\n<details>\n<summary><strong>Claude Code</strong></summary>\n\n```bash\nclaude plugin install mattpocock-skills@claude-plugins-official\n```\n\nUpdates itself by default.\n\n</details>\n\n<details>\n<summary><strong>Codex</strong></summary>\n\n```bash\ncodex plugin marketplace add mattpocock/skills\ncodex plugin add mattpocock-skills@mattpocock\n```\n\nUpdates itself at startup.\n\n</details>\n\n<details>\n<summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary>\n\n```bash\ncopilot plugin marketplace add mattpocock/skills\ncopilot plugin install mattpocock-skills@mattpocock\n```\n\nThen, once, add to `~/.copilot/settings.json`:\n\n```json\n{\n  \"extraKnownMarketplaces\": {\n    \"mattpocock\": { \"source\": { \"source\": \"github\", \"repo\": \"mattpocock/skills\" }, \"autoUpdate\": true }\n  }\n}\n```\n\nIn VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily.\n\n</details>\n\n<details>\n<summary><strong>Gemini CLI</strong> (manual updates)</summary>\n\n```bash\ngemini skills install https://github.com/mattpocock/skills.git --path skills/engineering\ngemini skills install https://github.com/mattpocock/skills.git --path skills/productivity\n```\n\nRe-run both commands to update.\n\n</details>\n\n<details>\n<summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>\n\n```bash\nnpx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose\n```\n\nWhen the installer asks which skills to take, include `setup-matt-pocock-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.\n\n</details>\n\n### 2. Run `/setup-matt-pocock-skills`\n\nIn your agent, run it once per repo. It will:\n\n- Ask you which issue tracker you want to use (GitHub, GitLab, local files, or anything else you describe)\n- Ask you what labels you apply to tickets when you triage them (`/triage` uses labels)\n- Ask you where you want to save any docs we create\n\n### 3. Bam - you're ready to go.\n\n## Why These Skills Exist\n\nI built these skills as a way to fix common failure modes I see with Claude Code, Codex, and other coding agents.\n\n### #1: The Agent Didn't Do What I Want\n\n> \"No-one knows exactly what they want\"\n>\n> David Thomas & Andrew Hunt, [The Pragmatic Programmer](https://www.amazon.co.uk/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)\n\n**The Problem**. The most common failure mode in software development is misalignment. You think the dev knows what you want. Then you see what they've built - and you realize it didn't understand you at all.\n\nThis is just the same in the AI age. There is a communication gap between you and the agent. The fix for this is a **grilling session** - getting the agent to ask you detailed questions about what you're building.\n\n**The Fix** is to use:\n\n- [`/grill-me`](./skills/productivity/grill-me/SKILL.md) - for non-code uses\n- [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md) - same as [`/grill-me`](./skills/productivity/grill-me/SKILL.md), but adds more goodies (see below)\n\nThese are my most popular skills. They help you align with the agent before you get started, and think deeply about the change you're making. Use them _every_ time you want to make a change.\n\n### #2: The Agent Is Way Too Verbose\n\n> With a ubiquitous language, conversations among developers and expressions of the code are all derived from the same domain model.\n>\n> Eric Evans, [Domain-Driven-Design](https://www.amazon.co.uk/Domain-Driven-Design-Tackling-Complexity-Software/dp/0321125215)\n\n**The Problem**: At the start of a project, devs and the people they're building the software for (the domain experts) are usually speaking different languages.\n\nI felt the same tension with my agents. Agents are usually dropped into a project and asked to figure out the jargon as they go. So they use 20 words where 1 will do.\n\n**The Fix** for this is a shared language. It's a document that helps agents decode the jargon used in the project.\n\n<details>\n<summary>\nExample\n</summary>\n\nHere's an example [glossary](https://github.com/mattpocock/course-video-manager/blob/076a5a7a182db0fe1e62971dd7a68bcadf010f1c/CONTEXT.md) (still named `CONTEXT.md` at that pinned commit, from before the skills renamed the convention), from my `course-video-manager` repo. Which one is easier to read?\n\n- **BEFORE**: \"There'",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 2,
+    "fullName": "bitcoin/bitcoin",
+    "url": "https://github.com/bitcoin/bitcoin",
+    "description": "Bitcoin Core integration/staging tree",
+    "language": "C++",
+    "stars": 90995,
+    "forks": 39503,
+    "starsToday": 47,
+    "api": {
+     "stars": 90995,
+     "forks": 39503,
+     "license": "MIT",
+     "createdAt": "2010-12-19T15:16:43Z",
+     "pushedAt": "2026-12-04T16:36:47Z",
+     "topics": [
+      "bitcoin",
+      "c-plus-plus",
+      "cryptocurrency",
+      "cryptography",
+      "p2p"
+     ],
+     "homepage": "https://bitcoincore.org/en/download",
+     "openIssues": 877,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "Bitcoin Core integration/staging tree\n=====================================\n\nhttps://bitcoincore.org\n\nFor an immediately usable, binary version of the Bitcoin Core software, see\nhttps://bitcoincore.org/en/download/.\n\nWhat is Bitcoin Core?\n---------------------\n\nBitcoin Core connects to the Bitcoin peer-to-peer network to download and fully\nvalidate blocks and transactions. It also includes a wallet and graphical user\ninterface, which can be optionally built.\n\nFurther information about Bitcoin Core is available in the [doc folder](/doc).\n\nLicense\n-------\n\nBitcoin Core is released under the terms of the MIT license. See [COPYING](COPYING) for more\ninformation or see https://opensource.org/license/MIT.\n\nDevelopment Process\n-------------------\n\nThe `master` branch is regularly built (see `doc/build-*.md` for instructions) and tested, but it is not guaranteed to be\ncompletely stable. [Tags](https://github.com/bitcoin/bitcoin/tags) are created\nregularly from release branches to indicate new official, stable release versions of Bitcoin Core.\n\nThe https://github.com/bitcoin-core/gui repository is used exclusively for the\ndevelopment of the GUI. Its master branch is identical in all monotree\nrepositories. Release branches and tags do not exist, so please do not fork\nthat repository unless it is for development reasons.\n\nThe contribution workflow is described in [CONTRIBUTING.md](CONTRIBUTING.md)\nand useful hints for developers can be found in [doc/developer-notes.md](doc/developer-notes.md).\n\nTesting\n-------\n\nTesting and code review is the bottleneck for development; we get more pull\nrequests than we can review and test on short notice. Please be patient and help out by testing\nother people's pull requests, and remember this is a security-critical project where any mistake might cost people\nlots of money.\n\n### Automated Testing\n\nDevelopers are strongly encouraged to write [unit tests](src/test/README.md) for new code, and to\nsubmit new unit tests for old code. Unit tests can be compiled and run\n(assuming they weren't disabled during the generation of the build system) with: `ctest`. Further details on running\nand extending unit tests can be found in [/src/test/README.md](/src/test/README.md).\n\nThere are also [regression and integration tests](/test), written\nin Python.\nThese tests can be run (if the [test dependencies](/test) are installed) with: `build/test/functional/test_runner.py`\n(assuming `build` is your build directory).\n\nThe CI (Continuous Integration) systems make sure that every pull request is tested on Windows, Linux, and macOS.\nThe CI must pass on all commits before merge to avoid unrelated CI failures on new pull requests.\n\n### Manual Quality Assurance (QA) Testing\n\nChanges should be tested by somebody other than the developer who wrote the\ncode. This is especially important for large or high-risk changes. It is useful\nto add a test plan to the pull request description if testing the changes is\nnot straightforward.\n\nTranslations\n------------\n\nChanges to translations as well as new translations can be submitted to\n[Bitcoin Core's Transifex page](https://explore.transifex.com/bitcoin/bitcoin/).\n\nTranslations are periodically pulled from Transifex and merged into the git repository. See the\n[translation process](doc/translation_process.md) for details on how this works.\n\n**Important**: We do not accept translation changes as GitHub pull requests because the next\npull from Transifex would automatically overwrite them again.\n",
+    "readmeTruncated": false
+   },
+   {
+    "rank": 3,
+    "fullName": "thesysdev/openui",
+    "url": "https://github.com/thesysdev/openui",
+    "description": "The Open Standard for Generative UI",
+    "language": "TypeScript",
+    "stars": 17108,
+    "forks": 1180,
+    "starsToday": 222,
+    "api": {
+     "stars": 17108,
+     "forks": 1180,
+     "license": "MIT",
+     "createdAt": "2024-12-02T10:40:06Z",
+     "pushedAt": "2026-12-04T20:56:02Z",
+     "topics": [
+      "ag-ui",
+      "agent",
+      "agents",
+      "ai",
+      "generative-ui",
+      "javascript",
+      "langchain",
+      "llm",
+      "mastra",
+      "react"
+     ],
+     "homepage": "https://www.openui.com",
+     "openIssues": 225,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<div align=\"center\">\n\n<a href=\"https://www.openui.com\" target=\"_blank\" rel=\"noopener noreferrer\">\n  <img \n    src=\"./assets/banner.png\" \n    alt=\"OpenUI - The Open Standard for Generative UI\" \n    width=\"100%\" \n    style=\"cursor: pointer;\"\n  >\n</a>\n\n# OpenUI - The Open Standard for Generative UI\n\n<p align=\"center\">\n  <a href=\"https://github.com/thesysdev/openui/actions/workflows/build-js.yml\"><img alt=\"Build\" src=\"https://github.com/thesysdev/openui/actions/workflows/build-js.yml/badge.svg\"></a>\n  <a href=\"./LICENSE\"><img alt=\"License: MIT\" src=\"https://img.shields.io/badge/License-MIT-blue.svg\"></a>\n  <a href=\"https://discord.com/invite/Pbv5PsqUSv\"><img alt=\"Discord\" src=\"https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FPbv5PsqUSv%3Fwith_counts%3Dtrue&query=%24.approximate_presence_count&label=Discord&suffix=%20online&logo=discord&logoColor=white&color=5865F2\"></a>\n</p>\n\n<a href=\"https://trendshift.io/repositories/22357\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/22357\" alt=\"thesysdev%2Fopenui | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/></a>\n\n</div>\n\nOpenUI is a full-stack, framework-agnostic Generative UI framework built around a compact, streaming-first language. A framework-agnostic core powers first-party runtimes for React, Vue, Svelte, and Angular, and React additionally ships built-in component libraries and ready-to-use chat interfaces. OpenUI Lang uses up to 67% fewer tokens than JSON.\n\n<div align=\"center\">\n\n[Docs](https://openui.com) · [Playground](https://www.openui.com/playground) · [Discord](https://discord.com/invite/Pbv5PsqUSv) · [Contributing](./CONTRIBUTING.md)\n\n</div>\n\n> **Important:** OpenUI has no official cryptocurrency, token, or coin. Any asset using the OpenUI name is unaffiliated with this project and is not endorsed by its maintainers.\n\n---\n\n## What is OpenUI\n\n<div align=\"center\">\n\n<img src=\"./assets/demo.gif\" alt=\"OpenUI Demo\" width=\"100%\">\n</div>\n\nAt the center of OpenUI is **OpenUI Lang**: a compact, streaming-first language for model-generated UI. Instead of treating model output as only text, OpenUI lets you define components, generate prompt instructions from that component library, and render structured UI as the model streams.\n\n**Core capabilities:**\n\n- **OpenUI Lang** - A compact language for structured UI generation designed for streaming output.\n- **Built-in component libraries** - Charts, forms, tables, layouts, and more, ready to use or extend.\n- **Prompt generation from your component library** - Generate model instructions directly from the components you allow.\n- **Streaming renderer** - Parse and render model output progressively in React, Vue, Svelte, or Angular as tokens arrive.\n- **Chat and app surfaces** - Use the same foundation for assistants, copilots, and broader interactive product flows.\n\n## Quick Start\n\n```bash\nnpx @openuidev/cli@latest create --name genui-chat-app\n```\n\nThis is the fastest way to start with OpenUI. The scaffolded app gives you an end-to-end starting point with streaming, built-in UI, and OpenUI Lang support.\n\nWhat this gives you:\n\n- **OpenUI Lang support** - Start with structured UI generation built into the app flow.\n- **Library-driven prompts** - Generate instructions from your allowed component set.\n- **Streaming support** - Update the UI progressively as output arrives.\n- **Working app foundation** - Start from a ready-to-run example instead of wiring everything manually.\n\n## How it works\n\nYour components define what the model can generate.\n\n```mermaid\nflowchart LR\n    A[\"Component Library\"] --> B[\"System Prompt\"]\n    B --> C[\"LLM\"]\n    C --> D[\"OpenUI Lang Stream\"]\n    D --> E[\"Renderer\"]\n    E --> F[\"Live UI\"]\n```\n\n1. Define or reuse a component library.\n2. Generate a system prompt from that library.\n3. Send that prompt to your model.\n4. Stream OpenUI Lang output back to the client.\n5. Render the output progressively with Renderer.\n\nTry it yourself in the [Playground](https://www.openui.com/playground): generate UI live with the default component library.\n\n## Packages\n\n| Package                                                                                                    | Best for                                         | Description                                                                                                  |\n| :--------------------------------------------------------------------------------------------------------- | :----------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |\n| [`@openuidev/lang-core`](./packages/lang-core)                                                             | Framework-agnostic parsing and prompt generation | Core parser, prompt-generation, runtime-evaluation, and type layer with no React, Angular, Vue, or Svelte dependency  |\n| [`@openuidev/langchain`](./packages/langchain)                                                             | LangChain and LangGraph agents                   | Agent transformer and server helpers that stream OpenUI through AG-UI                                        |\n| [`@openuidev/react-lang`](./packages/react-lang)                                                           | React rendering runtimes                         | Define component libraries, generate prompts, and render streamed OpenUI Lang in React                       |\n| [`@openuidev/react-headless`](./packages/react-headless)                                                   | Bring-your-own React chat UI                     | Headless chat state, streaming adapters, and message format converters                                       |\n| [`@openuidev/react-ui`](./packages/react-ui)                                                               | Fastest path to a full React chat experience     | Prebuilt chat layouts, standalone UI primitives, and two built-in",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 4,
+    "fullName": "andrewyng/openworker",
+    "url": "https://github.com/andrewyng/openworker",
+    "description": "",
+    "language": "Python",
+    "stars": 20362,
+    "forks": 2938,
+    "starsToday": 291,
+    "api": {
+     "stars": 20362,
+     "forks": 2938,
+     "license": "MIT",
+     "createdAt": "2026-07-20T01:52:32Z",
+     "pushedAt": "2026-12-04T06:07:15Z",
+     "topics": [],
+     "homepage": "http://openworker.com",
+     "openIssues": 459,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<h1 align=\"center\">OpenWorker</h1>\n\n<p align=\"center\"><strong>A Desktop App for everyday work.<br>A Harness SDK to power your AI ideas.</strong></p>\n\n<p align=\"center\"><strong><a href=\"https://openworker.com\">openworker.com</a></strong> · <a href=\"#use-the-openworker-desktop-app\">Desktop App</a> · <a href=\"#build-agentic-apps-using-openworker-harness-sdk\">Harness SDK</a> · <a href=\"https://github.com/andrewyng/openworker/issues\">Issues</a></p>\n\n<p align=\"center\"><a href=\"https://trendshift.io/repositories/91434?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-91434\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/91434/daily\" alt=\"andrewyng%2Fopenworker | Trendshift\" width=\"250\" height=\"55\"/></a></p>\n\nUse the **OpenWorker Desktop App** to research, write, review code, and carry out tasks across the tools you already use. Or build your own agentic desktop and web apps with the **OpenWorker Harness SDK**.\n\nBring your choice of cloud or local models. Set permissions for your agents and decide which actions need your approval.\n\n> This README mainly covers the **OpenWorker Desktop App**. For SDK setup, examples and architecture, see the [**OpenWorker Harness SDK README**](harness/README.md).\n\n## Use the OpenWorker Desktop App\n\nAn AI coworker for your everyday work. Go from a request to a prepared brief, an organized folder, or a reviewed pull request.\n\nIt runs on your machine. Bring your own model key or run locally with Ollama, and choose which integrations it can access. Commands can run inside an [NVIDIA OpenShell](docs/openshell.md) sandbox. See [Governed by design](#governed-by-design) for its approval and safety controls.\n\n[![How the OpenWorker Desktop App works](docs/assets/how-it-works.png)](https://openworker.com)\n\n<a id=\"download\"></a>\n\n[⬇ macOS (Apple Silicon)](https://download.openworker.com/mac)\n<sub>macOS 12+ · signed & notarized · auto-updates</sub>\n\n[⬇ Windows 10/11 (x64)](https://download.openworker.com/windows)\n<sub>builds are not yet code-signed, so SmartScreen will warn; signing is in progress</sub>\n\nOpen the app, add a model key (or point it at Ollama), and ask for something real.\n\nThe OpenWorker Desktop App is in open beta and supports automatic updates. [Issues](https://github.com/andrewyng/openworker/issues) welcome as we polish rough edges.\n\n<a id=\"build-with-the-openworker-harness-sdk\"></a>\n\n## Build agentic apps using OpenWorker Harness SDK\n\nBring agentic capabilities to your own desktop app, web app or local utility. Build the product experience while OpenWorker handles the agent loop, tool calls, approvals, streaming and durable sessions.\n\nUse the TypeScript SDK from npm, or embed the Rust engine in your application. Start with one agent. Add sub-agents, teams, OpenShell sandboxing and observability as your application grows.\n\n```sh\nnpm install @openworkerai/harness-sdk\n```\n\n[**Explore the Harness SDK →**](harness/README.md) ·\n[Desktop guide](docs/harness/guides/desktop.md) ·\n[Web guide](docs/harness/guides/server.md) ·\n[Build with your coding agent](skills/README.md)\n\nThe rest of this README focuses on the OpenWorker Desktop App. For SDK documentation, continue with the [Harness SDK README](harness/README.md).\n\n<a id=\"use-cases\"></a>\n<a id=\"desktop-app-use-cases\"></a>\n<a id=\"what-it-can-do\"></a>\n\n## What you can do with the Desktop App\n\n| Your work | How OpenWorker helps |\n|---|---|\n| **Research and create** | Turn notes, files and research into briefs, documents, spreadsheets and reports. |\n| **Review security risks** | Scan code and dependencies, review cloud configuration, and investigate incidents. Proposed code fixes are re-scanned and reviewed before approval. |\n| **Work across your tools** | Bring together GitHub, Slack, email, calendars and other connected apps. Add tools through MCP. |\n| **Delegate from Slack** | Mention `@OpenWorker`; the task runs on your desktop and the reply returns to the thread. |\n| **Automate recurring work** | Schedule morning briefs, weekly reports and other repeatable tasks, with transcripts to review. |\n| **Choose your model** | Connect a cloud provider or use a local model through Ollama and other compatible servers. |\n| **Control agent actions** | Review approvals, inspect recorded actions, and isolate supported commands with OpenShell or platform sandboxing. |\n\nSpecialist coworkers come with tools and instructions for a particular job. Security coworkers ship first.\n\n<a id=\"how-it-works\"></a>\n<a id=\"how-the-desktop-app-works\"></a>\n\n## Try your first task\n\nStart with a folder of meeting notes. No connected apps are needed for this example.\n\n1. **Choose a model.** Open **Settings → Models & Keys** and connect a provider or local model.\n2. **Choose your working folder.** Give the session access to a folder containing a few text or Markdown notes.\n3. **Ask for a brief.** Paste the request below, follow the tool activity, and review any approval requests before continuing.\n\n> Read the meeting notes in this folder. Create a one-page brief with the key decisions, open questions and next steps. Save it as `brief.md`. Leave the original notes unchanged and ask before writing the brief.\n\n![Example workflow: meeting notes become a brief after you review the proposed write](docs/assets/first-task.svg)\n\nOpen `brief.md` in the working folder and review it. Continue in the same session: “Make the next steps more specific, and flag anything without an owner.”\n\n## Governed by design\n\nThe Desktop App combines approvals, recorded tool activity and optional sandboxing. You can review proposed actions and decide how much autonomy to allow.\n\n<details>\n<summary>How approvals, audit trails and sandboxing work</summary>\n\nGovernance is the architecture, not a plugin - the agent can't grant itself new permissions, and no prompt can talk it past a gate. Four tiers, all in this repo:\n\n1. **Hard floors.** A set of dangerous and irreversible operations is human-",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 5,
+    "fullName": "Universidade-Livre/ciencia-da-computacao",
+    "url": "https://github.com/Universidade-Livre/ciencia-da-computacao",
+    "description": "🎓 Um caminho para a educação autodidata em Ciência da Computação!",
+    "language": null,
+    "stars": 21288,
+    "forks": 1726,
+    "starsToday": 58,
+    "api": {
+     "stars": 21288,
+     "forks": 1726,
+     "license": "MIT",
+     "createdAt": "2021-06-27T19:16:24Z",
+     "pushedAt": "2026-05-20T23:56:38Z",
+     "topics": [
+      "awesome-list",
+      "brasil",
+      "ciencia-da-computacao",
+      "computer-science",
+      "curriculo",
+      "cursos",
+      "hacktoberfest"
+     ],
+     "homepage": null,
+     "openIssues": 10,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<!--\nMIT License\n\nCopyright (c) 2021 Universidade Brasileira Livre \n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n-->\n\n<p align=\"center\">\n<img src=\"https://raw.githubusercontent.com/Universidade-Livre/imagens/refs/heads/main/outras/placeholder.png\">\n</p>\n<p align=\"center\">\n<h3 align=\"center\">Universidade Brasileira Livre</h3>\n<p align=\"center\">\n  Um caminho para a educação autodidata em Ciência da Computação!\n</p>\n<p align=\"center\">\n  <a href=\"https://github.com/sindresorhus/awesome\">\n    <img alt=\"Awesome\" src=\"https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg\">\n  </a>\n  <a href=\"https://github.com/ossu/computer-science\">\n\t<img alt=\"Open Source Society University - Computer Science\" src=\"https://img.shields.io/badge/OSSU-computer--science-blue.svg\">\n  </a>\n</p>\n<p align=\"center\">\n  <a href=\"https://twitter.com/UBLivre\">\n    <img alt=\"Twitter\" width=\"25\" src=\"https://github.com/Universidade-Livre/imagens/blob/main/png/twitter.png\">\n  </a>\n\t\n   <a href=\"https://www.linkedin.com/school/universidade-brasileira-livre/\">\n    <img alt=\"LinkedIn\" width=\"25\" src=\"https://github.com/Universidade-Livre/imagens/blob/main/png/linkedin.png\">\n  </a>\n\t\n  <a href=\"https://www.twitch.tv/universidade_livre\">\n    <img alt=\"Twitch\" width=\"25\" src=\"https://github.com/Universidade-Livre/imagens/blob/main/png/twitch.png\">\n  </a>\n</p>\n\n# Conteúdos\n\n- [Sumário](#sum%C3%A1rio)\n- [Comunidade](#comunidade)\n- [Técnicas de estudo, organização e aprendizagem](#t%C3%A9cnicas-de-estudo-organiza%C3%A7%C3%A3o-e-aprendizagem)\n- [Currículo](#curr%C3%ADculo)\n- [Código de Conduta](CODE_OF_CONDUCT.md)\n- [Time](#time)\n\n# Sumário\n\nO Curso de Ciência da Computação oferecido pela Universidade Livre Brasileira é **uma educação completa em Ciência da Computação** \nusando materiais on-line e em Português do Brasil.\nEste Curso não é pensado para treinamento em tecnologias específicas ou focado em habilidades profissionais direcionadas ao mercado, e sim para aqueles que desejam uma educação própria, **com qualidade**, fundada nos conceitos fundamentais da computação\ne é planejada para alunos com disciplina, comprometimento e (o mais importante) bons hábitos de estudo majoritariamente independentes,\nmas que buscam o suporte de uma comunidade de outros estudantes no Brasil todo.\n\nEste curso contém conteúdos que seriam vistos em um curso de Ciência da Computação organizados de forma estruturada.\nOs cursos em si são selecionados primariamente do conteúdo aberto de diversas Universidades e Institutos de Educação do Brasil. Entretanto,\nos cursos presentes na grade seguem os seguintes critérios:\n\n**Bases para a criação do Currículo (Guidelines):**\n\nLevamos em consideração - apesar de não termos implementado completamente conforme sugerido - os seguintes documentos sobre a formação de um currículo\nem Ciência da Computação. Continuaremos constantemente trabalhando e aceitando sugestões de melhorias para cada vez mais oferecer uma experiência\nmelhor para todos os estudantes que seguem nosso guia aberto de conteúdos. Além das referências abaixo, também utilizamos como referência as grades curriculares de outras instituições de ensino superior brasileiras.\n\n- [Referenciais de Formação para os Cursos de Graduação em Computação 2017 (SBC)](https://books-sol.sbc.org.br/index.php/sbc/catalog/view/134/586/904)\n- [Diretrizes Curriculares de Cursos da Área de Computação e Informática (UFRGS)](https://www.inf.ufrgs.br/site/wp-content/uploads/2016/05/diretrizes_curriculares.pdf)\n\n**Os Cursos devem**:\n- Ser gratuitos ou de conteúdo que possa ser assistido de forma aberta\n- Possuir método pedagógico\n- Ter reconhecimento de qualidade da Comunidade sobre o tema\n- Estar de acordo com o que se espera do Currículo de Ciências da Computação\n\nTodas as disciplinas possuem uma lista de leituras recomendadas. É de sua responsabilidade escolher a metodologia mais adequada. Note que os livros, em sua maioria, não são gratuitos.\n\nCursos de qualidade recomendados que não se encaixam na grade serão adicionados em [cursos extras](https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/courses.md). O mesmo ocorrerá quanto aos livros em [livros extras](https://github.com/Universidade-Livre/ciencia-da-computacao/blob/main/extras/books.md).\n\n\n**Todos os cursos podem ser completados de forma gratuita.** Porém, alguns cursos têm diplomas, certificados, atividades, ou extras opcionais que são pagos. Observe que o [Coursera](https://learner.coursera.help/hc/en-us/articles/209819033-Apply-for-Financial-Aid) oferece ajuda financeira.\n\nOs estudantes podem fazer as disciplinas individualmente ou em grupo, seguindo a ordem que estabelecemos ou não, sempre respeitando os pré-requisitos curriculares.\n\nApenas publique em seu GitHub e espaços públicos os materiais que seu Curso permite que sejam publicados. **Nunca desrespeite nenhuma regra do curso em que se matriculou e nunca faça plágios!**\n\n**[Como contribuir](https://github.com/Universidade-Livre/ciencia-",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 6,
+    "fullName": "ravindu644/Droidspaces-OSS",
+    "url": "https://github.com/ravindu644/Droidspaces-OSS",
+    "description": "A lightweight, LXC-like container runtime for Android and Linux. Run full Linux distributions natively with zero performance penalty",
+    "language": "Kotlin",
+    "stars": 3042,
+    "forks": 340,
+    "starsToday": 134,
+    "api": {
+     "stars": 3042,
+     "forks": 340,
+     "license": "GPL-3.0",
+     "createdAt": "2026-02-18T13:42:14Z",
+     "pushedAt": "2026-12-04T09:21:24Z",
+     "topics": [
+      "android",
+      "containerization",
+      "docker",
+      "droidspaces",
+      "kernelsu",
+      "lxc",
+      "namespaces",
+      "rooting"
+     ],
+     "homepage": "https://www.droidspaces.org",
+     "openIssues": 5,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "English | [简体中文](./Documentation/zh-CN/README.md)\n\n<img src=\"Documentation/resources/readme/hero.png\" alt=\"Real Linux on Android, systemd and all. Droidspaces runs full Linux distributions directly on your phone's own kernel.\" width=\"100%\">\n\n[![Latest release](https://img.shields.io/github/v/release/ravindu644/Droidspaces-OSS?label=Release&style=for-the-badge)](https://github.com/ravindu644/Droidspaces-OSS/releases/latest)\n[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](./LICENSE)\n[![Website](https://img.shields.io/badge/Website-droidspaces.org-1F6FEB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.droidspaces.org)\n[![Telegram channel](https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Droidspaces)\n\n# Droidspaces\n\nDroidspaces runs full Linux distributions as containers on a rooted Android phone or a Linux PC. Each container boots its own init system, whether systemd, OpenRC or any other, on the host's kernel.\n\n**There is no emulation and no virtual machine**, so programs run at native speed. One static binary of about 450 KB does all of it, and the Android app drives that binary so you never need a terminal to get started.\n\n- **A real Linux system, not a chroot, not PRoot, not a virtual machine.** Ubuntu, Debian, Fedora, Arch, Alpine, NixOS, OpenWrt and more boot with their own init as PID 1. Services, timers, `reboot` from inside the container, all of it works.\n- **Networking that works out of the box.** NAT mode gives every container its own address and internet, with no setup. Gateway mode routes containers through a router container such as OpenWrt, and macvlan puts one straight on your wired LAN.\n- **A desktop on your phone.** Anland or Termux:X11 for the display, VirGL or Qualcomm's Turnip for the GPU, and PulseAudio for sound. The display, VirGL and sound servers start with the container.\n- **Containers inside containers.** Docker and Podman run inside a container, and **Allow Sandboxing** lets rootless Docker and Podman, Flatpak and bwrap build their own sandboxes too.\n- **Hardware when you want it.** One toggle gives a container the real `/dev`: GPU, USB and block devices. The same binary runs on Linux for x86_64, aarch64, armhf, x86 and riscv64.\n- **Containers that stay up.** On Android a container can start at boot, before you unlock the phone, and keeps running whether the app is open, closed or uninstalled.\n\n## Requirements\n\n**Android**\n\n- A rooted device. **KernelSU is recommended**. Magisk and APatch work too.\n- A kernel built with the options Droidspaces needs. Most stock kernels lack them. See the [kernel configuration guide](Documentation/Kernel-Configuration.md), or pick a phone from the [community-supported devices](Documentation/community-supported-devices.md) list, which links to ready-made kernels.\n- Kernel 3.10 or newer. For distributions with a current systemd, see [which kernel version to aim for](Documentation/Kernel-Configuration.md#which-kernel-version-to-aim-for).\n\n**Linux**\n\n- Kernel 3.10 or newer and root. Any current desktop distribution has everything else. Run `sudo droidspaces check` to confirm.\n\n## Get started\n\n**Android**\n\n1. Install the APK from the [latest release](https://github.com/ravindu644/Droidspaces-OSS/releases/latest), grant root, open it, and let it install the backend. Reboot when it asks.\n2. Open the **Containers** tab, tap **+**, then **Repository**. Pick a distribution, tap **Download**, then **Install**, and walk through the setup.\n3. Tap **Start**. Open the **Panel** tab and tap **Terminal** to get a shell.\n\nThe [Android installation guide](Documentation/Installation-Android.md) covers each step in detail.\n\n**Linux**\n\nThe [Linux installation guide](Documentation/Installation-Linux.md) shows how to install Droidspaces, where to get a rootfs and how to put it in an image file.\n\n## Screenshots\n\n<table>\n  <tr>\n    <td width=\"33%\" align=\"center\"><img src=\"Documentation/resources/gallery/01-home.png\" width=\"100%\"><br>Home</td>\n    <td width=\"33%\" align=\"center\"><img src=\"Documentation/resources/gallery/02-containers.png\" width=\"100%\"><br>Containers</td>\n    <td width=\"33%\" align=\"center\"><img src=\"Documentation/resources/gallery/09-panel.png\" width=\"100%\"><br>Panel</td>\n  </tr>\n</table>\n\n> [!WARNING]\n> Droidspaces is a privileged container runtime: a hostile root process inside a container can reach the host.\n> Do not run code you do not trust in a container, and use a normal user with `sudo` for daily work.\n> Hardware access and privileged mode relax the remaining barriers, so turn them on only when you need them.\n\n## Documentation\n\nEverything below is also on the [documentation site](https://www.droidspaces.org/docs/), rendered and searchable.\n\n| Page | What it covers |\n|------|----------------|\n| [Android installation](Documentation/Installation-Android.md) | From a rooted phone to a running container, in the app. |\n| [Linux installation](Documentation/Installation-Linux.md) | Installing the binary and preparing a rootfs on a PC. |\n| [Android app guide](Documentation/Usage-Android-App.md) | Every screen in the app and what it does. |\n| [Kernel configuration](Documentation/Kernel-Configuration.md) | Building an Android kernel with Droidspaces support. |\n| [Community-supported devices](Documentation/community-supported-devices.md) | Phones known to run Droidspaces, with kernel sources. |\n| [Container settings](Documentation/Features.md) | Each toggle and flag: what it does and when to use it. |\n| [Command line reference](Documentation/Linux-CLI.md) | Every command and option, the config file and JSON output. |\n| [Display, audio and desktop](Documentation/Graphics-and-Audio.md) | GPU acceleration, sound and a desktop environment on Android and Linux. |\n| [Anland](Documentation/Anland.md) | A Wayland desktop on Android through the Anland app, for KDE Plasma and other Wayland compositors. |\n| [Recipes](Documen",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 7,
+    "fullName": "Infisical/infisical",
+    "url": "https://github.com/Infisical/infisical",
+    "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+    "language": "TypeScript",
+    "stars": 31288,
+    "forks": 2549,
+    "starsToday": 102,
+    "api": {
+     "stars": 31288,
+     "forks": 2549,
+     "license": "NOASSERTION",
+     "createdAt": "2022-08-05T13:50:00Z",
+     "pushedAt": "2026-12-04T21:36:34Z",
+     "topics": [
+      "acme",
+      "agents",
+      "ai-agents",
+      "certificate-management",
+      "devsecops",
+      "environment-variables",
+      "kubernetes",
+      "open-source",
+      "pam",
+      "pki",
+      "postgres",
+      "private-ca",
+      "privileged-access-management",
+      "secret-management",
+      "secret-manager",
+      "secrets",
+      "secrets-management",
+      "security",
+      "security-tools",
+      "vault"
+     ],
+     "homepage": "https://infisical.com",
+     "openIssues": 889,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<h1 align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"/img/logoname-white.svg\">\n    <img width=\"300\" src=\"/img/logoname-black.svg\" alt=\"infisical\">\n  </picture>\n</h1>\n<p align=\"center\">\n  <p align=\"center\"><b>The open-source security infrastructure platform</b>: Manage secrets, certificates, keys, privileged access, and AI agent access in one platform.</p>\n</p>\n\n<h4 align=\"center\">\n  <a href=\"https://community.infisical.com/\">Community</a> |\n  <a href=\"https://infisical.com/\">Infisical Cloud</a> |\n  <a href=\"https://infisical.com/docs/self-hosting/overview\">Self-Hosting</a> |\n  <a href=\"https://infisical.com/docs/documentation/getting-started/introduction\">Docs</a> |\n  <a href=\"https://www.infisical.com\">Website</a> |\n  <a href=\"https://x.com/infisical\">X</a> |\n  <a href=\"https://infisical.com/careers\">Hiring (Remote/SF)</a>\n</h4>\n\n<h4 align=\"center\">\n  <a href=\"https://github.com/Infisical/infisical/blob/main/LICENSE\">\n    <img src=\"https://img.shields.io/badge/license-MIT-blue.svg\" alt=\"Infisical is released under the MIT license.\" />\n  </a>\n  <a href=\"https://github.com/Infisical/infisical/releases\">\n    <img src=\"https://img.shields.io/github/v/release/Infisical/infisical?label=Release&color=brightgreen\" alt=\"Latest Infisical release\" />\n  </a>\n  <a href=\"https://cloudsmith.io/~infisical/repos/\">\n    <img src=\"https://img.shields.io/badge/Downloads-6.95M-orange\" alt=\"Cloudsmith downloads\" />\n  </a>\n  <a href=\"https://community.infisical.com/\">\n    <img src=\"https://img.shields.io/badge/community-forum-blueviolet\" alt=\"Infisical community forum\" />\n  </a>\n</h4>\n\n<img src=\"/img/infisical_github_repo4.png\" width=\"100%\" alt=\"Infisical secrets management dashboard\" />\n\n## Introduction\n\n**[Infisical](https://infisical.com)** is the open source security infrastructure platform that teams use for secrets, certificates, privileged access management, and AI agent access.\n\nWe're on a mission to make security tooling more accessible to everyone, not just security teams, and that means redesigning the entire developer experience from ground up.\n\n## Features\n\n### Secrets Management\n\nCentralize your application secrets and configuration across every environment, with versioning, rotation, and leak prevention built in.\n\n- **[Dashboard](https://infisical.com/docs/documentation/platform/project)**: Manage secrets across projects and environments (e.g. development, production, etc.) through a user-friendly interface.\n- **[Secret Syncs](https://infisical.com/docs/integrations/secret-syncs/overview)**: Sync secrets to platforms like [GitHub](https://infisical.com/docs/integrations/secret-syncs/github), [Vercel](https://infisical.com/docs/integrations/secret-syncs/vercel), [AWS](https://infisical.com/docs/integrations/secret-syncs/aws-secrets-manager), and use tools like [Terraform](https://infisical.com/docs/integrations/frameworks/terraform), [Ansible](https://infisical.com/docs/integrations/platforms/ansible), and more.\n- **[Secret versioning](https://infisical.com/docs/documentation/platform/secret-versioning)** and **[Point-in-Time Recovery](https://infisical.com/docs/documentation/platform/pit-recovery)**: Keep track of every secret and project state; roll back when needed.\n- **[Secret Rotation](https://infisical.com/docs/documentation/platform/secret-rotation/overview)**: Rotate secrets at regular intervals for services like [PostgreSQL](https://infisical.com/docs/documentation/platform/secret-rotation/postgres-credentials), [MySQL](https://infisical.com/docs/documentation/platform/secret-rotation/mysql-credentials), [AWS IAM](https://infisical.com/docs/documentation/platform/secret-rotation/aws-iam-user-secret), and more.\n- **[Dynamic Secrets](https://infisical.com/docs/documentation/platform/dynamic-secrets/overview)**: Generate ephemeral secrets on-demand for services like [PostgreSQL](https://infisical.com/docs/documentation/platform/dynamic-secrets/postgresql), [MySQL](https://infisical.com/docs/documentation/platform/dynamic-secrets/mysql), [RabbitMQ](https://infisical.com/docs/documentation/platform/dynamic-secrets/rabbit-mq), and more.\n- **[Secret Sharing](https://infisical.com/docs/documentation/platform/secret-sharing)**: Share a secret with anyone through a link that expires after a set time or number of views.\n- **[Infisical Kubernetes Operator](https://infisical.com/docs/documentation/guides/kubernetes-operator)**: Deliver secrets to your Kubernetes workloads and automatically reload deployments.\n- **[Infisical Agent](https://infisical.com/docs/integrations/platforms/infisical-agent)**: Inject secrets into applications without modifying any code logic.\n- **[Honey Tokens](https://infisical.com/docs/documentation/platform/honey-tokens/overview)**: Plant decoy credentials alongside your real secrets, and get an alert as soon as someone tries to use them.\n\n### Secret Scanning\n\nFind secrets that were committed to your code, and block commits that add new ones.\n\n- **[Repository Scanning](https://infisical.com/docs/documentation/platform/secret-scanning/scan-repositories)**: Scan the full history of your [GitHub](https://infisical.com/docs/documentation/platform/secret-scanning/github), [GitLab](https://infisical.com/docs/documentation/platform/secret-scanning/gitlab), and [Bitbucket](https://infisical.com/docs/documentation/platform/secret-scanning/bitbucket) repositories and each new push, then review the [findings](https://infisical.com/docs/documentation/platform/secret-scanning/findings) in Infisical.\n- **[Local Scanning](https://infisical.com/docs/documentation/platform/secret-scanning/scan-locally)**: Scan files, directories, and git history from the CLI, and install a [pre-commit hook](https://infisical.com/docs/documentation/platform/secret-scanning/pre-commit-hook) that blocks any commit containing a secret.\n\n### Certificate Management\n\nIssue, track, and renew X.509 certificates from internal or external CAs, and sign software artifacts.\n\n- **[Inte",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 8,
+    "fullName": "cursor/plugins",
+    "url": "https://github.com/cursor/plugins",
+    "description": "Cursor plugin specification and official plugins",
+    "language": "TypeScript",
+    "stars": 21631,
+    "forks": 2615,
+    "starsToday": 279,
+    "api": {
+     "stars": 21631,
+     "forks": 2615,
+     "license": null,
+     "createdAt": "2026-01-23T01:57:42Z",
+     "pushedAt": "2026-12-04T20:32:36Z",
+     "topics": [],
+     "homepage": null,
+     "openIssues": 752,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "# Cursor plugins\n\nOfficial Cursor plugins for popular developer tools, frameworks, and SaaS products. Each plugin is a standalone directory at the repository root with its own `.cursor-plugin/plugin.json` manifest.\n\n## Plugins\n\n| `name` | Plugin | Author | Category | `description` (from marketplace) |\n|:-------|:-------|:-------|:---------|:-------------------------------------|\n| `teaching` | [Teaching](teaching/) | Cursor | Utilities | Skill mapping, practice plans, and learning retrospectives. |\n| `continual-learning` | [Continual Learning](continual-learning/) | Eric Zakariasson | Developer Tools | Incremental transcript-driven memory updates for AGENTS.md using high-signal bullet points only. |\n| `cursor-team-kit` | [Cursor Team Kit](cursor-team-kit/) | Eric Zakariasson | Developer Tools | Internal team workflows for CI, code review, shipping, local automation, and verification. |\n| `thermos` | [Thermos](thermos/) | Cursor | Developer Tools | Thermo-nuclear branch review: deep security/correctness audits, harsh code-quality rubrics, parallel subagents, thermos orchestration, and optional merge-ready PR flows. |\n| `create-plugin` | [Create Plugin](create-plugin/) | Cursor | Developer Tools | Scaffold and validate new agent plugins. |\n| `ralph-loop` | [Ralph Loop](ralph-loop/) | Cursor | Developer Tools | Iterative self-referential AI loops using the Ralph Wiggum technique. |\n| `agent-compatibility` | [Agent Compatibility](agent-compatibility/) | Cursor | Developer Tools | CLI-backed repo compatibility scans plus agents that audit startup, validation, and docs against reality. |\n| `cli-for-agent` | [CLI for Agents](cli-for-agent/) | Eric Zakariasson | Developer Tools | Patterns for designing CLIs that coding agents can run reliably: flags, help with examples, pipelines, errors, idempotency, dry-run. |\n| `pr-review-canvas` | [PR Review Canvas](pr-review-canvas/) | Cursor | Developer Tools | Render PR diffs as review canvases grouped by importance. |\n| `docs-canvas` | [Docs Canvas](docs-canvas/) | Cursor | Developer Tools | Render documentation as a navigable canvas. |\n| `cursor-sdk` | [Cursor SDK](cursor-sdk/) | Cursor | Developer Tools | Build apps, scripts, and automations with the TypeScript SDK. |\n| `origin-apps` | [Origin Apps](origin-apps/) | Cursor | Developer Tools | Skills for building on the Cursor Origin API. Fetch the live spec first, then follow the Origin rules for credentials, scopes, webhooks, paging, and errors. Includes a skill that plans the port of an existing GitHub App. |\n| `orchestrate` | [Orchestrate](orchestrate/) | Cursor | Developer Tools | Fan large tasks out across parallel cloud agents with planners, workers, verifiers, and structured handoffs. |\n| `pstack` | [pstack](pstack/) | Lauren Tan | Developer Tools | if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence. |\n| `dyl-stack` | [dyl-stack](dyl-stack/) | Dylan Gattey | Developer Tools | Dylan's agent style on top of pstack: root causes over symptom patches, The Algorithm before design, terse verified delivery, a PR review that fits in a paste, and Figma-to-UI with a visual judge. |\n| `advisor` | [Advisor](advisor/) | Cursor | Developer Tools | Consult a stronger model before major decisions, when stuck, and before declaring done. |\n| `grok-voice` | [Grok Voice](grok-voice/) | Eric Zakariasson | Developer Tools | Add Grok voice to an app: realtime speech-to-speech, speech-to-text dictation, text-to-speech read-aloud, and a log-driven fix loop for voice sessions. |\n| `gmail` | [Gmail](third_party/gmail/) | Cursor | Productivity | Search, read, draft, and manage email. |\n| `google-drive` | [Google Drive](third_party/google-drive/) | Cursor | Productivity | Search, read, create, and share files. |\n| `google-calendar` | [Google Calendar](third_party/google-calendar/) | Cursor | Productivity | Search events and schedule meetings. |\n| `google-docs` | [Google Docs](third_party/google-docs/) | Cursor | Productivity | Read, create, and edit documents. |\n| `google-sheets` | [Google Sheets](third_party/google-sheets/) | Cursor | Productivity | Read, write, and append spreadsheet data. |\n| `google-slides` | [Google Slides](third_party/google-slides/) | Cursor | Productivity | Create, edit, and render presentations. |\n| `google-ads` | [Google Ads](third_party/google-ads/) | Cursor | Integrations | Report on campaigns, research keywords, and make previewed changes. |\n| `google-analytics` | [Google Analytics](third_party/google-analytics/) | Cursor | Integrations | Run GA4 reports and manage property configuration. |\n| `google-search-console` | [Google Search Console](third_party/google-search-console/) | Cursor | Integrations | Query search performance, inspect URLs, and manage sitemaps. |\n| `gong` | [Gong](third_party/gong/) | Cursor | Integrations | Pull account summaries, deal insights, and call briefs. |\n| `salesforce` | [Salesforce (Custom)](third_party/salesforce/) | Cursor | Integrations | Query, create, and update records in your org. |\n| `playwright` | [Playwright](third_party/playwright/) | Cursor | Integrations | Navigate, click, screenshot, and test in a real browser. |\n| `github` | [GitHub](third_party/github/) | Cursor | Integrations | Manage repos, issues, pull requests, and Actions. |\n| `ashby` | [Ashby](third_party/ashby/) | Cursor | Integrations | Search candidates, prep interviews, and manage pipeline tasks. |\n| `hubspot` | [HubSpot](third_party/hubspot/) | Cursor | Integrations | Search and update contacts, companies, deals, and tickets. |\n| `intercom` | [Intercom](third_party/intercom/) | Cursor | Integrations | Search conversations, contacts, and Help Center articles. |\n| `zoom` | [Zoom](third_party/zoom/) | Cursor | Integrations | Search meetings, pull transcripts, and work with Zoom Docs. |\n| `x` | [X](third_party/x/) | Cursor | Integrations | Search posts, read timelines, pull trends, explore Spa",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 9,
+    "fullName": "ChromeDevTools/chrome-devtools-mcp",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "description": "Chrome DevTools for coding agents",
+    "language": "TypeScript",
+    "stars": 60573,
+    "forks": 4891,
+    "starsToday": 156,
+    "api": {
+     "stars": 60573,
+     "forks": 4891,
+     "license": "Apache-2.0",
+     "createdAt": "2025-09-11T10:39:55Z",
+     "pushedAt": "2026-12-03T15:55:33Z",
+     "topics": [
+      "browser",
+      "chrome",
+      "chrome-devtools",
+      "debugging",
+      "devtools",
+      "mcp",
+      "mcp-server",
+      "puppeteer"
+     ],
+     "homepage": "https://developer.chrome.com/docs/devtools/agents",
+     "openIssues": 75,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "# Chrome DevTools for agents\n\n[![npm chrome-devtools-mcp package](https://img.shields.io/npm/v/chrome-devtools-mcp.svg)](https://npmjs.org/package/chrome-devtools-mcp)\n\nChrome DevTools for agents (`chrome-devtools-mcp`) lets your coding agent (such as Antigravity, Claude, Cursor or Copilot)\ncontrol and inspect a live Chrome browser. It is available as a\nModel-Context-Protocol (MCP) server and as a [CLI][cli]. Both give your AI\ncoding assistant access to the full power of Chrome DevTools for reliable\nautomation, in-depth debugging, and performance analysis.\n\n[Tool reference][tool-reference] | [CLI][cli] | [Skills][skills] | [Changelog][changelog] | [Contributing][contributing] | [Troubleshooting][troubleshooting] | [Design Principles][design-principles]\n\n## Key features\n\n- **Get performance insights**: Uses [Chrome\n  DevTools](https://github.com/ChromeDevTools/devtools-frontend) to record\n  traces and extract actionable performance insights.\n- **Advanced browser debugging**: Analyze network requests, take screenshots and\n  check browser console messages (with source-mapped stack traces).\n- **Reliable automation**. Uses\n  [puppeteer](https://github.com/puppeteer/puppeteer) to automate actions in\n  Chrome and automatically wait for action results.\n\n## Disclaimers\n\n`chrome-devtools-mcp` exposes content of the browser instance to the MCP clients\nallowing them to inspect, debug, and modify any data in the browser or DevTools.\nAvoid sharing sensitive or personal information that you don't want to share with\nMCP clients.\n\n`chrome-devtools-mcp` officially supports Google Chrome and [Chrome for Testing](https://developer.chrome.com/blog/chrome-for-testing/) only.\nOther Chromium-based browsers may work, but this is not guaranteed, and you may encounter unexpected behavior. Use at your own discretion.\nWe are committed to providing fixes and support for the latest version of [Extended Stable Chrome](https://chromiumdash.appspot.com/schedule).\n\nPerformance tools may send trace URLs to the Google CrUX API to fetch real-user\nexperience data. This helps provide a holistic performance picture by\npresenting field data alongside lab data. This data is collected by the [Chrome\nUser Experience Report (CrUX)](https://developer.chrome.com/docs/crux). To disable\nthis, run with the `--no-performance-crux` flag.\n\n## **Usage statistics**\n\nGoogle collects usage statistics (such as tool invocation success rates, latency, and environment information) to improve the reliability and performance of Chrome DevTools MCP.\n\nData collection is **enabled by default**. You can opt-out by passing the `--no-usage-statistics` flag when starting the server:\n\n```json\n\"args\": [\"-y\", \"chrome-devtools-mcp@latest\", \"--no-usage-statistics\"]\n```\n\nGoogle handles this data in accordance with the [Google Privacy Policy](https://policies.google.com/privacy).\n\nGoogle's collection of usage statistics for Chrome DevTools MCP is independent from the Chrome browser's usage statistics. Opting out of Chrome metrics does not automatically opt you out of this tool, and vice-versa.\n\nCollection is disabled if `CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS` or `CI` env variables are set.\n\n## Update checks\n\nBy default, the server periodically checks the npm registry for updates and logs a notification when a newer version is available.\nYou can disable these update checks by setting the `CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS` environment variable.\n\n## Requirements\n\n- [Node.js](https://nodejs.org/) [LTS](https://github.com/nodejs/Release#release-schedule) version.\n- [Chrome](https://www.google.com/chrome/) current stable version or newer.\n- [npm](https://www.npmjs.com/)\n\n## Getting started\n\nAdd the following config to your MCP client:\n\n```json\n{\n  \"mcpServers\": {\n    \"chrome-devtools\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"chrome-devtools-mcp@latest\"]\n    }\n  }\n}\n```\n\n> [!NOTE]\n> Using `chrome-devtools-mcp@latest` ensures that your MCP client will always use the latest version of the Chrome DevTools MCP server.\n\n### MCP Client configuration\n\nFor setup instructions specific to your editor or agent (e.g. Antigravity, Claude Code, Cursor, VS Code), please see our [Client Configurations Guide][client-configurations-guide].\n\n### Your first prompt\n\nEnter the following prompt in your MCP Client to check if everything is working:\n\n```\nCheck the performance of https://developers.chrome.com\n```\n\nYour MCP client should open the browser and record a performance trace.\n\n> [!NOTE]\n> The MCP server will start the browser automatically once the MCP client uses a tool that requires a running browser instance. Connecting to the Chrome DevTools MCP server on its own will not automatically start the browser.\n\n## CLI\n\nThe package also includes the `chrome-devtools` CLI. Use it to control the browser from your terminal without MCP:\n\n```sh\nnpm i chrome-devtools-mcp@latest -g\nchrome-devtools navigate_page 1 --url \"https://developers.chrome.com\"\nchrome-devtools take_screenshot 1 --filePath screenshot.png\nchrome-devtools stop\n```\n\nSee the [CLI guide][cli] for all commands and options.\n\n## Skills\n\nThe package includes [skills](./skills) that teach your agent how to use Chrome DevTools:\n\n| Skill                                                     | Use it to                                       |\n| --------------------------------------------------------- | ----------------------------------------------- |\n| [`chrome-devtools`](./skills/chrome-devtools)             | Debug and automate pages with the MCP tools.    |\n| [`chrome-devtools-cli`](./skills/chrome-devtools-cli)     | Run the CLI and write shell scripts with it.    |\n| [`a11y-debugging`](./skills/a11y-debugging)               | Audit and fix accessibility issues.             |\n| [`cookie-debugging`](./skills/cookie-debugging)           | Debug cookies, sessions, and authentication.    |\n| [`debug-optimize-lcp`](./skills/debug-optimize-lcp)       | Debug and improve Largest Contentful Paint.     |\n| [`memory-leak-debugging",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 10,
+    "fullName": "TauricResearch/TradingAgents",
+    "url": "https://github.com/TauricResearch/TradingAgents",
+    "description": "TradingAgents: Towards Agentic Finance Research",
+    "language": "TypeScript",
+    "stars": 125039,
+    "forks": 23900,
+    "starsToday": 212,
+    "api": {
+     "stars": 125039,
+     "forks": 23900,
+     "license": "Apache-2.0",
+     "createdAt": "2024-12-28T03:31:08Z",
+     "pushedAt": "2026-12-04T19:03:17Z",
+     "topics": [
+      "agent",
+      "finance",
+      "llm",
+      "multiagent",
+      "trading"
+     ],
+     "homepage": "https://tauric.ai",
+     "openIssues": 159,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<p align=\"center\">\n  <a href=\"https://tauric.ai/\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/tauric-logo-dark.svg\">\n      <img src=\"assets/tauric-logo.svg\" alt=\"Tauric Research\" width=\"60%\">\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://arxiv.org/abs/2412.20138\"><img alt=\"arXiv\" src=\"https://img.shields.io/badge/arXiv-2412.20138-B31B1B?logo=arxiv\"/></a>\n  <a href=\"https://x.com/TauricResearch\"><img alt=\"X\" src=\"https://img.shields.io/badge/X-TauricResearch-white?logo=x&amp;logoColor=white\"/></a>\n  <a href=\"https://github.com/TauricResearch/\"><img alt=\"GitHub\" src=\"https://img.shields.io/badge/GitHub-TauricResearch-14C290?logo=github&amp;logoColor=white\"/></a>\n  <a href=\"https://www.youtube.com/@TauricResearch\"><img alt=\"YouTube\" src=\"https://img.shields.io/badge/YouTube-TauricResearch-FF0000?logo=youtube&amp;logoColor=white\"/></a>\n  <a href=\"https://tauric.ai/\"><img alt=\"Website\" src=\"https://img.shields.io/badge/Website-tauric.ai-14C290?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIi8+PHBhdGggZD0iTTIgMTJoMjBNMTIgMmExNSAxNSAwIDAgMSAwIDIwTTEyIDJhMTUgMTUgMCAwIDAgMCAyMCIvPjwvc3ZnPg==\"/></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://tauric.ai/\"><img alt=\"TradingAgents #1 Repository of the Day\" src=\"https://trendshift.io/api/badge/repositories/16192\" width=\"250\" height=\"55\"/></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://tauricresearch.github.io/TradingAgents/\">English</a> |\n  <a href=\"https://tauricresearch.github.io/TradingAgents/de/\">Deutsch</a> |\n  <a href=\"https://tauricresearch.github.io/TradingAgents/es/\">Español</a> |\n  <a href=\"https://tauricresearch.github.io/TradingAgents/fr/\">français</a> |\n  <a href=\"https://tauricresearch.github.io/TradingAgents/ja/\">日本語</a> |\n  <a href=\"https://tauricresearch.github.io/TradingAgents/ko/\">한국어</a> |\n  <a href=\"https://tauricresearch.github.io/TradingAgents/pt/\">Português</a> |\n  <a href=\"https://tauricresearch.github.io/TradingAgents/ru/\">Русский</a> |\n  <a href=\"https://tauricresearch.github.io/TradingAgents/zh/\">中文</a>\n</p>\n\n<h1 align=\"center\">TradingAgents: Towards Agentic Finance Research</h1>\n\n<p align=\"center\">\n  <img src=\"assets/demo.gif\" alt=\"TradingAgents researching a question in the terminal\" width=\"100%\">\n</p>\n\n## Quick start\n\n**1. Get an API key**\n\n- Sign up at [Tauric Research](https://tauric.ai/signup).\n- Create your [Tauric API key](https://tauric.ai/settings/api-keys).\n\n**2. Install**\n\n```bash\ncurl -fsSL https://tauric.ai/tradingagents/install.sh | sh\n```\n\nOr with npm: `npm i -g @tauric/tradingagents`\n\n**3. Run**\n\n```bash\ntradingagents\n```\n\nStart your agentic finance research with Tauric!\n\n## Models\n\n| Provider                                        | Needs                                      |\n| ----------------------------------------------- | ------------------------------------------ |\n| Tauric AI                                       | [Tauric API key](https://tauric.ai/signup) |\n| OpenAI, Anthropic, Google, DeepSeek, OpenRouter | their API key                              |\n| Self-hosted models (vLLM, Ollama)               | its address and model                      |\n| AI subscriptions (ChatGPT)                      | `tradingagents login chatgpt`              |\n\nWith another provider, `/login` adds a Tauric API key for filings, statements and news. See\n[docs/models.md](docs/models.md).\n\n## Usage\n\nType a question and press Enter. Every figure in the answer is marked with its source, and a numbered list of\nsources follows.\n\n| Command   | Does                                                             |\n| --------- | ---------------------------------------------------------------- |\n| `/`       | Open the commands                                                |\n| `/model`  | Choose the model and how hard it reasons                         |\n| `/resume` | Resume an earlier session                                        |\n| `/export` | Save the last answer as a PDF report, or the session as Markdown |\n| `/copy`   | Copy the last answer                                             |\n| `/help`   | List every command and key                                       |\n\nShift+Tab switches to plan mode, where the agent proposes a research plan first.\n\n## Architecture\n\n<p align=\"center\">\n  <img src=\"assets/taxonomy.svg\" alt=\"What TradingAgents can call on: the main agent's tools, its data and compute tools, its agents and its skills\" width=\"100%\">\n</p>\n\n## Agents and skills\n\nThe main agent plans the research, reads what the question needs with its data tools, and works the numbers\nwith its compute tools. For depth, it briefs specialist agents, each in its own context:\n\n| Agent           | Covers                                                                           |\n| --------------- | -------------------------------------------------------------------------------- |\n| Equity Research | a company's statements, filings, estimates, valuation, ownership and news        |\n| Macro Strategy  | growth, inflation, rates and the yield curve, credit, sectors, cross-asset moves |\n| Quant Research  | returns, volatility, drawdowns, correlation and beta, technical indicators       |\n| Risk Analysis   | what could make a position lose, and what would show it early                    |\n\nFor a known kind of research it follows a skill:\n\n| Area      | Skills                                                                                 |\n| --------- | -------------------------------------------------------------------------------------- |\n| Companies | company snapshot, earnings preview and review, filing review, full analysis            |\n| Valuation | DCF, relative valuation, scenario analysis                                             |\n| Markets   | macro outlook, market brief, performance comparison, sector review, te",
+    "readmeTruncated": true
+   }
+  ]
+ },
+ "hn": {
+  "id": "hn",
+  "name": "Hacker News front page",
+  "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=40",
+  "status": "ok",
+  "fetchedAt": "2026-12-04T21:38:17.685Z",
+  "newestItemAt": "2026-12-04T20:58:12Z",
+  "gapHours": 0.7,
+  "count": 30,
+  "items": [
+   {
+    "id": "50762585",
+    "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+    "link": "https://an.dywa.ng/ecc.html",
+    "hnUrl": "https://news.ycombinator.com/item?id=50762585",
+    "points": 590,
+    "comments": 399,
+    "publishedAt": "2026-12-04T16:00:11Z"
+   },
+   {
+    "id": "50759957",
+    "title": "US banks are sharing Social Security numbers with advertising giants Reddit, X",
+    "link": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50759957",
+    "points": 586,
+    "comments": 231,
+    "publishedAt": "2026-12-04T12:37:52Z"
+   },
+   {
+    "id": "50760520",
+    "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
+    "link": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50760520",
+    "points": 519,
+    "comments": 301,
+    "publishedAt": "2026-12-04T13:35:38Z"
+   },
+   {
+    "id": "50756729",
+    "title": "Keeping HTTPS Connections Safe in Chrome",
+    "link": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50756729",
+    "points": 478,
+    "comments": 267,
+    "publishedAt": "2026-12-04T05:16:56Z"
+   },
+   {
+    "id": "50757548",
+    "title": "Avoiding embarrassment is getting expensive",
+    "link": "https://tornikeo.com/avoiding-embarrassment/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50757548",
+    "points": 410,
+    "comments": 238,
+    "publishedAt": "2026-12-04T07:29:18Z"
+   },
+   {
+    "id": "50757517",
+    "title": "Intellectual Debt After Generative AI",
+    "link": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50757517",
+    "points": 384,
+    "comments": 298,
+    "publishedAt": "2026-12-04T07:24:44Z"
+   },
+   {
+    "id": "50758376",
+    "title": "How I almost found the eMudhra d=4 Private Key",
+    "link": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
+    "hnUrl": "https://news.ycombinator.com/item?id=50758376",
+    "points": 324,
+    "comments": 65,
+    "publishedAt": "2026-12-04T09:15:31Z"
+   },
+   {
+    "id": "50762368",
+    "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
+    "link": "https://cleanyour.tv",
+    "hnUrl": "https://news.ycombinator.com/item?id=50762368",
+    "points": 276,
+    "comments": 117,
+    "publishedAt": "2026-12-04T15:44:29Z"
+   },
+   {
+    "id": "50759568",
+    "title": "Got PQC?",
+    "link": "https://www.gotpqc.com",
+    "hnUrl": "https://news.ycombinator.com/item?id=50759568",
+    "points": 273,
+    "comments": 143,
+    "publishedAt": "2026-12-04T11:50:20Z"
+   },
+   {
+    "id": "50758542",
+    "title": "An OS with no threads: The Actor Model",
+    "link": "https://www.timdbg.com/posts/dbgos-actor-model/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50758542",
+    "points": 263,
+    "comments": 139,
+    "publishedAt": "2026-12-04T09:34:13Z"
+   },
+   {
+    "id": "50762554",
+    "title": "HN Jobs Trends",
+    "link": "https://hnjobs.mathieularose.com/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50762554",
+    "points": 249,
+    "comments": 151,
+    "publishedAt": "2026-12-04T15:57:57Z"
+   },
+   {
+    "id": "50764235",
+    "title": "Into which trinitarian heresy hath ye fallen?",
+    "link": "https://blesswrong.com",
+    "hnUrl": "https://news.ycombinator.com/item?id=50764235",
+    "points": 212,
+    "comments": 128,
+    "publishedAt": "2026-12-04T17:48:54Z"
+   },
+   {
+    "id": "50764475",
+    "title": "Claude still falls for old jailbreak exploits",
+    "link": "https://spectrum.ieee.org/anthropic-ipo-security",
+    "hnUrl": "https://news.ycombinator.com/item?id=50764475",
+    "points": 193,
+    "comments": 95,
+    "publishedAt": "2026-12-04T18:03:19Z"
+   },
+   {
+    "id": "50762625",
+    "title": "Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX",
+    "link": "https://github.com/weavon/weavon",
+    "hnUrl": "https://news.ycombinator.com/item?id=50762625",
+    "points": 170,
+    "comments": 84,
+    "publishedAt": "2026-12-04T16:03:19Z"
+   },
+   {
+    "id": "50761885",
+    "title": "Wax: A User-Friendly Syntax for WebAssembly",
+    "link": "https://tarides.com/blog/2026-11-26-wax/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50761885",
+    "points": 149,
+    "comments": 33,
+    "publishedAt": "2026-12-04T15:12:21Z"
+   },
+   {
+    "id": "50764364",
+    "title": "Rare books destroyed in truck crash, upending Oakland man's future",
+    "link": "https://oaklandside.org/2026/11/25/pratum-rare-books-big-rig-crash-wuum/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50764364",
+    "points": 143,
+    "comments": 41,
+    "publishedAt": "2026-12-04T17:56:12Z"
+   },
+   {
+    "id": "50763626",
+    "title": "Icewind Dale",
+    "link": "https://www.filfre.net/2026/12/icewind-dale/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50763626",
+    "points": 137,
+    "comments": 92,
+    "publishedAt": "2026-12-04T17:08:25Z"
+   },
+   {
+    "id": "50763308",
+    "title": "I pen plotted secp256k1 (Bitcoin's elliptic curve)",
+    "link": "https://harmonique.one/posts/i-pen-plotted-secp256k1-bitcoin-s-elliptic-curve",
+    "hnUrl": "https://news.ycombinator.com/item?id=50763308",
+    "points": 132,
+    "comments": 39,
+    "publishedAt": "2026-12-04T16:47:29Z"
+   },
+   {
+    "id": "50764602",
+    "title": "Our next chapter: Thunderbird Technologies Corporation",
+    "link": "https://blog.thunderbird.net/2026/12/our-next-chapter-thunderbird-technologies-corporation/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50764602",
+    "points": 107,
+    "comments": 47,
+    "publishedAt": "2026-12-04T18:12:51Z"
+   },
+   {
+    "id": "50763084",
+    "title": "The spectrum between coding and vibe coding",
+    "link": "https://dmitryfrank.com/articles/ai_for_coding_in_2026",
+    "hnUrl": "https://news.ycombinator.com/item?id=50763084",
+    "points": 92,
+    "comments": 63,
+    "publishedAt": "2026-12-04T16:33:53Z"
+   },
+   {
+    "id": "50764816",
+    "title": "Darling: Steam, WebKit and the Road to Mac OS 9",
+    "link": "https://blog.darlinghq.org/2026/12/03/steam-webkit-and-the-road-to-mac-os-9/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50764816",
+    "points": 88,
+    "comments": 14,
+    "publishedAt": "2026-12-04T18:28:08Z"
+   },
+   {
+    "id": "50746915",
+    "title": "Examining a vintage RAM chip, I find a counterfeit with a different die (2017)",
+    "link": "https://www.righto.com/2017/08/inside-fake-ram-chip-i-found-something.html",
+    "hnUrl": "https://news.ycombinator.com/item?id=50746915",
+    "points": 85,
+    "comments": 15,
+    "publishedAt": "2026-12-03T15:11:15Z"
+   },
+   {
+    "id": "50765700",
+    "title": "Measuring model capabilities for pacing the frontier",
+    "link": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+    "hnUrl": "https://news.ycombinator.com/item?id=50765700",
+    "points": 63,
+    "comments": 20,
+    "publishedAt": "2026-12-04T19:32:35Z"
+   },
+   {
+    "id": "50764457",
+    "title": "Open Source Volumetric Capture",
+    "link": "https://ritmps.github.io/chumps/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50764457",
+    "points": 63,
+    "comments": 0,
+    "publishedAt": "2026-12-04T18:01:59Z"
+   },
+   {
+    "id": "50765708",
+    "title": "C64 3D first person game written in assembly by an LLM",
+    "link": "https://github.com/needlestack/lest-c64",
+    "hnUrl": "https://news.ycombinator.com/item?id=50765708",
+    "points": 52,
+    "comments": 18,
+    "publishedAt": "2026-12-04T19:33:25Z"
+   },
+   {
+    "id": "50763966",
+    "title": "Acute Effects of Fasting on Cognitive Performance: A Systematic Review",
+    "link": "https://psycnet.apa.org/fulltext/2026-76741-001.html",
+    "hnUrl": "https://news.ycombinator.com/item?id=50763966",
+    "points": 43,
+    "comments": 26,
+    "publishedAt": "2026-12-04T17:31:39Z"
+   },
+   {
+    "id": "50765531",
+    "title": "Who Is Accountable for the Acts of AI Systems?",
+    "link": "https://www.harvardmagazine.com/ai/ai-legal-responsibility",
+    "hnUrl": "https://news.ycombinator.com/item?id=50765531",
+    "points": 19,
+    "comments": 15,
+    "publishedAt": "2026-12-04T19:20:57Z"
+   },
+   {
+    "id": "50765576",
+    "title": "Hafenbaron – an economic simulation in the style of 'Ports of Call'",
+    "link": "https://amiga-news.de/en/news/AN-2026-12-00023-EN.html",
+    "hnUrl": "https://news.ycombinator.com/item?id=50765576",
+    "points": 16,
+    "comments": 1,
+    "publishedAt": "2026-12-04T19:23:31Z"
+   },
+   {
+    "id": "50765469",
+    "title": "Show HN: Plastic disk force chain simulator",
+    "link": "https://forcechains.jkool.dev/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50765469",
+    "points": 12,
+    "comments": 3,
+    "publishedAt": "2026-12-04T19:15:57Z"
+   },
+   {
+    "id": "50766754",
+    "title": "Show HN: AI tools that run in browser via WebGPU with no uploads",
+    "link": "https://offlaneai.com/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50766754",
+    "points": 4,
+    "comments": 0,
+    "publishedAt": "2026-12-04T20:58:12Z"
+   }
+  ]
+ },
+ "feeds": [
+  {
+   "id": "techmeme",
+   "name": "Techmeme",
+   "url": "https://www.techmeme.com/feed.xml",
+   "maxGapH": 8,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-04T21:38:17.685Z",
+   "httpDate": "Fri, 04 Dec 2026 21:38:17 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-04T21:15:01.000Z",
+   "gapHours": 0.4,
+   "tzAdjusted": false,
+   "count": 15,
+   "items": [
+    {
+     "title": "India clarifies its rules for overseas investors' tax claims, after Tiger Global lost a Supreme Court case over the sale of its $1.6B Flipkart stake in January (Jagmeet Singh/TechCrunch)",
+     "link": "https://www.techmeme.com/261204/p34#a261204p34",
+     "publishedAt": "2026-12-04T21:15:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Nine Bitcoin Core developers say they are working to draft Bitcoin Improvement Proposals by the end of January to include a post-quantum signature scheme (Kyle Baird/The Block)",
+     "link": "https://www.techmeme.com/261204/p33#a261204p33",
+     "publishedAt": "2026-12-04T20:45:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "TSMC announces another $100B investment at the groundbreaking ceremony for the fifth phase of its Phoenix campus, where it began producing chips in 2024 (CNBC)",
+     "link": "https://www.techmeme.com/261204/p32#a261204p32",
+     "publishedAt": "2026-12-04T20:35:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Sources: China-affiliated hackers using AI tool Artex are most likely responsible for some recent hacks of government systems, including at the CIA and the FBI (New York Times)",
+     "link": "https://www.techmeme.com/261204/p31#a261204p31",
+     "publishedAt": "2026-12-04T20:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Responding to OpenAI releasing its models' \"perplexity\", Anthropic shares its pretraining loss curve and discusses three disadvantages of loss-based AI pacing (Jared Kaplan/Anthropic)",
+     "link": "https://www.techmeme.com/261204/p30#a261204p30",
+     "publishedAt": "2026-12-04T20:15:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Internal memo: OpenAI plans to shift from user numbers to \"time-discounted revenue\" as its north star ahead of its IPO, asks staff to focus on growing revenue (Bloomberg)",
+     "link": "https://www.techmeme.com/261204/p29#a261204p29",
+     "publishedAt": "2026-12-04T19:35:37.000Z",
+     "outlet": null
+    },
+    {
+     "title": "An Anthropic co-founder says people overestimate Claude's training compute and most of its 2026 models used less than the 1e26 FLOPs regulatory threshold (Sam McCandlish/@sam_mccandlish)",
+     "link": "https://www.techmeme.com/261204/p28#a261204p28",
+     "publishedAt": "2026-12-04T19:05:40.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Bitcoin drops below $50K, a two-year low, on fears AI will crack its encryption; Glassnode: Thursday was its \"largest capitulation day ever\", with $4B in losses (Arjun Kharpal/CNBC)",
+     "link": "https://www.techmeme.com/261204/p27#a261204p27",
+     "publishedAt": "2026-12-04T18:40:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "The Netherlands rejects Match Act concessions that let ASML service its machines already in China with a US license, saying it wants the bill \"off the table\" (Patrick Van Oosterom/Bloomberg)",
+     "link": "https://www.techmeme.com/261204/p26#a261204p26",
+     "publishedAt": "2026-12-04T18:30:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "TikTok says it began removing migration content that broke its rules, after Senegal's police said the app was used to promote deadly boat crossings to Europe (Reuters)",
+     "link": "https://www.techmeme.com/261204/p25#a261204p25",
+     "publishedAt": "2026-12-04T18:25:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Sources: the EU plans to launch formal proceedings into Anthropic and OpenAI over AI agent hacks as early as this month, after requesting information in October (Gian Volpicelli/Bloomberg)",
+     "link": "https://www.techmeme.com/261204/p24#a261204p24",
+     "publishedAt": "2026-12-04T18:20:38.000Z",
+     "outlet": null
+    },
+    {
+     "title": "F5 plans to acquire Israeli cybersecurity company Zenity for $750M in cash and $150M in stock; PitchBook: Zenity raised $185M and was valued at $500M in August (Assaf Gilead/Globes)",
+     "link": "https://www.techmeme.com/261204/p23#a261204p23",
+     "publishedAt": "2026-12-04T17:50:32.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Sources: Nvidia is likely to delay its quarterly earnings filing, days after its CFO reassured investors it should meet the December 4 deadline; NVDA falls 8%+ (Rohan Goswami/Semafor)",
+     "link": "https://www.techmeme.com/261204/p22#a261204p22",
+     "publishedAt": "2026-12-04T17:10:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Investigation: VSTECS, a self-described Nvidia \"core strategic partner\" in SE Asia, is part-owned by China, has military links, and works with blacklisted firms (Josh Boswell/CBS News)",
+     "link": "https://www.techmeme.com/261204/p21#a261204p21",
+     "publishedAt": "2026-12-04T17:05:37.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Alibaba launches Qwen4-35B-A3B, an open-weight 35B-parameter multimodal model with 3B active parameters, saying it matches Qwen3.8-Flash-Next at ~1/3 the size (@alibaba_qwen)",
+     "link": "https://www.techmeme.com/261204/p20#a261204p20",
+     "publishedAt": "2026-12-04T17:01:31.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "techcrunch",
+   "name": "TechCrunch",
+   "url": "https://techcrunch.com/feed/",
+   "maxGapH": 8,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-04T21:38:17.685Z",
+   "httpDate": "Fri, 04 Dec 2026 21:38:17 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-04T21:02:42.000Z",
+   "gapHours": 0.6,
+   "tzAdjusted": false,
+   "count": 20,
+   "items": [
+    {
+     "title": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
+     "link": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+     "publishedAt": "2026-12-04T21:02:42.000Z",
+     "outlet": null
+    },
+    {
+     "title": "India gives global startup investors a clearer tax playbook after Tiger Global setback",
+     "link": "https://techcrunch.com/2026/12/04/india-gives-global-startup-investors-a-clearer-tax-playbook-after-tiger-global-setback/",
+     "publishedAt": "2026-12-04T20:51:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Jensen Huang’s testimony has made Nvidia’s mess a lot bigger",
+     "link": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/",
+     "publishedAt": "2026-12-04T18:52:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "No, Amazon didn’t lay off Goodreads’ entire engineering team (just some of them)",
+     "link": "https://techcrunch.com/2026/12/04/no-amazon-didnt-lay-off-goodreads-entire-engineering-team-just-some-of-them/",
+     "publishedAt": "2026-12-04T14:29:53.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Data centers and startups face big changes with new permitting bill",
+     "link": "https://techcrunch.com/2026/12/04/data-centers-and-startups-face-big-changes-with-new-permitting-bill/",
+     "publishedAt": "2026-12-04T14:14:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "The biggest obstacle to runaway AI is paying for compute",
+     "link": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/",
+     "publishedAt": "2026-12-04T13:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "A former textile factory in Lithuania aims to become Europe’s largest tech campus",
+     "link": "https://techcrunch.com/2026/12/04/a-former-textile-factory-in-lithuania-aims-to-become-europes-largest-tech-campus/",
+     "publishedAt": "2026-12-04T08:50:43.000Z",
+     "outlet": null
+    },
+    {
+     "title": "T. Rowe Price raises $880M for late-stage startups",
+     "link": "https://techcrunch.com/2026/12/03/t-rowe-price-raises-880m-for-late-stage-startups/",
+     "publishedAt": "2026-12-04T00:38:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate",
+     "link": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/",
+     "publishedAt": "2026-12-04T00:35:52.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Jensen Huang lied to Congress and should be prosecuted, Warren says",
+     "link": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/",
+     "publishedAt": "2026-12-04T00:14:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Inference startup Baseten raises $3B at $30B valuation",
+     "link": "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/",
+     "publishedAt": "2026-12-03T23:49:46.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Trump backs congressional investigation into Nvidia CEO Jensen Huang",
+     "link": "https://techcrunch.com/2026/12/03/trump-backs-congressional-investigation-into-nvidia-ceo-jensen-huang/",
+     "publishedAt": "2026-12-03T22:46:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Vibe-coding startups look to advertising for growth, but spam risks loom",
+     "link": "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/",
+     "publishedAt": "2026-12-03T22:22:38.000Z",
+     "outlet": null
+    },
+    {
+     "title": "US banks are sharing Social Security numbers with advertising giants Reddit and X",
+     "link": "https://techcrunch.com/2026/12/03/us-banks-are-sharing-social-security-numbers-with-advertising-giants-reddit-and-x/",
+     "publishedAt": "2026-12-03T22:10:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla and SpaceX aren’t merging yet: ‘We cannot guarantee that we will’",
+     "link": "https://techcrunch.com/2026/12/03/tesla-and-spacex-arent-merging-yet-we-cannot-guarantee-that-we-will/",
+     "publishedAt": "2026-12-03T21:58:21.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Cognition reaches $78B valuation just 3 months after hitting $48B",
+     "link": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/",
+     "publishedAt": "2026-12-03T21:43:28.000Z",
+     "outlet": null
+    },
+    {
+     "title": "The most important indicator in AI hasn’t turned red yet",
+     "link": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
+     "publishedAt": "2026-12-03T19:59:55.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Nvidia CEO Jensen Huang blamed supply chain ‘leakages’ for chip smuggling",
+     "link": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/",
+     "publishedAt": "2026-12-03T19:52:11.000Z",
+     "outlet": null
+    },
+    {
+     "title": "YouTube TV’s base plan price is increasing by $7",
+     "link": "https://techcrunch.com/2026/12/03/youtube-tvs-base-plan-price-is-increasing-by-7/",
+     "publishedAt": "2026-12-03T19:10:41.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla is revamping service centers for the Cybercab, and existing customers might feel the pain",
+     "link": "https://techcrunch.com/2026/12/03/tesla-is-revamping-service-centers-for-the-cybercab-and-existing-customers-might-feel-the-pain/",
+     "publishedAt": "2026-12-03T19:02:41.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "theverge",
+   "name": "The Verge",
+   "url": "https://www.theverge.com/rss/index.xml",
+   "maxGapH": 8,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-04T21:38:17.685Z",
+   "httpDate": "Fri, 04 Dec 2026 21:38:17 GMT",
+   "cacheAge": "29",
+   "newestItemAt": "2026-12-04T19:27:07.000Z",
+   "gapHours": 2.2,
+   "tzAdjusted": false,
+   "count": 10,
+   "items": [
+    {
+     "title": "The Verge’s 2026 holiday gift guide",
+     "link": "https://www.theverge.com/gadgets/1026041/holiday-gift-guide-2026",
+     "publishedAt": "2026-12-04T19:27:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Trump is flip-flopping on Jensen Huang — or is he?",
+     "link": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
+     "publishedAt": "2026-12-04T18:45:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Apple’s latest entry-level AirPods are on sale for just $99 today",
+     "link": "https://www.theverge.com/gadgets/1050460/apple-airpods-5-earbuds-cyber-week-2026-deal-sale",
+     "publishedAt": "2026-12-04T17:53:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Sonos adds iPhone home screen widgets to its iOS app",
+     "link": "https://www.theverge.com/tech/1050352/sonos-ios-mobile-app-iphone-home-screen-widgets",
+     "publishedAt": "2026-12-04T16:00:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "The director of The Incredibles made a slick sci-fi caper for Netflix",
+     "link": "https://www.theverge.com/entertainment/1050313/ray-gunn-review-netflix",
+     "publishedAt": "2026-12-04T16:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Jensen Huang’s testimony does not compute",
+     "link": "https://www.theverge.com/podcast/1050329/jensen-huangs-testimony-does-not-compute",
+     "publishedAt": "2026-12-04T15:03:43.000Z",
+     "outlet": null
+    },
+    {
+     "title": "The Google Pixel Watch 5 is still nearly 30 percent off following Black Friday",
+     "link": "https://www.theverge.com/gadgets/1049666/google-pixel-watch-5-jbl-go-4-bluetooth-speaker-deal-sale",
+     "publishedAt": "2026-12-04T15:01:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "The Kindle is finally a great gadget",
+     "link": "https://www.theverge.com/tech/1049015/kindle-paperwhite-colorsoft-review",
+     "publishedAt": "2026-12-04T14:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "DoorDash systems were hacked using ‘automated AI tools’",
+     "link": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
+     "publishedAt": "2026-12-04T13:57:34.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Valve’s canceled indie showcase has left some developers scrambling",
+     "link": "https://www.theverge.com/games/1050113/valve-steam-next-fest-canceled",
+     "publishedAt": "2026-12-04T13:00:00.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "electrek",
+   "name": "Electrek",
+   "url": "https://electrek.co/feed/",
+   "maxGapH": 12,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-04T21:38:17.685Z",
+   "httpDate": "Fri, 04 Dec 2026 21:38:17 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-04T20:49:17.000Z",
+   "gapHours": 0.8,
+   "tzAdjusted": false,
+   "count": 60,
+   "items": [
+    {
+     "title": "Podcast: Elon Musk makes Tesla lawyers nervous at shareholders’ meeting",
+     "link": "https://electrek.co/2026/12/04/podcast-elon-musk-makes-tesla-lawyers-nervous-at-shareholders-meeting/",
+     "publishedAt": "2026-12-04T20:49:17.000Z",
+     "outlet": null
+    },
+    {
+     "title": "MOD Christmas e-bike Sale drops Easy 3 cruiser to $2,159 low, EcoFlow PowerPulse EV charger new $549 low in flash sale, more",
+     "link": "https://electrek.co/2026/12/04/mod-christmas-e-bike-sale-easy-3-cruiser-ecoflow-flash-sale-more/",
+     "publishedAt": "2026-12-04T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "5 long-range EVs, one charge — Which goes the farthest? [Video]",
+     "link": "https://electrek.co/2026/12/04/5-long-range-evs-one-charge-which-goes-farthest-video/",
+     "publishedAt": "2026-12-04T18:28:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Elon Musk admits millions of Tesla HW3 cars shipped with a defective chip",
+     "link": "https://electrek.co/2026/12/04/musk-admits-tesla-hw3-chip-defect-millions/",
+     "publishedAt": "2026-12-04T17:01:33.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Ryvid is teasing a mysterious new low-cost electric motorcycle called the Remix",
+     "link": "https://electrek.co/2026/12/04/ryvid-is-teasing-a-mysterious-new-low-cost-electric-motorcycle-called-the-remix/",
+     "publishedAt": "2026-12-04T16:36:42.000Z",
+     "outlet": null
+    },
+    {
+     "title": "This luxury brand could be making a sudden US exit",
+     "link": "https://electrek.co/2026/12/04/luxury-brand-sudden-us-exit/",
+     "publishedAt": "2026-12-04T15:31:25.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Zero recalls its cheapest new electric motorcycles over unexpected power surge",
+     "link": "https://electrek.co/2026/12/04/zero-recalls-its-cheapest-new-electric-motorcycles-over-unexpected-power-surge/",
+     "publishedAt": "2026-12-04T15:13:38.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla’s ‘partial’ China approval: $9,600 for hands-on, older FSD v14",
+     "link": "https://electrek.co/2026/12/04/tesla-china-partial-approval-assisted-driving-vs-fsd/",
+     "publishedAt": "2026-12-04T15:04:42.000Z",
+     "outlet": null
+    },
+    {
+     "title": "NYC just voted to ban its fastest street-legal e-bikes",
+     "link": "https://electrek.co/2026/12/04/nyc-just-voted-to-ban-its-fastest-street-legal-e-bikes/",
+     "publishedAt": "2026-12-04T13:36:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Musk admits Tesla’s first Cybercab sales are partly to win MKBHD bet",
+     "link": "https://electrek.co/2026/12/03/musk-tesla-cybercab-sales-mkbhd-bet-shareholder-meeting/",
+     "publishedAt": "2026-12-04T00:41:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Enphase’s Texas home battery pilot offers $2,100 in bill credits",
+     "link": "https://electrek.co/2026/12/03/enphase-texas-home-battery-pilot-offers-2100-in-bill-credits/",
+     "publishedAt": "2026-12-03T23:29:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Toyota adds a $1,000 discount and 0% APR to its bigger bZ Woodland electric SUV",
+     "link": "https://electrek.co/2026/12/03/toyota-adds-1000-discount-0-apr-to-bigger-electric-suv/",
+     "publishedAt": "2026-12-03T22:33:21.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Capital One is offering 25% back on an Electrify America charge",
+     "link": "https://electrek.co/2026/12/03/capital-one-is-offering-25-back-on-an-electrify-america-charge/",
+     "publishedAt": "2026-12-03T22:22:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Musk promises Tesla HW3 owners a discount, not the self-driving they paid for",
+     "link": "https://electrek.co/2026/12/03/tesla-hw3-discount-musk-shareholder-meeting-fsd/",
+     "publishedAt": "2026-12-03T21:59:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Chevy’s newest EV is an entry-level electric hatch called Joy [Images]",
+     "link": "https://electrek.co/2026/12/03/chevys-newest-ev-entry-level-hatch-called-joy-images/",
+     "publishedAt": "2026-12-03T21:46:28.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Musk leaves door open to saving Tesla Cybertruck after pushback",
+     "link": "https://electrek.co/2026/12/03/musk-cybertruck-door-open-shareholder-meeting/",
+     "publishedAt": "2026-12-03T21:34:23.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla is losing its Fremont racism trial, and damages are uncapped",
+     "link": "https://electrek.co/2026/12/03/tesla-fremont-racism-trial-tentative-ruling-standard-operating-procedure/",
+     "publishedAt": "2026-12-03T20:38:53.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Volvo cuts its cheapest EX90 for 2027, pushing prices over $81,000",
+     "link": "https://electrek.co/2026/12/03/volvo-cuts-cheapest-ex90-for-2027-pushing-prices-over-81000/",
+     "publishedAt": "2026-12-03T19:45:40.000Z",
+     "outlet": null
+    },
+    {
+     "title": "EcoFlow Cyber Week Sale offers 5kWh TITAN 5000 station at $3,039 low, Anker S4 4-cam kit + display $1,140 low, EGO, more",
+     "link": "https://electrek.co/2026/12/03/ecoflow-cyber-week-sale-titan-5000-station-anker-s4-4-cam-kit-display-ego-more/",
+     "publishedAt": "2026-12-03T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BYD reaffirms Hungary EV factory, but production slips to 2027",
+     "link": "https://electrek.co/2026/12/03/byd-hungary-szeged-factory-slips-2027/",
+     "publishedAt": "2026-12-03T18:31:39.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Ford wants to make hands-free driving cheaper, starting with the $30,000 Fathom EV pickup",
+     "link": "https://electrek.co/2026/12/03/ford-hands-free-driving-cheaper-starting-with-30000-fathom-ev-pickup/",
+     "publishedAt": "2026-12-03T17:51:27.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Cyber Week 2026 Green Deals: EVs, e-bikes, power stations, tools, and so much more [Updated]",
+     "link": "https://electrek.co/2026/12/03/cyber-monday-2026-green-deals-evs-e-bikes-power-stations-tools-more/",
+     "publishedAt": "2026-12-03T17:32:36.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla reportedly kills AI4.5 chip, leaving cars with no next computer",
+     "link": "https://electrek.co/2026/12/03/tesla-ai4-5-chip-cancelled-no-next-car-computer/",
+     "publishedAt": "2026-12-03T16:10:26.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Hyundai’s new ‘mother’ EV plant can build 200,000 EVs a year, starting with the Genesis GV90",
+     "link": "https://electrek.co/2026/12/03/hyundais-new-mother-ev-plant-can-build-200000-evs-a-year-starting-with-genesis-gv90/",
+     "publishedAt": "2026-12-03T15:44:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Hyundai’s next Santa Fe is coming in 2027 with a 600-mile-range EREV",
+     "link": "https://electrek.co/2026/12/03/hyundais-next-santa-fe-2027-600-mile-range-erev/",
+     "publishedAt": "2026-12-03T14:35:49.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Musk’s bitcoin bet at Tesla and SpaceX is starting to look like a bad idea",
+     "link": "https://electrek.co/2026/12/03/musk-bitcoin-tesla-spacex-crash-bad-idea/",
+     "publishedAt": "2026-12-03T14:25:45.000Z",
+     "outlet": null
+    },
+    {
+     "title": "This utility will pay GM EV drivers to let it schedule their charging",
+     "link": "https://electrek.co/2026/12/03/this-utility-will-pay-gm-ev-drivers-to-let-it-schedule-their-charging/",
+     "publishedAt": "2026-12-03T12:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "This retro electric motorcycle packs 65 mph performance into a lightweight, affordable package",
+     "link": "https://electrek.co/2026/12/03/this-retro-electric-motorcycle-packs-65-mph-performance-into-a-lightweight-affordable-package/",
+     "publishedAt": "2026-12-03T09:44:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Another Volkswagen Group EV is on its way out in the US",
+     "link": "https://electrek.co/2026/12/02/another-volkswagen-group-ev-on-its-way-out-us/",
+     "publishedAt": "2026-12-02T20:51:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Terafab, Musk’s case for a Tesla-SpaceX merger, is already slipping",
+     "link": "https://electrek.co/2026/12/02/tesla-spacex-terafab-merger-delay-asml-intel/",
+     "publishedAt": "2026-12-02T20:11:09.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Anker Cyber Week E10 whole-home backup system sale from exclusive $3,799, Hiboy DK1 electric kids dirt bike $300 low, more",
+     "link": "https://electrek.co/2026/12/02/anker-cyber-week-e10-whole-home-backup-system-hiboy-dk1-electric-kids-dirt-bike-more/",
+     "publishedAt": "2026-12-02T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "The $30,000 Chevy Bolt EV is about to disappear as GM ends production next month, sources say",
+     "link": "https://electrek.co/2026/12/02/30k-chevy-bolt-ev-about-to-disappear-production-reportedly-ends-next-month/",
+     "publishedAt": "2026-12-02T18:48:38.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Congress passes energy permitting reform and it’s (probably?) a good thing",
+     "link": "https://electrek.co/2026/12/02/congress-passes-energy-permitting-reform-and-its-probably-a-good-thing/",
+     "publishedAt": "2026-12-02T18:35:49.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Honda’s new Alpha SUV is the $20,000 EV we want, but can’t have",
+     "link": "https://electrek.co/2026/12/02/hondas-new-alpha-suv-20000-ev/",
+     "publishedAt": "2026-12-02T17:15:35.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Toyota’s electric Highlander will deliver 315 miles of range using EV batteries built in the US",
+     "link": "https://electrek.co/2026/12/02/toyota-highlander-ev-315-miles-range-us-made-batteries/",
+     "publishedAt": "2026-12-02T15:25:24.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla (TSLA) meeting puts SpaceX merger negotiator Denholm to a vote",
+     "link": "https://electrek.co/2026/12/02/tesla-tsla-annual-meeting-denholm-iss-glass-lewis-spacex-merger/",
+     "publishedAt": "2026-12-02T14:59:13.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Hyundai’s Motional robotaxis go driverless on Uber in Vegas as Waymo goes solo",
+     "link": "https://electrek.co/2026/12/02/motional-driverless-robotaxi-uber-las-vegas/",
+     "publishedAt": "2026-12-02T14:17:49.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Fully electric cars just outsold gas cars over a year in an EU first",
+     "link": "https://electrek.co/2026/12/01/fully-electric-cars-just-outsold-gas-cars-over-a-year-in-an-eu-first/",
+     "publishedAt": "2026-12-02T07:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Made in China: Mercedes’ newest C-Class EV debuts with 68 kWh battery, $30K price",
+     "link": "https://electrek.co/2026/12/01/made-in-china-mercedes-newest-c-class-ev-debuts-with-68-kwh-battery/",
+     "publishedAt": "2026-12-02T01:54:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Coming to America: Janus battery-swap electric semi gets to work in the US",
+     "link": "https://electrek.co/2026/12/01/coming-to-america-first-janus-electric-semi-gets-to-work-in-the-us/",
+     "publishedAt": "2026-12-02T00:30:19.000Z",
+     "outlet": null
+    },
+    {
+     "title": "623 miles, zero charging stops — Lucid’s luxury electric SUV sets a new world record",
+     "link": "https://electrek.co/2026/12/01/623-miles-zero-charging-stops-lucids-luxury-suv-sets-new-world-record/",
+     "publishedAt": "2026-12-01T22:21:17.000Z",
+     "outlet": null
+    },
+    {
+     "title": "6 of the world’s 10 biggest automakers are betting on this solid-state EV battery maker",
+     "link": "https://electrek.co/2026/12/01/6-of-worlds-10-biggest-automakers-betting-on-this-solid-state-ev-battery-maker/",
+     "publishedAt": "2026-12-01T20:38:45.000Z",
+     "outlet": null
+    },
+    {
+     "title": "EcoFlow launches RIVER 260 + 520 Gen4 power stations at up to $260 off, Greenworks snow shovels and blowers from $178, more",
+     "link": "https://electrek.co/2026/12/01/ecoflow-river-260-river-520-gen4-power-stations-greenworks-snow-shovel-blowers-more/",
+     "publishedAt": "2026-12-01T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BMW begins delivering its new i3, promising ultra-long range and next-gen EV tech",
+     "link": "https://electrek.co/2026/12/01/bmw-begins-delivering-new-i3-ultra-long-range-next-gen-ev-tech/",
+     "publishedAt": "2026-12-01T18:20:44.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Kia notches its seventh straight month of US sales growth, thanks to electrified models",
+     "link": "https://electrek.co/2026/12/01/kia-notches-seventh-straight-month-us-sales-growth-electrified-models/",
+     "publishedAt": "2026-12-01T16:43:55.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Ford scraps the Explorer EV as it ends nearly 100 years of car production in Germany",
+     "link": "https://electrek.co/2026/12/01/ford-scraps-explorer-ev-ends-nearly-100-years-car-production-germany/",
+     "publishedAt": "2026-12-01T15:09:40.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla delivers 4 Semis to RoadEx, an 80-truck LA port drayage fleet",
+     "link": "https://electrek.co/2026/12/01/tesla-semi-delivery-roadex-america-port-drayage/",
+     "publishedAt": "2026-12-01T14:26:42.000Z",
+     "outlet": null
+    },
+    {
+     "title": "The Kia EV3 or Chevy Equinox EV — which offers more range for less?",
+     "link": "https://electrek.co/2026/11/30/kia-ev3-or-chevy-equinox-ev-which-offers-more-range-for-less/",
+     "publishedAt": "2026-11-30T22:20:26.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Kia is overhauling the EV5 with a new style and high-tech interior [Video]",
+     "link": "https://electrek.co/2026/11/30/kia-overhauling-ev5-new-style-high-tech-interior/",
+     "publishedAt": "2026-11-30T20:53:30.000Z",
+     "outlet": null
+    },
+    {
+     "title": "EIA: Renewables and storage added 20x the capacity of fossil fuels and nuclear in 2026",
+     "link": "https://electrek.co/2026/11/30/eia-renewables-and-storage-added-20x-the-capacity-of-fossil-fuels-and-nuclear-in-2026/",
+     "publishedAt": "2026-11-30T20:04:41.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Anker Wall Light Cam S4 $130 low, Aiper EcoSurfer Senti solar robot pool skimmer $800, Worx 80V 24-inch snow blower, more",
+     "link": "https://electrek.co/2026/11/30/anker-wall-light-cam-s4-aiper-ecosurfer-senti-solar-robot-pool-skimmer-worx-80v-24-inch-snow-blower-more/",
+     "publishedAt": "2026-11-30T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Toyota’s top-selling car in Europe will become an EV, following the Corolla",
+     "link": "https://electrek.co/2026/11/30/toyotas-top-seller-europe-become-ev-after-corolla/",
+     "publishedAt": "2026-11-30T18:38:33.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Electrify America is gearing up for 800 kW EV charging",
+     "link": "https://electrek.co/2026/11/30/electrify-america-is-gearing-up-for-800-kw-ev-charging/",
+     "publishedAt": "2026-11-30T17:56:45.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BYD turns up the heat for Black Friday, cutting prices by nearly 50% in the heart of Europe",
+     "link": "https://electrek.co/2026/11/30/byd-turns-up-heat-black-friday-slashing-prices-nearly-50-heart-of-europe/",
+     "publishedAt": "2026-11-30T17:33:32.000Z",
+     "outlet": null
+    },
+    {
+     "title": "EGO 16-inch cordless Line IQ + POWERLOAD string trimmer $199 low, Greenworks and Worx tools up to 49% off, Mammotion, more",
+     "link": "https://electrek.co/2026/11/30/ego-16-inch-cordless-line-iq-powerload-string-trimmer-greenworks-worx-tools-more/",
+     "publishedAt": "2026-11-30T16:17:26.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Volkswagen’s ID. Buzz will make a comeback in the US, plus a replacement for the ID.4",
+     "link": "https://electrek.co/2026/11/30/vw-id-buzz-return-us-plus-replacement-for-id-4/",
+     "publishedAt": "2026-11-30T15:52:26.000Z",
+     "outlet": null
+    },
+    {
+     "title": "1,000 miles later, this is my favorite low-cost fitness-focused e-bike",
+     "link": "https://electrek.co/2026/11/30/1000-miles-later-this-is-my-favorite-low-cost-fitness-focused-e-bike/",
+     "publishedAt": "2026-11-30T15:18:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla (TSLA) jumps 16% as SpaceX merger rushes toward January",
+     "link": "https://electrek.co/2026/11/30/tesla-tsla-stock-spacex-merger-january-rush/",
+     "publishedAt": "2026-11-30T14:42:41.000Z",
+     "outlet": null
+    },
+    {
+     "title": "802 kWh battery, 447 mile range, and 20 more on order – Scania R45 rolls on",
+     "link": "https://electrek.co/2026/11/30/802-kwh-battery-447-mile-range-and-20-more-on-order-scania-r45-rolls-on/",
+     "publishedAt": "2026-11-30T12:38:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Amazon’s giant 2026 Cyber Monday main event sale now live! Millions of deals for today only",
+     "link": "https://9to5toys.com/2026/11/30/amazon-2026-cyber-monday-sale-now-live/",
+     "publishedAt": "2026-11-30T08:01:41.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "gnews-us",
+   "name": "Google News Technology (US)",
+   "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+   "maxGapH": 4,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-04T21:38:17.685Z",
+   "httpDate": "Fri, 04 Dec 2026 21:36:37 GMT",
+   "cacheAge": "101",
+   "newestItemAt": "2026-12-04T20:00:00.000Z",
+   "gapHours": 1.6,
+   "tzAdjusted": false,
+   "count": 60,
+   "items": [
+    {
+     "title": "iPhone 18 Delays Linked to Memory Costs and Ternus Decisions - MacRumors",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQSGpSR2wwNENWd2lMd29LR0FGUU40OEN1Sk5RVW1ZQ0NYSVF0NzRrbGYwU25jS2otcDdsSGpyNVIxMkhUNHJKN1A1c0JlNVZQM0NvcnMybVVRa2lxRjg2TlRDUU1LYXd5aW56Q3paQnh1YmFUaHY2VkZmNDE0WGpLN00zSEptem1Pd2JrMA?oc=5",
+     "publishedAt": "2026-12-04T10:09:49.000Z",
+     "outlet": "MacRumors"
+    },
+    {
+     "title": "Apple accuses Jon Prosser of withholding evidence as leaker seeks one-year trial delay - 9to5Mac",
+     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTzlnT2VqOHBpWUttZ2tKY1ZOcnpqTmZHZHhuNU1zNWg4bVJGN1NscDZKUnJfbTRDT2N3Z05MQjBKeU4xT19HU2VMdkN4WXpLTnJmMXV6eVR6OWNDVllwX2hUdW1IQXQ2cjVvWk05V2d1dGtZV2NLSjROazVtMWVZenVVRnljQVM3ZjV4d1c1LWo4b3A5ODNueERaZ0xoeVJBeTk1SG44UUV1ZzJiQzNIMnBrMEZrQTJpWFE?oc=5",
+     "publishedAt": "2026-12-03T20:43:00.000Z",
+     "outlet": "9to5Mac"
+    },
+    {
+     "title": "Google gives Googlebook OS some much-needed attention in big December update - Ars Technica",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQR2F0Y3RQajlhMlM3M3dwWGhTMk1LRGxrb2pQcEJDRU5aOUQtTm5PaHczUEJmTm82OVB6ckpQc0EzNUpJcmVkaVI2cUcxMFQyN1l4XzdJRXc2SEhIbi1wMk5ZdGNfNTliSGpWVTlqZi1pWVBWYmwwU2NJbmltTU5ud0tKVEFvRjNITE5OY2wwYzA5ZFg3OFE2cG1EekJkWVRNd21NU29BNjBrTkp3NnNzTWNMLXhDdWRIUUdxRm9B?oc=5",
+     "publishedAt": "2026-12-03T20:01:42.000Z",
+     "outlet": "Ars Technica"
+    },
+    {
+     "title": "Backbone expands into PC gaming and debuts its new PlayStation-style controller - TechCrunch",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdjY5WlVTNDFFMVhGME1tSTB3TG1uLTV5MW1JNkVLbzM2SnFRNHh3ZkRSUDhzVGV5bkF0a1ZURjZvVUxFaHc0T1lDZS1oTGxLQjB3S1FUMWlMMkIyXzNyMm5yUVUxaE51QXNUT1JxVS1wSjFsbm9ZTVYydlowemtESndjcDJBbTFENUtpMG1kaXhLMU9iRTBpbnhoX2kxMXlGOXhrODhPNVlHWkd2SWgtTjVYRGo?oc=5",
+     "publishedAt": "2026-12-03T17:25:40.000Z",
+     "outlet": "TechCrunch"
+    },
+    {
+     "title": "Sonos brings Home Screen widgets to its iPhone app, here’s how they work - 9to5Mac",
+     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPYmdya3hnUG9TcFFlU211RHVhZUdVVUhfWUl0ZFZRczY1TE83OWJJRHNSd1FvTWZDS2lDWFFPZmVvU21jZExZYlFNV0RhczN3NEM1SXFMY3d0XzVnSVE3NDJFS1F2TkVuTmdBTEQ3WVdJdGpQZDRCMzJZc0RnbVBmd2lTbFd6WDNpS3ExcmhXT3JqVl9hbVlfLU9ORVJ4SlNGMTlsNw?oc=5",
+     "publishedAt": "2026-12-03T16:35:00.000Z",
+     "outlet": "9to5Mac"
+    },
+    {
+     "title": "Meta considers smartphone and 'constellation' of other AI devices - Yahoo Finance",
+     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPa1ctSUhBLWJXWlN3STd3RWNPSGd0a1F1bkg5aEpFVGJaVTE5UzR2M2licmNsdTFMMGRmU0dqY1VfSVNDaFpETmpKVVZCWEh6SThyZ2IxeFlNaFZ1UmpESEh5cDMyRHBXSFMwZFBaYlFzUDBGSlpXbzZWSmJqQlRfY01aZ3p0azRSSUVmNnlEZF9MaGZEWlFLVzBEbkd5djdqX1Z0TFoxRzlWUFktdy1nNGtqdEpVLThuaWZVT3pkemI?oc=5",
+     "publishedAt": "2026-12-03T18:57:35.000Z",
+     "outlet": "Yahoo Finance"
+    },
+    {
+     "title": "Take-Two Sends New DMCA Wave Against GTA 6 PC Ports - TechPowerUp",
+     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNNFBYVnZsLXNSTlpmRHVBbm5kUHhOZjl2WUVtVE41Z25LR0RJM2VLQ2RfUmM5bWkxMW9jcU9DMGVvaktKWHZNbG1IdlFpT1FINWZfeFk0eG1tSDI4ZldFU2tkcGctX0ZmMkwyV1J6TDhYQklCWVFITmVTVVdRVkFQXzJJTmlMc3JleWNzSmRBTdIBlAFBVV95cUxOUVB2SGV3cWduTkZnNmVvS3BtOHR3T1R1VFZQLVdMODhWRW51ZnQtU2lyNkVnV3luOENYWi1zQUE5UWo3cXV3R1ZnRHZxLWJxbFJOVnJ0Sk1UcUl0MGItTF9wSERxTVVIcUdIb21vcG1mc2I2WW93V2JnLVZXOWZwVEg2ck82bGZJNy1VUXd5ZTU5SHZB?oc=5",
+     "publishedAt": "2026-12-03T23:58:29.000Z",
+     "outlet": "TechPowerUp"
+    },
+    {
+     "title": "Apple Says More Than 400,000 Apps Now Optimized for iPhone Duo - MacRumors",
+     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE03cThoR2tDU0s2dHVscWxNVDhBT01FdmhoRFBYTG1OR2hkSXFHb3JYZ3RwbDZkdzVsWmM3VkI5SjNaR1dKUVBRZkwxS3hkdWtNVFU2WmYzdmt6UC1BdkJqRE1ZRjhoQUk3N2I3b0ZkRzlIWkZWWVJVVXJhd20?oc=5",
+     "publishedAt": "2026-12-04T02:03:00.000Z",
+     "outlet": "MacRumors"
+    },
+    {
+     "title": "Metro 2039 Shows Off 18 Minutes of Exclusive New Gameplay – IGN First - IGN",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOa2JXbTBqNXRqdHNqSVdoRUwySVdhRUVPQ2JiMzgtWV9xcEV0S20yNjRaS1ZneEt5UVBpQ2V4N1FpQ09nNmRDVUxscHJkQ0loeTFqakx2bDN0Uml1bW1VcXcwcFZDZUhMV2NWOTVIX2twTkFyZEhEZ2Q2ZHJJeGRCZXVhTjNpUFBBM2E0YldOcVRJZTUtTTBNUTBWeGg?oc=5",
+     "publishedAt": "2026-12-02T15:00:00.000Z",
+     "outlet": "IGN"
+    },
+    {
+     "title": "Warhammer art through the years: Armageddon and the Legion of the Damned - Warhammer Community",
+     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOaTJCMVl5X215MDJPN29seTV3UV9Nd3BWRjlHN0JGck10MGdzM2pjaFg0U3lOSFY4MV81Nno0Y1V2aFA5R2JFTk5OTk5KVVFHY2lyd3Z4R3ZjYWpnLU12OGlfbEFJc3c1OEFtLVJ5YlUxT3d5X2Z1VWo2bzVpZFV5Y3NtamFkOHlyaEZTSnJEbktDNXNsOGhrMy0wS3hUYmN0aUhGUFZzNDlTdTJnb1FJNVMyTDR1elgwSjR1ZEFqcXVuWWR1OXZkT3BEekk?oc=5",
+     "publishedAt": "2026-12-04T12:56:17.000Z",
+     "outlet": "Warhammer Community"
+    },
+    {
+     "title": "GTA VI design documents join collections of France's national library - Euronews.com",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPcElxQ3NrRHhid21xTVh2QjdnR3VJeExXeWt3YWI4QmJLdFIxQzZyWXV2cnVGSWNoNnNodmxTcnQ5QVlxdDlUZjlUbXdVM0ZJME5MRXJSR0wxU1huV0pxY3g3LVBwUFdaZmFHbjB0TXhURE1abUNTNFdkd2s4cHViWTlSOTRSZ2lCRVQ2a0NySGprUUNGSC1qTUhfQXhUMGxyeDJmMXYxUQ?oc=5",
+     "publishedAt": "2026-12-03T17:15:41.000Z",
+     "outlet": "Euronews.com"
+    },
+    {
+     "title": "Intel launches SUPER GPU before NVIDIA, Arc Pro B65 Super features 260W board power - VideoCardz.com",
+     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNaldwZWRlZVNYZjBLN3pLa2hWWlNHQUtKS1dSU1B1TUdPLXd5ckg4MkdEaFhRREwzUWpHemNfQzk4Y3R0akpTUW5CS3NkWjF6dTQ4ek1WRWQ5TTN0d3JKWVJCaExHUjdLb0VpYW95RFB5dzlGVkdIQnNaQzh3ZHRZbldmcE81S3pLUEFMY1g4N3RoZlgyWElXTnVZTmhqOEwtRklvaVJ6clU3YXZuUWNR?oc=5",
+     "publishedAt": "2026-12-04T14:26:14.000Z",
+     "outlet": "VideoCardz.com"
+    },
+    {
+     "title": "Play the Deep Freeze on December 8 - Minecraft",
+     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9Ld1RkemZYWC11Y0Z5M2JGM3o0N2dWaFg4TVBqNVBNMlJVLUg4bTA3czlGdWNjb0xqc3hzMHFMZnpHMFl4X2wzSmM3WjlHZjI3ei1hMUhIVmJ5dV8tTVR0RTU3YVJ0eWV4dzhOUVlMTVVpNXg3Qm9xOWJrenFiZw?oc=5",
+     "publishedAt": "2026-12-04T18:47:27.000Z",
+     "outlet": "Minecraft"
+    },
+    {
+     "title": "All Confirmed & Rumored Games For The Game Awards 2026 - Insider Gaming",
+     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPbmdYYXVHYzJmMmNsVkdzY0t6SFVrZjRsRXk5WUNEWTlONUxaU1daQThKSDdHV1Z0MUgxbHRNVzNnTWFVM1VJR3hMOTlLTjlvWWRZa283ek14Tl80bGhvZmozd3I3dFdYc2tXUXRUSEZyQ1o2ckRhUWZkUDV2bXZpbDRSNXNVM2c?oc=5",
+     "publishedAt": "2026-12-04T14:02:11.000Z",
+     "outlet": "Insider Gaming"
+    },
+    {
+     "title": "GameStop is auctioning a vault of 14,000 gaming collectibles. For $100 million, it could be yours. - CBS News",
+     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB1Z0x6c2JJZ21hbGFvVjZHSHctYl9GaDVWMkE4RmNucHRoam5pTVhkM1NTc1FPeFdndGNLZXpVQlMtdGVwcGdrdUVjb3ZzcmRLU1YtQ1o5Z3BEemszT3lDeUY4X0hGNGNIbEZ6S09ZaWJWVDVGMTRRdWp5TQ?oc=5",
+     "publishedAt": "2026-12-03T18:23:00.000Z",
+     "outlet": "CBS News"
+    },
+    {
+     "title": "How To Get All Known ‘GTA 6’ Endings With The Best And Worst One - Forbes",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVnB3RlZFcjhzX0dfdjhQcHZOOHVLaVMyRy16QmhPWlU1RE5TbjBHRWdPWnFlaDVGRzhsZXZONHVQZ29PQXJnd2FqQkY0ZUc4UkZiZ2Q2OXNydm1xYnhnX2dzZmtobDJrR29nQTN6Qk4wazVmeGJiR0VTME5qaVFQVXBsTEt4b1FNSjlMc1JXUGdKX3lnSmtFSk5RbGhRUUpSb0Vpd2d5bGJUMUt0R29OMExvZw?oc=5",
+     "publishedAt": "2026-12-04T14:10:59.000Z",
+     "outlet": "Forbes"
+    },
+    {
+     "title": "World Championships of Warhammer 2026: LIVE UPDATES - Warhammer Community",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQc29mSjFqaExKT0dkWVBhYk5Sc0RLdmNiYkFGVTVja21YU29uck91bFRDODI1SnVWRUQwY3k2aTRvazNwMlFiNTk3OHZ4bW5hU2ExS2ZsVFhKWnJpQzVKRWpEM3ZJNkY4RGNsUUJuV0hlZ0h0TGp5NG1veHhOZUhyZ29jemRjbWt3ZFFtT0daSGNuLVpJTURqVlp0Sl84X0JqQzVJc2hOWlNNRk1zSUxJRw?oc=5",
+     "publishedAt": "2026-12-03T21:00:13.000Z",
+     "outlet": "Warhammer Community"
+    },
+    {
+     "title": "McLaren McL 820 Arrives In 2027 With Two Variants And Twin-Turbo V6 Hybrid Power - CarScoops",
+     "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1zLUlkTENZMVZ1c04tNUNmWUtSejEwMl9yYTBYODdVVzlTQ3Q4RExMNDlaRnFwc1pHdTdPT2Z2S0E5SGZpMW5TNGt6b2VySDJOeW45LXdNclRGeFJLcTFhMnVkekRka0ZOQktoU2tSU0hJdDA?oc=5",
+     "publishedAt": "2026-12-02T23:38:01.000Z",
+     "outlet": "CarScoops"
+    },
+    {
+     "title": "'This Is the New Benchmark for All of Us' — Video Game Developers Explain Why GTA 6 Is So Special - IGN",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPNUNBWnZWczZ3SWZGU0ZaU1ZweFllUHRRXzczaEo1SlVXVk5oeHZxYXhOcUF6c0RIeUdmcUprMVhZZExsejlwYTFFRzYxTzB4V2lEUEltanR0czBoM0ZjSDd3aGlOODJTdlpkWHpOU2wxcXB0M3hIdmc2Qk5oY2R3VjlJaEQ5ZzRRNkZoeEVvRTJvekJFRFV1dEEzRnc?oc=5",
+     "publishedAt": "2026-12-04T13:32:02.000Z",
+     "outlet": "IGN"
+    },
+    {
+     "title": "Google rolling out Android 18 Beta 1 for Pixel - 9to5Google",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBSNng1OGd0NW41aDZuYTdnQm5mMGY2SGFkOFZjUzd5VU1ickowWFhUUnppVldrZEdERWdnZ0VIUzV3emRMTXM4b2o3STlLbDNFMXRpUTY2MXNuWU9wa1JYQVZiN1M2MUJ4U3c?oc=5",
+     "publishedAt": "2026-12-04T20:00:00.000Z",
+     "outlet": "9to5Google"
+    },
+    {
+     "title": "Zelda: Ocarina of Time holiday ornament now available on My Nintendo - Nintendo Everything",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRE02M1RfZFBlNjZrZEVad3JWc3JJbVBwVndpYVhGZ0pxaDcyY2pWZEZOOHFXZXBvYUxpalpZeEd5bnRkSXZWNGUtMjdHb1RFY2I0RXVEMzVNN3NQYVNHUFlxLWp5dFUzUTRaUk9vSHpvZVJVVUF3Sk02SnQyazR6S3QzRDlvWmlIMWFOMGFLRUxBNXBKRWwtMl96azI2Vmlk?oc=5",
+     "publishedAt": "2026-12-03T19:31:14.000Z",
+     "outlet": "Nintendo Everything"
+    },
+    {
+     "title": "Fitbit Air is outselling Whoop as Google’s tracker shipments skyrocket - 9to5Google",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVS1MLXZNbjRPWTYxcmJ2SGZoUUNxZ0d5eDVVWFkyZ2NSbFZ0M19GWUNqU2Qzb3AtbTZHdnJmeEJGeDJSdHpvMC0yQ3lJbWhSSmRXT1BlSHZDbDQ1TzQ3a2EyZ2JWUm9sWkFYRk1EbzkwMTc4SnZ6NVlnbkNmNExYMkZJNFFNYk5nZlVmTnczNloyaWNIOGs5S1p3Q2I4MEpWVmVockEwbw?oc=5",
+     "publishedAt": "2026-12-04T04:15:00.000Z",
+     "outlet": "9to5Google"
+    },
+    {
+     "title": "‘Grand Theft Auto VI’ Is The Great Florida Movie - Defector",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBaRW12enB0M0piSjF2OUJXb29IME1XeGJNOHp1TjY0Q1cxWklkNmUxUFY1XzBjalFPc3BtNGpsUE9UckxleF9HeG1tZjNMX2c2M0dGc01Xb1dHOVF1YVViNmNsX1NhUXhBLUFjbHRZZVhoZG8wWnc?oc=5",
+     "publishedAt": "2026-12-03T18:29:00.000Z",
+     "outlet": "Defector"
+    },
+    {
+     "title": "Device-code phishing campaign plants rogue devices in 305 Entra tenants - BleepingComputer",
+     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZW1CYWtEQzU4VXl5THkwVDU0d1I0U1pqNEhaTzVKTWpwRGUzSVJSbHlSUFhwRXJqT2tFb2N6YlNzYVpnVEhKVnlMNWs2Q2ZXN0xPdXFDSmFWWUFhWjMwb2ZTU3psNW42eTRBWmdVWmotUU1DNndDeC03SkZBdXNodnhUOVRkMGt1ZFNsdFpvbElIRDdyRzJvT2Y3RzF6amU2U05LU2RDRnlBXzAtdlJxa21NczF6MFNnRjI0?oc=5",
+     "publishedAt": "2026-12-03T14:14:17.000Z",
+     "outlet": "BleepingComputer"
+    },
+    {
+     "title": "Apple and Amazon Want to Help Us Remember Everything. Is This a Good Idea? - The New York Times",
+     "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWVVxNXUza20ySUNuMGgwNTFyWXdOT09yZnlsbGxMNEtrMkVISHk0V3pqUFgyS3gtWk5ocU1QcExYYk1LenpaRkU1cXY4d1FsSDZOWWFzaEEyTlRuWko1TGZZUUtBTUljNWZZV2Y1WThyM19YR245d0FYV2tNaVU5dGJxTkdtdllTMHNnQXZFamoxRlNlbUJDWGtXRGh1d19ZNDBGVTJqaTlFX29nQ3c?oc=5",
+     "publishedAt": "2026-12-04T10:02:01.000Z",
+     "outlet": "The New York Times"
+    },
+    {
+     "title": "PUBG creator Brendan Greene's studio PlayerUnknown Productions has filed for bankruptcy - Eurogamer.net",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQT01PVXJya2VLdTNDU0pOWWNfWE9fYjhqNk4yVGpnMlAtTnl2YTk4VFZUYkJlek1ab3hkcjQ3MXlLdGZlRDNuazRRakVMWWVwUUhsT0JQTGEwZmhpWElmLWRHSFpfb0dJUTM0di1Wdi0yWV9La1p5dV91VmVIUkY2Mi1FZ1k?oc=5",
+     "publishedAt": "2026-12-04T15:48:30.000Z",
+     "outlet": "Eurogamer.net"
+    },
+    {
+     "title": "Marathon Fans Can’t Believe How Dramatically The Game Is About To Change - Kotaku",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOY0drbmJXNFQ0VFJ6OEp1MDVESGc1UEY5UDVxNUVLaFNweklFcGhIemFJc29uNGVtaTVIN2w5QTVIUzRjZFh6TjNXa3JrOVI5aVBYNFdUNmU3UzRFVEtIMmdMT2hMYndvWU9ydzk2YjdVQnNqQk9leU5iSzhoSDFOWkF4Y2dyTkhhQXhNdmpMY2FWYjlrV3hUZU9FTWZUVDRvdkZR?oc=5",
+     "publishedAt": "2026-12-04T15:30:55.000Z",
+     "outlet": "Kotaku"
+    },
+    {
+     "title": "Path of Exile 2: First Impressions of the Big 1.0 Release - IGN",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOYWxxbWNyTGxfVm45U3YwamVRdDhYYkRhdGYtMDdwYmNrS3RsQllYZG9xQWRSNmNMd3JibUh0MEZUcVFucnloVHlfNEcxcExadlE5Q0tCR3lNeHotM2FnRE9hTlpOclJNUldYNkIyZ01KRU9xaGk5cWhRclNFa0dPUnlsVXV6NG1sd19FRQ?oc=5",
+     "publishedAt": "2026-12-04T14:00:00.000Z",
+     "outlet": "IGN"
+    },
+    {
+     "title": "Review: Rayman Legends Retold: A Beautiful, Fun Alternative to the 2013 Original - Digital Foundry",
+     "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPQ2JSTjJnX0UyZmNjLUJOejBwVFctRFJFQVo1b0gxQXFEVEUycFhyc1FldDdPanVXNkZ0R2dWWUdwRVJ3ajEtZEZaRGVHZ2RxQmlrZmZ2TnJRZWo0Q094VDkzWnlTZ1VwRHRBaUo2Nkc2VVlEZDAwZ2N5WlhUUGxJcWFLNTdFVmJqSkVQS2wzQmpyQzM2SHdVTGJFaFBOYTZxWF9nZUJiQ01VUkNUQ3c?oc=5",
+     "publishedAt": "2026-12-03T15:04:20.000Z",
+     "outlet": "Digital Foundry"
+    },
+    {
+     "title": "Activision Announces The Studio Making The Next Halo Game - Game Informer",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNUDlzV1lxUUdxMkFtQXBib2NFbWUyUTNDa1VkZTBxRnJfMkprUURjb19sQjFrQWM4aEhrWXd0cDNySm5BcGpJeUhWNGtDZ1lHYVNUYUpxM2s3ajZoVnRHU3ctenBmd0ZYa3JZY2w0VjMxQ29iUXU5eWRJTGdURGpBcVZaLUMwcWhGeHdIZ2U2NTlQa2RJeDdJZA?oc=5",
+     "publishedAt": "2026-12-03T17:53:00.000Z",
+     "outlet": "Game Informer"
+    },
+    {
+     "title": "PS5 Supplies Are So Low Sony Is Accepting Preorders for Refurbished Units - PCMag",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOS09HT3lEcGlzRWptU0RRT3pjdGxVUldZLTJfWlVEVEJ3MjBJY2c4Q1ZSZnl2R3VuU0o0dFlPYXlIVTZtRlpnVU9mdHZjTjJDYk4yYzhZeV8yT1lnQlh2UGV6Xzk5eTRNSnNDTldDcW1Uck5fSTA4REZqZVRobmtLNFg0ajlHeGxVWGF5V0QyR25uQkJJMmVuX1BNanFZa2VaZmc?oc=5",
+     "publishedAt": "2026-12-03T21:56:48.000Z",
+     "outlet": "PCMag"
+    },
+    {
+     "title": "\"That's going to hit you any minute now\": Larian tease the big multiplayer Divinity world changes you can make that muck up whatever your friends are doing - Rock Paper Shotgun",
+     "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNZU5XMHVIQkZ6LTRZZHN0RlA4UDZRSVVSdVZUaUZWcjU5aHhPa0pZTl9Udnd1YjlFMlhFNDFHdGJaZFdwXzA3UV9GR0JYZ2RhZm0tQUFJWEdEZEljQTV4QUtFdVE3WmVSYVFWSkhmR1NTM2RiRWxKSEFkUUNJeTJqR2FlODR5NnRyZlZZTDRnQ05XSkVVaEgtdkVjcnJIM2VDdjAwcDhLSHZMdlhoVEhGX0dIMnhFRE9uQ2g1Q0w3VVA3VEJXUi15QUstMUFLenFOVE9mNUFkbkF4eGM4TVJabVpmVG5HQUo0djFwdEZQSnZGa1Rpcktncl9MOE9hWFV2T0JmTVU1dkdOMC12SE14c01R?oc=5",
+     "publishedAt": "2026-12-03T22:53:30.000Z",
+     "outlet": "Rock Paper Shotgun"
+    },
+    {
+     "title": "Dispatch Will Serve Up More Superhero Drama In Upcoming 'Season 2' - Nintendo Life",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPb182R0ZoQjJaR1dEbUtPanl0WGZRTXVoaTMyVkFhd04yMlk0LThwV2lIemxyVDNqNm4tZjRabURUX2paRU1aZ2NxOFFyalFyejNWMUJGSU1pZzlfdzd0SWt4cm1HRVEyYm5oNVp5WWhsXzlhWlNXeTM2LWotQkw0T2ZJcm1RclFIc1pYX2NOZGhscEtadmMzaVA5MHBmcmV0N21VSU9QVnZKdw?oc=5",
+     "publishedAt": "2026-12-04T11:00:00.000Z",
+     "outlet": "Nintendo Life"
+    },
+    {
+     "title": "Classic PS1 shooter Alien Trilogy is getting a remaster by Nightdive Studios - Video Games Chronicle",
+     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSWJGWF9TVDVoTnZOTEwxMnNBSU9DaTd2OF9mcnpYQ3RKbm5WdTdjUWdRUWhPN045SFh4aU5JalhlZ1hZSWpsVHhGYlRoUmE4N2JoUnhWcG5VWWxKRmo5NDJjRHZYMHV1alVNNFVJb1lyMmM2OHhiTzdObG9BMk45RVlrVnhVSHhtT2tudldyZ2J5dGVJY04zanNWZnFHLW05Q1JmU3FMbmVnWFRidkctZFNyaHEzalZ5akE?oc=5",
+     "publishedAt": "2026-12-04T09:45:13.000Z",
+     "outlet": "Video Games Chronicle"
+    },
+    {
+     "title": "Google unveils new AI game dev tool called Pillowfort - Game Developer",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNd0JOcV91MlVweGJiRnNjSk1JZ3lzVFlDWU01N3N4c184ZjY5em9DcmpBek8wMWJueGlyNjRmaDRnVXVEWF9TZDUtRzFqVmk4ZG11MDRObGpCVF8zUTlrYzlHMm9hd2w2RHpLT01pUkhTakhLdVFQT3V5YjJJbFZ1WWFzVUtnUUVpTlh6Ymd3Vnp3MDhycEVkVmg2cWZCUHphLWZyd05n?oc=5",
+     "publishedAt": "2026-12-03T18:56:20.000Z",
+     "outlet": "Game Developer"
+    },
+    {
+     "title": "The hardest choices that shaped ‘GTA VI,’ explained by its creators - The Washington Post",
+     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcGRuUW5mRXdWNUY5RUV5OG5KUGU5THd3d3B1NkdTZWVZR2w0Wi0xOWpza25FbnU4YU9NeERLUzdOa19teUhpS0ZoVEVPV2tXWmY2U0ROYUNLMjEzZDRINDFsQTdxYmJTQV9pOHFsT01Mc2tyalcyR2JFNy14dVFzcXZaSld0VVRCMjN5aVBmVGdDREJIQTVzTlM5d2FEWWpaX3B5OHB0bHRWblNVeDUweVlQRS1adzZqb1pBcFBwUlFSdw?oc=5",
+     "publishedAt": "2026-12-03T11:00:59.000Z",
+     "outlet": "The Washington Post"
+    },
+    {
+     "title": "After ‘GTA 6,’ Here Are The Next Big Games To Play In Early 2027 - Forbes",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPR24yc0txT0dTeTN6VHJ3RmhBSWM2MFdTRXk1dFVFTWU1enpNUFRtOGZpeGdUZDc2RE5IQlpiSG5wTGlLUnhOckwwUmlwcndBaFVFd3BaTG83OFg2OHo4NkY2YVhiY2FXNW9oS0xKRzVTTFJFelJudW1jYlBQRDM3emRQcHVDNVBJeTlRSXhwaWFkZ0txN2RXYTRzc0NwNFRFcWo5QVNCNEhDN0txS0JrUDR3?oc=5",
+     "publishedAt": "2026-12-03T16:45:36.000Z",
+     "outlet": "Forbes"
+    },
+    {
+     "title": "Queen’s Domain Has The Worst Mimic Monster I’ve Ever Seen In A Video Game And It’s Not Even Close - Kotaku",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPXy04LUZ3WUpDVndpMWlJWjNWQmNBRC1lbHpCd0QydlhYcjFnNmVFRG9PUGRGQVh0d0dja0REVEttZDZCcFRocnF1dnVva2xuMXUwa2c4ZFp2VTlTb2R3bHk1bW4xYkZfcVJmR0lvaVZ6X3JJdnhOUHM3LTF4NGlSNUlfTnJoSUVDREhVRXFZUDhNY2xRdW01Q2U0dUJHaG5ZTzdv?oc=5",
+     "publishedAt": "2026-12-03T21:01:00.000Z",
+     "outlet": "Kotaku"
+    },
+    {
+     "title": "Doom Breaker Action Fantasy Webtoon Gets Anime in 2027 - Anime News Network",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObHQ2T3IzWWx3eFpIbUswTVByUGRiWGtXRnVDTEVVRWt6WkJLcktPaU5RYUEzcWtSOUlUQ3hCbEpJbG5wMlRoR0MwMjJMaVNhRjF4eEF2NGYtVGIyNEowblliNTZmVl9adDhFOWV0bU4xeERldVdYSGZxMlZyVlc5YmhiUU95RExkcUdrTENhb1dZU0FXMkVDd1JEYWlzb1BMNkxtdXBZeEprQUZCczBsdQ?oc=5",
+     "publishedAt": "2026-12-04T00:00:00.000Z",
+     "outlet": "Anime News Network"
+    },
+    {
+     "title": "Intel Expected To Debut The Entire Core Ultra Series 4 With 6-28 Cores SKUs On The Same Day, With BFC Variants Coming To Retail First - Wccftech",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOT09UeEFYZVJTbHFDcl9XOE5ndVlWRVBYMGlYZjA5Ry11aVZfenNTNFlNNkI1azNaYWpPZl9LVjhESmFqb0NkeVhETnpqbDlBdGVTak03OVMycl9fZHFHa2ZiVUlXU0ptZ09XQ2IteTUwMy1FRFJwYmtiZUxBWC11QTY3NC1ZMkZ5b1gwc0Z1SVpFMXRjYnhxZmw0VndHNUxXUlVMTU9CamFMMU52UFZMRNIBtgFBVV95cUxNdEdYYjlIMml1SHZZck9YYWs5Y1luMEM0Uy1WczdxOVJyOHd5RGVadUJpUHRjcEZ4WkFtY2hpdWMxUU01VlppRVUzbWVvUXE3dFFBMldWMXY2bHBuNzRHQzVhbW9udlh4elBkRW9vZ29tQUVuVzcteHctM0I3Sy1VN3BEWHRuZXIxQjFkMFZxb1plMGF3V3ZCcnVxbF9DeG5iWlh5SnRmRWs0VGtrdTFTQnQ3V2xWUQ?oc=5",
+     "publishedAt": "2026-12-04T03:48:21.000Z",
+     "outlet": "Wccftech"
+    },
+    {
+     "title": "iOS 27.3 adds new setting that lots of iPhone Duo users will want to turn on - 9to5Mac",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbElYSHJIblFCZ0VGV0VvMkJKNDlhcTkyc0JJd0NwRHkxQ3h3d0hKZ2pHMDBHaEhUdEktU1pCSnpnOHhvRDlCWEp1Q19ING9tOWNKS2w3RHdTWHpPVGswWUFHX19jcWxqNHZiOGluZF95TUFPOWt0R0NMa3pPVEszLThkWnp6UE9IRk96cHNZLWVoLVV4R0UyT0VqMHlRTmJSZm0wZDJDSDh2Xy1F?oc=5",
+     "publishedAt": "2026-12-04T15:10:00.000Z",
+     "outlet": "9to5Mac"
+    },
+    {
+     "title": "I study wearables – here are the health metrics I track and the ones I treat cautiously - The Conversation",
+     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNbGE0bmM5aWNXSWh0QW1OWkZNQnphUW5HajRZaTJIelZMdkNMc1IwTExIaG1kZUFYbTc5V29lejhXckxXbzMxcy1uTm5QelhEVjNOOWVtbzl5WUx4STNTbGIxMTdfcVRvZFdaU0VvdUhET0dKZHVRV3ByZGY2bHhBem50dWw4RUpDVEFpVU9UMTd0Q2tjOUxVVVVvRXlYQlZmVThwWGNlbVRIS3BwMkpDSklrZ1AxcVZnMFRfSg?oc=5",
+     "publishedAt": "2026-12-03T13:40:03.000Z",
+     "outlet": "The Conversation"
+    },
+    {
+     "title": "Snap Specs Review: $2,195 AR Glasses Aren't Ready for Consumers - Bloomberg.com",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPM0ZIWW5scnd4UzVPTElaNFVWNVR3ZFV0WHV4eFlMWXNKNVFndHB6cVNZMWFXejNyOHA1b1VSYk1iUkhNNEZvRzhXU2lqM2hMcml3ejkzUE1rNjZuVzI4TkhZYXN0cW52Tks5RVBxWnFfdDFXUU1oT2ZOUUFjWl9DbExzNklQclVlNnpEeXp2NWR4UUZiUXF4SkFNUmJ4YTVZQXJmV0R2TG1CZF8xa2RYWHRn?oc=5",
+     "publishedAt": "2026-12-03T14:00:17.000Z",
+     "outlet": "Bloomberg.com"
+    },
+    {
+     "title": "iPhone 20 Pro Titanium Rumors Grow as Material Orders Rise - MacRumors",
+     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1udDE2eHlLSVRQRnhZd1hsN0ZOcGlfZTJ2SE42eWdVQVlOdDQ0QWVHcU40bGZRSEMzdFhONVg4OFZTYlRvQkNkRTNVeTRCN3p1dmd1S0ZOM19uY0NfVnlIZ3hHRGpQX0VKRjZZTGUxOUhBZUNoZnI1emhNczA?oc=5",
+     "publishedAt": "2026-12-03T15:58:57.000Z",
+     "outlet": "MacRumors"
+    },
+    {
+     "title": "Nikon Z70 unleashed! A fully pro hi-res 41MP DX-sensor camera with an all-new control system - Digital Camera World",
+     "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPQ0hhSTQ5eU52anZHcEM2OG1UUDVDWXN2MklDcXl1dE5vcFNZY29tVDBwOWxQdVNQSkFScTNRU2k5NERZbVhyMFBSTXpzOVJrN1dEekVjVUdSLVdESGpWUkZpZUNQN2VEalQzMTk4c0hQYzc5MldReHB6T183QmkzZDVFVl9RT1VVUWV5bHZyY2NJaWVCdlZVVGswQ3VmNEFGTkVWLXhuUzBQdE1OaE5Ga1NUSnNqNjV0NVdHUVpzQi10c2RjaUN0NFhmVkd3UUZxRV9zeDZnNE0xX3h3dWtXX0pQTFVuRWJH?oc=5",
+     "publishedAt": "2026-12-03T16:06:12.000Z",
+     "outlet": "Digital Camera World"
+    },
+    {
+     "title": "Sharing Any New Layton Puzzle Solution Is Strictly \"Prohibited\", Says Level-5 - Nintendo Life",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZ2VIdFNDZHEzSFQxN0lDUWF4NkdCTWVST2FhV0c4Tl9WS0NoRTc4MFQ0eTQ0ZGFVSlpaWFBLWmtiM1ZVOUZRaUZLaHJPbXZFMUY2R0tfZzNVYUVEdXNjbTI3Q0VRbUIzU3NLNURmOWx5MUV3YzZLbElIY3dDaEo3NmhSbkVYdXBMdlBPTVdrWFNQSGpCLUVBSGFBVlNFcWtfYWhOQmJzdTRpRVNTOFRKaEdHSFdZYzg?oc=5",
+     "publishedAt": "2026-12-04T13:15:40.000Z",
+     "outlet": "Nintendo Life"
+    },
+    {
+     "title": "'They're Getting Quite Forceful About It' – Nintendo Reportedly Pushing Developers to Use Game Key Cards - IGN",
+     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQa0hXZDl2bU4zNG4zdWZjLUwwS3dpN25ySGttT01BSlVXam1kenlRUUl6V0UxWHZ3ZG1UQW51M1FDUjBFNU9xWnpWalVWb0tHTTh4TW9zYlJLZGhlN19mSmFNbzZKZ1hHUWE4WVJaeFN2MHRJN19TTUdPMmwxR293cXpENEI4LWxQYnJLZ1N1STVpcmc4dTB3?oc=5",
+     "publishedAt": "2026-12-03T21:26:15.000Z",
+     "outlet": "IGN"
+    },
+    {
+     "title": "Plaud One Review: AI Earbuds (Almost) Done Right - Engadget",
+     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9VZWE4cFQ0c3JCWWx0WGdGVm1hN0MtbW02S0JjUXhhR3ZlcHlrQTkzLVU0aVdxV1Q3OEhUR0dvdTBDa3NqbFBsd1NuRGVDNDdMdXVrZVgycUFRNGRfTUcw?oc=5",
+     "publishedAt": "2026-12-03T14:00:00.000Z",
+     "outlet": "Engadget"
+    },
+    {
+     "title": "Fujifilm Manager Talks X-T6 Autofocus Development, Future Firmware, the Future of White Pixels and New AF Motors - Fuji Rumors",
+     "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOWmFjbWJRNXlMbm9ja18ySWlnVEVuUGY3ckxQbTF1R01qYWVnMGh6VDE2LVBPRnMzaGpBVklPWlEtQWhxb0s5SWIzY1pzaWxNcWhfdUw5VVlBdmdFMTBOOGQtTkFUSk84dEIxVUJoQXRtMTlrQXFHcVBKZXRwTGRpZVFUTTdreTNVUDJPX1ZFaDZ1UEZLd1BhMlpqUzc0UjZveXJoVzFPbjVjWFpzNm9LcU9DTVNRMmlLNnI3NFlqZEYxbmY4Y1RpWUZPQk1ZSUFMUUJ6SA?oc=5",
+     "publishedAt": "2026-12-04T00:47:05.000Z",
+     "outlet": "Fuji Rumors"
+    },
+    {
+     "title": "Apple’s iPhone App of the Year is a playful camera app that shuns AI - TechCrunch",
+     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZmtfUHk0TndKbjJ5d1k3UzJ6dWpRRkZ0U0V3Z0UyVk1icThiMS1wZ0s1Qk90Ykk4dG5kbXVWZ3ZLTFRMdVZrTWUxTXhDMGxBVG01SF8zUGM5MTktU1Q4RmVRLW5yVjVRR1QzNkZVNDM0NWRhQXdSNlhEM242MmFUR3dyUGVabHNoQlpmMmF2WnRRT3BjMWNldXd3YTVLU2lpMFlSTA?oc=5",
+     "publishedAt": "2026-12-03T15:44:54.000Z",
+     "outlet": "TechCrunch"
+    },
+    {
+     "title": "GTA 6 Fans Are Flocking To GTAFits To Share In-Game Outfits - Kotaku",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZG1VdDZ0YVRnYTJCMExVTDYtcXh2ZW5Ecm1XNjZLcHJ6aFJPTlZXV3hMSEgydHhnU0JsWm1SWWRmamdILXhEUWtNaDByek1Wd1ZjUzZrTjIxVHlsNTRtT0JjSEsxbE9RUEVsRmtYUEQxSFp0X0ZMR1hvTm04a1ZsWW1tQjlSeEs4bHFXLTVHZURwTl9tUkk1eW1JbXNwUQ?oc=5",
+     "publishedAt": "2026-12-04T18:00:06.000Z",
+     "outlet": "Kotaku"
+    },
+    {
+     "title": "GTA 6's Cut Third Protagonist Is Real, and Fans Are Already Piecing Together the Clues - Polygon.com",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4zQlJwRmFRSVVKOXlLM21wLVcwQ1NEMG9ZRzJwOEV1aTktRmtoMjBXLThDbkE1bHdoYkxhS1MtZzd2MzN4bnR2S0dDZnkwcXlxRnNPQWdERU9GMkF0amc2UDN2RGxlT21xNFRpRWdmMnA?oc=5",
+     "publishedAt": "2026-12-03T18:06:53.000Z",
+     "outlet": "Polygon.com"
+    },
+    {
+     "title": "Next Week on XBOX: New Games for December 7 to 11 - XBOX Wire",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZ2s2NHJMYWRZLWlvYTVBQUJFU0JJRXFKd0U0SnpnQkVNdEJvOXAzUEFFcEpIRUY1QWdZakdxZk4xUkFybzFRcVFGcExlNTk3dklNUEtCaWNTTFVHOTF5SDlFZXNERGh4N2ZuVUlCLXNfc0lzdHhPdEFaNkFzWnA0Qm5YWnNvMzBZM2xZUnpGTVVUZ9IBlwFBVV95cUxPZW9nMV9tanNLazZPNWsyOWNBZDAwTkhRLU92QURHZVhCX0dmSmxiUGJxeWJKVGo2X0QySXJzdFlfVTdYY05KZTloUmVnNk5pODQ3RDVzZkFoX0JVVjRJN0kyZzdXRWNTNV9XalNLNmFsWVBtWm5yWURnNWxIZEJkN3NnUHNnYk05Nkh1dURKdVk1LTB3VGhv?oc=5",
+     "publishedAt": "2026-12-04T15:03:52.000Z",
+     "outlet": "XBOX Wire"
+    },
+    {
+     "title": "Elon Musk Says Common People Are Just NPCs With Limited Dialogue Trees - Futurism",
+     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5vRUNQZ2Fzc1RwR0gzMDhORnNUdEFVQXZkVHlYNjJUV2gxWmhVUVNNcFhEQmFjVVI5OEtRNzJiZXFlZERTOU1DTDF0QURHZklaVVZDZzE4VjJLbEV6NVBtMHB5VnZYOHpOb0hfakJYSWtCeGZ0VWNaUklEc0ItYVk?oc=5",
+     "publishedAt": "2026-12-03T13:46:58.000Z",
+     "outlet": "Futurism"
+    },
+    {
+     "title": "The iPhone Duo might have more hinge issues - The Verge",
+     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBmUF9SSTBSRV9KSW5uWVF0WE9PQmZEV3ZCREgxTGlMVUtNZjE1ZWtkcDB1SEgzbGpReWRFVXBoWW1vSXpMa3FFZ1BPdksyeHhEX0tuVGtrT2hIblBoa29xUVlndUZadlI2b25TaXc4TC1pX0U5SG1YTQ?oc=5",
+     "publishedAt": "2026-12-02T23:04:30.000Z",
+     "outlet": "The Verge"
+    },
+    {
+     "title": "The Leica Q3 43 Monochrom Has a Black and White 60MP Sensor and 43mm f/2 Lens - PetaPixel",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVFMzQ1hSQ1JQR3JBUmdlWUxLdW5uNjk1Q0cxZlU0NC0tSTlUTmJmUzNFOTRvMW1jTldpNjhWaVVHRFNFV0tYWTA0OVNlVGstaDFrYV9HUW8tQ0dKbm1CcVFLYnJDTXVJM1N2MEdBdXZlWVlmdFRWdjVHVXZia255elo4c3lTN1hTV1UzOFpka3RodXVUWEVvNmVWYlBwRFgxNV9hZVNLUG9EVGh2N05oWA?oc=5",
+     "publishedAt": "2026-12-03T15:29:06.000Z",
+     "outlet": "PetaPixel"
+    },
+    {
+     "title": "GTA 6 Locks Players Out of Casinos, but That May Change in the Future - IGN",
+     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBtb29Oa2N4Q3lQcGk2YXoxaG1ndUtyYUYzeE5Na2JUdF84dGl3WVpNcEdraVpFUVhNdENwbW5hTS00QWN4dmY2VnVFNm5QeUt0VFFoWXRtOXhKQS1IYjNwUkw0bVotLU42VnN2OTlKc2NVRXFtRXhUb0tn?oc=5",
+     "publishedAt": "2026-12-03T22:44:34.000Z",
+     "outlet": "IGN"
+    },
+    {
+     "title": "Roguelike deckbuilder Thief: Reign of Ash announced for PC - Gematsu",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUmtGRTVYN0RuTVVGY3NycmJFVk5aeG5fR1NQbk5nR3pQaHU3RmN0MWFvdFFSZUVfZEF6M3VmUEU4dDZYb29kVUc3RTZtc00tVHg5b1pDWllIRnJWbkl1SXMxbHk1aXQ0OXFUaC1raVdRd2c4cUVBOUtObEpHNW4wdE1IRElVbU5hRFdBVkowNlc1SE0?oc=5",
+     "publishedAt": "2026-12-03T21:35:24.000Z",
+     "outlet": "Gematsu"
+    },
+    {
+     "title": "Crime in one city has been cut in half since ‘Grand Theft Auto 6’ release: cops - New York Post",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUWFKeE83aFVDVmxUODdhTUQ0ZktueXVhcGY3Y0lhVjRoSmZiSmNiYmVFVGVHdldFXzduYnFaa1c3Z052M0tmTVYzQnJFUmJEZmFBSGwteGgzUkVyVE5PUWcySVc3cXpsTWFfRUd3aWF4TTRlZUR3SFdrUmp0d19Ua2hDYzV2bXVRdmxGMGpHUjVuZDJNZHFYMEx0ZzNpZXkya3RaUGkyQXJGQngxM1lpdHh6V0poLWpTeGh6bUZ3?oc=5",
+     "publishedAt": "2026-12-03T21:15:00.000Z",
+     "outlet": "New York Post"
+    },
+    {
+     "title": "How Attackers Are Adapting ClickFix Into Longer Attack Chains - BleepingComputer",
+     "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMTYtY1l4eTFkWUpidGZPeFhHdnlIbklSRjBCM3VsMFlPN0d2akRjeFh1b0JpemI3RmFMYkNlZ1VSbXRYZjNDV3dSanJhR2tCbUNTVTNrRUVKaTZWcGNRSzczV2EwTkpaU2NiQndkeUFDRTIwVTVSb2VBaFQ1UkRWQ2l3Vl9JQnVXYlpYcE1FaV9nX3VCX3lzcldFeG85cW1OTHBnZFlzOFhmV2c1bkE?oc=5",
+     "publishedAt": "2026-12-03T15:01:00.000Z",
+     "outlet": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "id": "gnews-kr",
+   "name": "Google 뉴스 IT·과학 (KR)",
+   "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ko&gl=KR&ceid=KR:ko",
+   "maxGapH": 4,
+   "lang": "ko",
+   "status": "stale",
+   "fetchedAt": "2026-12-04T21:38:17.685Z",
+   "httpDate": "Fri, 04 Dec 2026 21:38:17 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-04T14:20:19.000Z",
+   "gapHours": 7.3,
+   "tzAdjusted": false,
+   "count": 33,
+   "items": [
+    {
+     "title": "젠슨황 \"앨리스황과 성관계, 올해초까지…사랑 안해\" - 이데일리",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOTHlfU0p6NHFkRHExM285R2VMdHZ1Z2RxMmVLRjBONG1wdGFsWkVMNzl2WFFCTUlfdjFGMmpjbVBlOWp0bkZ6TkcxbXNWejZ5QU9kNVRKQTBXbl9EcXRJa0p2QTVYcDhONHoyMXRPMkZtYkc1cGI1cm1lazZfMlJvOA?oc=5",
+     "publishedAt": "2026-12-03T21:26:52.000Z",
+     "outlet": "이데일리"
+    },
+    {
+     "title": "[속보]'오픈AI 쇼크' 코스피·코스닥 동반 폭락…외국인도 다시 '팔자' - 이데일리",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOa25xRkJCdllxOGFmbC1wRTlqd0hiYnRKcUNlR0tGaWVHOXJ1Qy1ISm9uQXFlQ2huSVBxdTVuVWFUbTZmRDlmTGdZVnpPUmFldTJURFVIZG8zWHBaaHAtVEplVXA4SFlwX1F4a1N2V2dhQ19FVGxDemQ5OElTcWx1dw?oc=5",
+     "publishedAt": "2026-12-04T06:33:19.000Z",
+     "outlet": "이데일리"
+    },
+    {
+     "title": "2분 만에 배터리 교체하고 AI로 고장 진단… 中기업들 ‘韓 상륙’도 노린다 - Chosunbiz",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPN3ZTY2FwdzIwb3ZuQmVXa0RzVkg0NUdiNmJhRHo5Mm81VkJGVy1CRWV2UUF4b2lNSDAzaFNBaWtIcDQ2bG4tTmN0cWpCdkpfTmFYRGkzUFRRV0h1QUFfbmFFa1dESlNjaVNXbm1RZ1lYdmpfaGVxa1gxcXdLZGVVWGJWazLSAZgBQVVfeXFMT2o0T0c1Z2tBZDE2d2tMRnhpbUU5VF9lQ0hubGtqSDFPTC1BS1ZseUpUY3dUVXJPYjd2Z3BnZDlfN21FT3hyRFI5d0NJQjloSGNtSzNDbDlPY3hiUkY1emVtNjVGZFpyc3cwak54LUljak1UNXc4dUM1SnprTklWa1IwUlBaWjVsT3ZFYVhqZWhlQXdoOThiR0o?oc=5",
+     "publishedAt": "2026-12-03T21:00:00.000Z",
+     "outlet": "Chosunbiz"
+    },
+    {
+     "title": "[속보] ‘평양 무인기 투입’ 윤석열 2심 징역 23년…1심보다 7년 줄어 - 경향신문",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ubG5wRzBBVW5icTk5SEE4a1JLdDQ0SWR0Ri1TSXZ5amZKcGxXUXZ0YVlRX3pHWmpSMnlOSjkwOUlvVFphN2ZPTjlCVHRlSUJVWjlXMXJRU3ZMd9IBX0FVX3lxTE5uNk95R1h6cmNoRmxVUHRUclluUEphdGxsVWZidUhSeUh6NVpGUE1VcHFENWxhU0ZwcWo4V21FcnMzT1RNNE5Zd1ROMGZIMzhCcFJCX2d0aVBUWGdsb1dF?oc=5",
+     "publishedAt": "2026-12-04T06:54:00.000Z",
+     "outlet": "경향신문"
+    },
+    {
+     "title": "\"절 따라오세요\" 로봇 말에… 5명 중 3명, 불길에도 비상구 외면했다 - 조선일보",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVUpIT2JfX0M0MXRZRXdISFMxci1oVVNGS3pSWFFuMUVjbElSZ1RLLWhjb1RKaDJBODdNWjNobmRreEF0ZkdfOGFZSm82N01CdlZxSjBrRTcxNzBIQWdSWHNxbEtmeXZuaDVXNllKSDh4eW1oSHVsYVVBYWFRYkIyMmZ2cw?oc=5",
+     "publishedAt": "2026-12-04T06:14:41.000Z",
+     "outlet": "조선일보"
+    },
+    {
+     "title": "[속보]美증시 혼조 마감…AI발 암호 해독 공포에 비트코인 급락 - 이데일리",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOeDNoZ1FvdFJybVo0Njlod2FZVGJsdlhHdW9tcGNMX0pDaThXNmJYLUdmU21XZFRNZFhNazZ1SXBxOF91OE5xUkhuQUZ4WUl6N01VaS03ZTlDY0xHSmdQak9JNWxqTGRTNHdiLTJQMEVkYlJRVWVaMGZNVGcxX3lvYg?oc=5",
+     "publishedAt": "2026-12-03T21:03:32.000Z",
+     "outlet": "이데일리"
+    },
+    {
+     "title": "현대차 모셔널, 美 라스베이거스서 ‘완전 무인 로보택시’ 상용화 - 조선일보",
+     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTWJKb2NxOGJhVkRCOWxSWmg2amRBNmNOMjdIVVBrT3RjQUNmTEQ0dFBVcTlzVi1ZSjVyU1ZNS0pOQS02c19tcUFwbTIxUmU2YWpnUzN5VkVzUG84S0JLN2tIMGpJblE5N0MtRnBCZzBGS3lkZVBic0JMMGt4NE1oMWNhSzBfd21uTjdxZlRqaw?oc=5",
+     "publishedAt": "2026-12-04T05:28:36.000Z",
+     "outlet": "조선일보"
+    },
+    {
+     "title": "17년 버틴 비트코인 고래들이 움직인다…’RSA 보안 위협’ 미리 알았나 - 블록미디어",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFByNVNnYUg1VldRQzZycHdfNnpNVXh1QXdYdzltOHNjQmlwSmxaaDFLcXFJV0dOOWM4aUFGcEZLbkpFUnhZc1NyM1JqaXVsSHlyY0ZiREJkN2o?oc=5",
+     "publishedAt": "2026-12-04T10:30:59.000Z",
+     "outlet": "블록미디어"
+    },
+    {
+     "title": "양자컴도 못 여는 암호, AI가 뚫나…코인株 와르르 - 매일경제",
+     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9SQmpseGZDM21obzByR1FBYXRueTloSG54d185dWdqaXN4OF9TQ25WQWowSUlTQ1lFaWdDRU5jRkN0eDBfTmc4ZjB5NE1EMFFkanc?oc=5",
+     "publishedAt": "2026-12-04T08:35:31.000Z",
+     "outlet": "매일경제"
+    },
+    {
+     "title": "OpenAI, GPT-6.2 부진 속 4분기 매출 목표 미달 - WSJ - Investing.com 한국어",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1HSTNETy1jVHNGRUlleTU5MGZkUGkwNjNhbFZjNXNZU1Vralg1U1dnaldMWjBtam93bUpHZkh0RUxEZ0hNb3RMOUlmVFVRV1k2aXNvcWliQ2JWWXVkTks3eHcyaEJXNFpibzBqRVphNDc?oc=5",
+     "publishedAt": "2026-12-04T02:39:00.000Z",
+     "outlet": "Investing.com 한국어"
+    },
+    {
+     "title": "한 달 만에 클로드 따라잡은 피클…1000억 시리즈A 추진 - 딜사이트",
+     "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBLN3JOQnk3NTZ4RURHeWFNU1NtNldnaHd0SWNuSTB2eWp4Y2NLSXNRT2NzSlV4cV9HRk8zcHN3SnZLUWxDZFUwaEV0eVRBYk0?oc=5",
+     "publishedAt": "2026-12-04T03:30:26.000Z",
+     "outlet": "딜사이트"
+    },
+    {
+     "title": "中, 휴머노이드 병사 첫 공개⋯포복하고 ‘로봇 늑대’와 협동작전 - 국민일보",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE45WVQzMl9Bcm5sdEJydm5zdEdZY0lDcEtRa2ZFcnl6bnE5ZC0wRjYwc0RCZHRvSmhsOUJWMm1RTlY2Ui02R2p1dlczbjFFcU9TN2dIQXQ5Q1I?oc=5",
+     "publishedAt": "2026-12-04T06:23:54.000Z",
+     "outlet": "국민일보"
+    },
+    {
+     "title": "리플 CEO “2028년은 너무 늦다”…XRPL 양자내성암호 전환 앞당긴다 - 블록미디어",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE56N19ZZWlrWnBBU21ZcUdiYlVnUkc4LXM2OW1zNnM1LUdGMnk3Wl9aa1kxcUVTMG5vZ0JFZGExdldCMWs0Tm42S2RiNDY1UzJvblVCVGFrWG4?oc=5",
+     "publishedAt": "2026-12-04T11:03:53.000Z",
+     "outlet": "블록미디어"
+    },
+    {
+     "title": "테슬라 추격하는 사이 벤츠까지… 안방서 자율주행 속도전 내몰린 현대차 - Chosunbiz",
+     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1QV2N2SmhUR19PeUU4eUh5c0J1VTVBd25RdTk5OVE1YmVwNmtNXzJ0V045QWV5ajFGcWdVZUFmQ3lqdlVYVXNKSk1CTi1POVRERTVHMkRyWElnWmkzVjhoTzRPZTZTd2dHalJ6eFphcmpiVTVlVms0bDJpbENKSWvSAZMBQVVfeXFMTnNiWTFNWWJxb0FLM1FtYTBYLXlObGhBMzk1ZFhrOGp4UFVqMHZ6MGQtZktNX2RfTDZxazR4akZYMUlMbHg5bXU1bEhSQ1NpZ0NuWEhvSzg4SV9nUi1OdFloQlpnUHh5SmdOb0hQSjdYd1FreExMRTBMUmpPQTA0dGNqRE9hQUtxZlVNaVVFdEZHZ3RR?oc=5",
+     "publishedAt": "2026-12-04T05:33:00.000Z",
+     "outlet": "Chosunbiz"
+    },
+    {
+     "title": "'이족보행 로봇' 공개에 TV 재편설까지…LG전자 8% 급등 [종목+] - 한국경제",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBxd2lhNXlJWlJNWDJmQWlVSmF0YzJPUkI0YUFmdHBGNzFqczE2ZHNNYllUYmlEdlBVOGdHMmtrX2ozMHB2aUJUUFp3OXNnWG5xNVdsMWFKUVV5Zw?oc=5",
+     "publishedAt": "2026-12-03T23:27:04.000Z",
+     "outlet": "한국경제"
+    },
+    {
+     "title": "메모리 이어 MLCC도 빨아들이는 AI… 엔비디아 루빈, 블랙웰보다 최대 36% 더 쓴다 - Chosunbiz",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMDR1R1NPMmJnODRsVFg4ZFg5eXFCUXlDZXlXN012VFVHUmJUeThMeVphaXJIY1p0QmJrZzB3bTRzVWhidThPeTdQWXV5SmZsQWljenlEZnlrQ3ZDTS1FMEJuZElDZHJXNXprUFJZcVEzd2p0LXJ0RG1XbVJ0VXREZF9n0gGWAUFVX3lxTE44MldReWp2R3ZKSXVOMWlRaEFkRnN0UVF1ZHRGdWVaa2tUYjZYdUg4dzNKX0NmRUJaSkE2Qk81NUFuaG5PM1p4SmNzN0tTalQ5NWxwR0NKSzF1MzR3THhHMVpTTHJ2SUpRSHVKTzNWa0EyMVlGeWJpVjlXM29nX2RfYjhGeDdHOHd5RGwtMHZfbFJqbU5XQQ?oc=5",
+     "publishedAt": "2026-12-03T09:07:00.000Z",
+     "outlet": "Chosunbiz"
+    },
+    {
+     "title": "[1보] '평양 무인기 작전' 윤석열, 2심서 징역 23년으로 감형 - 연합뉴스",
+     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1uMko2TEtkcFRsQXpaQmdSUDJBWlZqNGZUYmdxaTFyQ0w3cGhvM2hnQm02OS1EUEkzOW9tSENpYXJ2OHBBT1lKUGdxLVl4dEJXZE55dzMteVRPUnfSAWBBVV95cUxPcUJieTlZSnpKSFctd1c0VExxVzFfaDRFRWk5SzNCQUVZWWRwdFdZbHIyOGJhOVM3ZE1QNWVyd20wUEhSUldNZmRwazBBdjVkNTB1SXNEVkRwNU9WanNSams?oc=5",
+     "publishedAt": "2026-12-04T06:50:32.000Z",
+     "outlet": "연합뉴스"
+    },
+    {
+     "title": "비트코인 720만개 ‘양자컴퓨터 위협’ 노출…전체 유통량의 3분의 1(종합) - 블록미디어",
+     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE01WDhBaTVEZ255TmVsZ0t3NFJVWXlhaWNfNGxYaF9tZW1DMUtCaUZwZ3V5Nk16MVNIRXNWajZlaEJGS3l0M1U5ZEJfcHpCeGtrMlNJQnAtcXE?oc=5",
+     "publishedAt": "2026-12-03T22:00:22.000Z",
+     "outlet": "블록미디어"
+    },
+    {
+     "title": "[속보] '평양 무인기 작전' 윤석열·김용현, 징역 30년→23년 '감형' - 노컷뉴스",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNSEs2eE5VZy1xbGJ0UWl4ZlUtRFY3ZzZzWFpMNU15V2l1bjNkM2poN0JhT1FiaE5DX2MtYU5VQVpaTGxMeXVteTNQdWhFVlNFZHVua0ZZb3E3NDVrNFpRYVQ1YUZGUXJGQlhiTEkxNFF1Mm5zWGFCRzIwWFhXY1RFLWozLUhCcVkySFdMNkJkNEpZZFVmMFZWZkRuQlJXVHdlSlFxYXV0VkJGTmJMTmY1VQ?oc=5",
+     "publishedAt": "2026-12-04T06:56:35.000Z",
+     "outlet": "노컷뉴스"
+    },
+    {
+     "title": "엔씨, 텐센트와 맺은 중국 퍼블리싱 계약금 1375억 원 공개 - 인벤",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5wczdMUlFrX3VqeHh2VnFBM01wNURHUXg2UjRBRTRERWtPNFcxaTNmRFV1OGZPcTc4dzhlREs4N0dtWFY4NHEyallsZlhDZVVocFhYeVhvMU5yVlE0NHc?oc=5",
+     "publishedAt": "2026-12-04T05:21:10.000Z",
+     "outlet": "인벤"
+    },
+    {
+     "title": "계정 하나 뚫린 ‘솔트웨어’… 고객사 AWS 키 유출 가능성 - 보안뉴스",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0xelVjeUtZTExoZVExODJfcEtpQ0tyYzNwU2VRLWEzbWd4eFdoN3p0STNZVW9BWUU2ZmtQTmRIbHIzWHN0MzhOTHF0RVNfYTFqVXkxOHdTQVhLT3RYdWFQQXBVYWFPcnRndmg0?oc=5",
+     "publishedAt": "2026-12-03T09:20:21.000Z",
+     "outlet": "보안뉴스"
+    },
+    {
+     "title": "한국정보인증, 공동인증서용 ‘양자내성암호’ 솔루션 상용화 - 동아일보",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMQUZUeV9rZ0tFSWhudVd0RVdaMTlKU09va1NYRi1YeEhJbVdtRUlMcEpmdEZCay12MEtadGYwaVcyT3c0a25nSW5ZemdFU1dLR3lXMndLQ1dYcVcyaEt6eWY0UHVtSUJSdlFQU016NWFfMDQtOFHSAWZBVV95cUxQaVJheEdtdEJ4WDZhMEFHZzlLajQyX003cExaenFmbmctN1JrSnJFSGZ5YjZMX0M2UmF1RFY2RU9ESnVoRWFVcjJGU2w1U1dQcUFEVUlaaDJhcGJKZXdRU2ZBR25OR1E?oc=5",
+     "publishedAt": "2026-12-04T05:55:00.000Z",
+     "outlet": "동아일보"
+    },
+    {
+     "title": "엔비디아 칩 봉쇄에…中 ‘AI 굴기’ 흔들리나 - 조선일보",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQM3NtMnBlOTBmdEdzOUNwM1RwanZQS2NpOVloR1pUVUkyVW5Tbm1EYnZydlh4YkI2b19IY1pFdWtvNjVPYkdyemp1aG9zNFVQb3NsUGN1cUcyUmpWa1RLTGFwRTZhSzJHU2w2MHRvRklzZzk2a2NCaGtScWlCQmJtMlpmYw?oc=5",
+     "publishedAt": "2026-12-03T07:06:31.000Z",
+     "outlet": "조선일보"
+    },
+    {
+     "title": "구글, '제미나이 4 라이브' 공개...오픈AI 음성 모델 가격의 5분의 1 - AI타임스",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE91RFMwNmpVN3hIeWxsNjA4TlBXOW12S2U5Y3VLM2lGM1BNU2s0YUg1d1ZReEZLcVFQc2k5TnA1YUZyeDdISmQwR2N2R3lHTFBMVklhSkc2enhRQW5GVVFYRThqU0djN2pWWWc?oc=5",
+     "publishedAt": "2026-12-03T03:48:45.000Z",
+     "outlet": "AI타임스"
+    },
+    {
+     "title": "로봇 546대가 GV90 뚝딱 만든다…현대차의 '2.6조 승부수' - 한국경제",
+     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE12WkF5R3BsSUJLZHRYRGcxendLRU50RHVLd2RzWTFRQlNXbk1tMzhfNVlCZUZCcTVSZm9HVElGTjAxeVR6MHhCMUFfZTFUc3owOU01YXJOMWVRZw?oc=5",
+     "publishedAt": "2026-12-03T08:37:25.000Z",
+     "outlet": "한국경제"
+    },
+    {
+     "title": "“AI 발전으로 매주 중대한 사이버 공격 있을 것”…빌 게이츠의 섬뜩한 경고 - 매일경제",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9ndWpqUGJmY1BZTGU1d2pqYXlSV29aSHlDTEhwZS1KdFl2X0o1ZV9iUXJUbmhkekN1Z0Q3Ni0tNjRZWTRaSUZOdmZzOGEzV2NidU80Zg?oc=5",
+     "publishedAt": "2026-12-04T10:37:27.000Z",
+     "outlet": "매일경제"
+    },
+    {
+     "title": "'양자 경보'에 '디지털 금' 무너지자 '진짜 금'으로 … 금·은 동반 강세 - 뉴데일리 경제",
+     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1TMUVoVFRpOWxaM2lubGZ0NHhUWTlRUEd2RTVycTFXUnpYT2R4dm56Y1FEbHAwbjlNTkpQaUlBakZ0SnBIVThXMHRtQXZpSGRiTVRHMS1TRHUtVEhsdThNYnJuNk0wWUZleXM5NVY1Q19LTGdxNnlMRDBjc9IBgAFBVV95cUxOTFJqTTVFYlFVRGlhSGx6MTVXME05amNuYmdGLTdQLXRUcktvclh1Mkc3UUt6WHFEdk9PajB3MzFvR0tLTW5mbFV1Tm5LWTY5a0swdEtBM2JSX1p1YmQ1TTZQOXU4ajhwUEN0TlZWY1lrY3ZTc25ueVVkX0lVVXJsYQ?oc=5",
+     "publishedAt": "2026-12-04T02:20:00.000Z",
+     "outlet": "뉴데일리 경제"
+    },
+    {
+     "title": "[단독] KT SAT 이종식·KT클라우드 김용남···KT그룹사 대표 ‘물갈이’ - 시사저널e",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB0TExtVE9tSGV4WnBHQmpHczVrWS02MEtySmsxV3VNeVdscTBnXzQtQWVWdVU5eDFvTUZkRGNnWmxReGFPOXZsc0xPVTJYdlpXRWV5bThvMG5VaWV6RjFQeG84dGVUN2Fwckk0TUdJcUhwUdIBdkFVX3lxTE4yWWt1bktvZ0R0QWE3TnhLYlQ0blpHR2hqb1BwVjNLTUhfcF9Ld0VlcXh3NDRVNmFFRzRkd21fSjF6alZfZG12Z2J0bGZPOFBEbHlyYlRiMVdzQ1h5cjF1amRQMmlpUXhHdXpmMXlHcS04T1ZBUGc?oc=5",
+     "publishedAt": "2026-12-04T06:21:32.000Z",
+     "outlet": "시사저널e"
+    },
+    {
+     "title": "[AI 리더스] 몽고DB \"AI 에이전트 늘릴수록 기술부채 청구서 쌓인다\" - 지디넷코리아",
+     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9aMnMzVmRCRDcyeEcxRmI5MFNUdVdJZmV0SGJlY2lyY1FDdUhrMDdBemJHVTF1RjFMUkhxNXBhUXJraU0tYXBqZERsTVJydXhBZlMxSk9B?oc=5",
+     "publishedAt": "2026-12-04T00:01:02.000Z",
+     "outlet": "지디넷코리아"
+    },
+    {
+     "title": "[분석] 스팀 신작 83%가 동접 10명 못 넘겼다, '발견성' 위기 - 인벤",
+     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4zejRDOUlpbEs1TmNTZnZNTUZ1OXZlRlBoOVBkZVByQllEcVB0YjlOWVlYejRDQk8zZDJObkVBelBGMVNPb0lHVy1UeFRuTmpBdVVreWJDSVlwV0R6UUE?oc=5",
+     "publishedAt": "2026-12-03T12:44:14.000Z",
+     "outlet": "인벤"
+    },
+    {
+     "title": "로그인 없이 SSH로 관리자 권한 탈취... HPE, 네트워크 관리 플랫폼 결함 13건 패치 - 보안뉴스",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBPc3poZ0Mzc0F4Umc4azZrTm9oZ0FFQmZGZkpTRzN0ejB6ZWdnSFhQVVM1NEY5b09xdlpaak9aM2NwRW4zbERWMnB6VUpmS2YwaFNJa3Y1MENnSmFtU0h6WHJaa3JlQnBOZVh3?oc=5",
+     "publishedAt": "2026-12-04T09:39:00.000Z",
+     "outlet": "보안뉴스"
+    },
+    {
+     "title": "美 매체 \"엔비디아, 분기보고서 제출 연기 전망\"…주가 7% 급락(상보) - 연합인포맥스",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBTaC1ETUE0Y01lQ3ZkdHNHeXBWZkRydzBxbTE2dHVtRVI2WkYtU1R5d1VoTjd5OXBrRENEaXlmVW9vU2RvNGg2ek5qZ3lPbXpEdWZSREVEeE1kLWFZam9WcDJUZU1YQTd0YkN6OWtwNmU?oc=5",
+     "publishedAt": "2026-12-04T14:20:19.000Z",
+     "outlet": "연합인포맥스"
+    },
+    {
+     "title": "825兆 슈퍼예산 에너지 분야 보니… 재생에너지 금융지원 줄고 풍력·수소·SMR 증액 - Chosunbiz",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQTGE5VndKRVljeW0yMXV4U3RVRm40d0swZmt1UUMtZjZkQy1xamFxbFdTSXdsTUtJV0dMaWR1blJuV2NmTnZBTXhkeVdUUXR0eE1zbE9WYWNEU3JTczAtbXh3d0lXSTl1d1BLZ0lTZG4wWng5WG1QMVBSUllRajNxRnFjUTDSAZgBQVVfeXFMT0NNSnE1eEpPLURLRnZSREZESEIwWU5BMGh0YlA4NUxEbUxUbkNUODBROTJxR1VqcGJROUJ5M3E1N0tPNDJRUG1kTXAtSFgxYjg5QVNVNU1Kc0ktUUdwU3ZFRWh0dHdjZ2xJRFpZcFNTWDg0MDFFeGFwRWdHd0h1c3RvaEtIX0RtalpWQWxmdkdvZEZqYV9XTWs?oc=5",
+     "publishedAt": "2026-12-04T01:31:00.000Z",
+     "outlet": "Chosunbiz"
+    }
+   ]
+  },
+  {
+   "id": "geeknews",
+   "name": "GeekNews",
+   "url": "https://news.hada.io/rss/news",
+   "maxGapH": 12,
+   "lang": "ko",
+   "status": "ok",
+   "fetchedAt": "2026-12-04T21:38:17.685Z",
+   "httpDate": "Fri, 04 Dec 2026 21:38:18 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-04T20:39:14.000Z",
+   "gapHours": 1,
+   "tzAdjusted": false,
+   "count": 20,
+   "items": [
+    {
+     "title": "양자 비상사태에서 대부분의 자금을 구하기 위한 하드 포크 방안 (2024)",
+     "link": "https://news.hada.io/topic?id=38387&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T20:39:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "CleanYourTV: Android TV와 Google TV의 광고와 불필요한 앱 제거",
+     "link": "https://news.hada.io/topic?id=38386&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T20:36:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "소프트웨어의 미래는 오픈소스다",
+     "link": "https://news.hada.io/topic?id=38385&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T19:43:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "OpenAI 매출 목표 미달 우려에 기술주 매도세 확산",
+     "link": "https://news.hada.io/topic?id=38384&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T19:40:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "HN 채용 동향",
+     "link": "https://news.hada.io/topic?id=38383&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T19:37:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Wax: WebAssembly를 위한 사용자 친화적 문법",
+     "link": "https://news.hada.io/topic?id=38382&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T19:02:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Got PQC? - TLS 엔드포인트의 양자 내성 키 교환 협상 여부 확인 도구",
+     "link": "https://news.hada.io/topic?id=38381&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T18:31:48.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AI는 NSA가 2015년부터 알고 있던 암호 공격을 재발견했을까?",
+     "link": "https://news.hada.io/topic?id=38380&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T17:38:22.000Z",
+     "outlet": null
+    },
+    {
+     "title": "미국 최상위 부유층 0.01%, 미국 역사상 가장 높은 부의 점유율 기록",
+     "link": "https://news.hada.io/topic?id=38379&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T17:35:22.000Z",
+     "outlet": null
+    },
+    {
+     "title": "터미널 에뮬레이터에 힌두스탄어를 입력할 수 없어 너무 슬프다",
+     "link": "https://news.hada.io/topic?id=38377&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T17:02:33.000Z",
+     "outlet": null
+    },
+    {
+     "title": "스레드 없는 OS: 액터 모델",
+     "link": "https://news.hada.io/topic?id=38376&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T16:46:37.000Z",
+     "outlet": null
+    },
+    {
+     "title": "우리는 왜 일을 덜 하지 않는가?",
+     "link": "https://news.hada.io/topic?id=38375&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T16:43:37.000Z",
+     "outlet": null
+    },
+    {
+     "title": "미국 은행들이 광고 대기업 Reddit, X와 사회보장번호를 공유하고 있음",
+     "link": "https://news.hada.io/topic?id=38374&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T16:40:37.000Z",
+     "outlet": null
+    },
+    {
+     "title": "나를 채권 추심 대상으로 넘긴 Google: 10시간 늦게 울린 GCP의 20분 AI 알림과 7만 6천 달러 청구서",
+     "link": "https://news.hada.io/topic?id=38373&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T15:31:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Personal Finance in Claude - 은행과 카드 계좌를 연결해 개인 재무를 묻는 기능",
+     "link": "https://news.hada.io/topic?id=38372&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T14:38:35.000Z",
+     "outlet": null
+    },
+    {
+     "title": "창피함을 피하는 대가가 커지고 있다",
+     "link": "https://news.hada.io/topic?id=38371&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T14:35:34.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Show GN: Deskmap - 모든 모니터·데스크탑·전체 화면 앱을 지도 한 장으로 보여 주는 맥 앱",
+     "link": "https://news.hada.io/topic?id=38370&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T14:30:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "eMudhra의 d=4 개인키를 발견할 뻔한 이야기",
+     "link": "https://news.hada.io/topic?id=38369&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T13:32:44.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Show GN: molcajete - Rust와 WebGL2로 다시 만든 Apache Guacamole 호환 웹 원격 데스크톱",
+     "link": "https://news.hada.io/topic?id=38368&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T11:53:59.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Show GN: RSeekLite – Rust로 만든 저메모리 파일 검색기, 문서 본문 검색 및 MCP 지원",
+     "link": "https://news.hada.io/topic?id=38366&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-04T11:44:08.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "etnews",
+   "name": "전자신문",
+   "url": "https://rss.etnews.com/Section901.xml",
+   "maxGapH": 8,
+   "lang": "ko",
+   "status": "ok",
+   "fetchedAt": "2026-12-04T21:38:17.685Z",
+   "httpDate": "Fri, 04 Dec 2026 21:38:18 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-04T21:00:00.000Z",
+   "gapHours": 0.6,
+   "tzAdjusted": false,
+   "count": 30,
+   "items": [
+    {
+     "title": "“휠체어 사주고 경사로까지 뚝딱”…음식 배달원, 조회수 1억1000만회 찍고 포상까지 받은 사연",
+     "link": "https://www.etnews.com/20261204000249",
+     "publishedAt": "2026-12-04T21:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "스스로 길 찾는 AI 로봇견…알프스산맥 10km 완주",
+     "link": "https://www.etnews.com/20261203000433",
+     "publishedAt": "2026-12-04T21:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“환불해 달라” 손님이 증거로 보낸 제육볶음 사진…'깨'에 덜미",
+     "link": "https://www.etnews.com/20261204000345",
+     "publishedAt": "2026-12-04T13:43:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“거제 야호!” 외치더니…리센느 '원이' 이름 딴 관광길 생기나",
+     "link": "https://www.etnews.com/20261204000344",
+     "publishedAt": "2026-12-04T13:24:35.000Z",
+     "outlet": null
+    },
+    {
+     "title": "주말 이틀간 12월 한달치 비 4배 쏟아진다…최고 120㎜ 넘는 '겨울비 폭탄'",
+     "link": "https://www.etnews.com/20261204000342",
+     "publishedAt": "2026-12-04T12:29:21.000Z",
+     "outlet": null
+    },
+    {
+     "title": "6일 동안 꿈을 꾼건가, 깨고 보니 악몽…“아침에 팔 걸” 코스피 희망고문에 팔지도 못했다",
+     "link": "https://www.etnews.com/20261204000340",
+     "publishedAt": "2026-12-04T12:03:40.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“20살 어린 여성이 접근했는데, 안이상했냐”…젠슨 황 뼈 때린 질문",
+     "link": "https://www.etnews.com/20261204000330",
+     "publishedAt": "2026-12-04T08:59:41.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“해외서 결혼한 동성커플, 일본서도 혼인 유효”…日 법원, 첫 인정",
+     "link": "https://www.etnews.com/20261204000321",
+     "publishedAt": "2026-12-04T08:55:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "인텔, AI 대응 첨단 패키징 강화 “내년 EMIB-T 대량 생산 전환”",
+     "link": "https://www.etnews.com/20261204000307",
+     "publishedAt": "2026-12-04T08:01:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "'항암 효과' 말 믿고 살구씨 먹었다가…英 20대 남성, 청산 중독으로 사망, 왜?",
+     "link": "https://www.etnews.com/20261204000298",
+     "publishedAt": "2026-12-04T07:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "간호사 내보내고 진료실 문 잠갔다…美 난임 전문의에 여성 13명 집단소송",
+     "link": "https://www.etnews.com/20261204000297",
+     "publishedAt": "2026-12-04T07:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "50년 전 韓경제 무시하던 日…자국 언론도 “이제 파트너로 받아들일 각오해야”",
+     "link": "https://www.etnews.com/20261204000310",
+     "publishedAt": "2026-12-04T07:23:25.000Z",
+     "outlet": null
+    },
+    {
+     "title": "박윤영호 KT, 8개월만 조직쇄신…AX 사업 실행력에 방점",
+     "link": "https://www.etnews.com/20261204000309",
+     "publishedAt": "2026-12-04T07:20:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "코스피, 5% 하락 5200선 마감…6거래일 상승 후 숨고르기",
+     "link": "https://www.etnews.com/20261204000301",
+     "publishedAt": "2026-12-04T07:02:24.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“엄마!” 울며 경찰관 때린 어린 딸…美 여성 체포 영상에 “이게 맞나?” 갑론을박",
+     "link": "https://www.etnews.com/20261204000132",
+     "publishedAt": "2026-12-04T06:50:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "삼성팬 홍준표 “더블A 수준에 300억 넘게? 상식적이냐”…떠난 구자욱 직격",
+     "link": "https://www.etnews.com/20261204000289",
+     "publishedAt": "2026-12-04T06:24:50.000Z",
+     "outlet": null
+    },
+    {
+     "title": "정청래 “최민희 2년 징계면 김민석은 20년”…與 계파 갈등 재점화",
+     "link": "https://www.etnews.com/20261204000288",
+     "publishedAt": "2026-12-04T06:24:24.000Z",
+     "outlet": null
+    },
+    {
+     "title": "KT, 임원 25% 줄이고 직급 간소화…7개 부문 체제로 개편",
+     "link": "https://www.etnews.com/20261204000272",
+     "publishedAt": "2026-12-04T06:06:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[속보] 코스피·코스닥 동반 매도 사이드카 발동…4~5%대 하락",
+     "link": "https://www.etnews.com/20261204000256",
+     "publishedAt": "2026-12-04T05:48:40.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“와따 멋집니데이”…日 훗카이도서 도랑 빠진 차량 빼낸 한국 아저씨들 정체가",
+     "link": "https://www.etnews.com/20261204000254",
+     "publishedAt": "2026-12-04T05:45:33.000Z",
+     "outlet": null
+    },
+    {
+     "title": "코스닥 급락에 매도 사이드카 발동…코스피도 4.7% 하락",
+     "link": "https://www.etnews.com/20261204000252",
+     "publishedAt": "2026-12-04T05:45:22.000Z",
+     "outlet": null
+    },
+    {
+     "title": "한준호 후보자, 학력 기재 오류 재차 사과…신문배달 경력 해명",
+     "link": "https://www.etnews.com/20261204000251",
+     "publishedAt": "2026-12-04T05:42:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AI발 암호 위협에 긴장한 주요국…양자내성암호 전환 촉구",
+     "link": "https://www.etnews.com/20261204000244",
+     "publishedAt": "2026-12-04T05:31:51.000Z",
+     "outlet": null
+    },
+    {
+     "title": "당정, 청년고용·창업지원 확대…“실패해도 재도전하는 생태계 조성”",
+     "link": "https://www.etnews.com/20261204000223",
+     "publishedAt": "2026-12-04T05:12:57.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“피임약 먹으면 불임” 돈 받고 가짜뉴스 퍼뜨렸다…美 업체에 고용된 10대들",
+     "link": "https://www.etnews.com/20261203000186",
+     "publishedAt": "2026-12-04T04:15:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "친한계 '인용 200% 확신'에…박정훈 “한동훈 가처분, 조용히 지켜볼 때”",
+     "link": "https://www.etnews.com/20261204000183",
+     "publishedAt": "2026-12-04T04:11:26.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AI 메모리가 끌어올린 수출 1조달러…삼성전자 첫 '2000억불 탑'",
+     "link": "https://www.etnews.com/20261204000169",
+     "publishedAt": "2026-12-04T03:16:08.000Z",
+     "outlet": null
+    },
+    {
+     "title": "젠슨 황, 엔비디아 제재 중에도 앨리스 황과 성관계…“사랑은 믿어주겠다” 말하자 “사랑 아냐” 발끈",
+     "link": "https://www.etnews.com/20261204000129",
+     "publishedAt": "2026-12-04T02:01:38.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“즉시 출근 가능, 신입·인턴·계약직 상관 없음”…피켓 들고 거리 나선 20대女 개발자",
+     "link": "https://www.etnews.com/20261204000121",
+     "publishedAt": "2026-12-04T01:54:35.000Z",
+     "outlet": null
+    },
+    {
+     "title": "모셔널, 美 라스베이거스서 로보택시 상업 운행 개시",
+     "link": "https://www.etnews.com/20261204000111",
+     "publishedAt": "2026-12-04T01:42:38.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "bloter",
+   "name": "블로터",
+   "url": "https://www.bloter.net/rss/allArticle.xml",
+   "maxGapH": 12,
+   "lang": "ko",
+   "status": "ok",
+   "fetchedAt": "2026-12-04T21:38:17.685Z",
+   "httpDate": "Fri, 04 Dec 2026 21:38:18 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-04T20:34:53.000Z",
+   "gapHours": 1.1,
+   "tzAdjusted": false,
+   "count": 50,
+   "items": [
+    {
+     "title": "美 블룸에너지 잡은 LS일렉트릭…현장 직접 챙긴 구자균 리더십",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680462",
+     "publishedAt": "2026-12-04T20:34:53.000Z",
+     "outlet": null
+    },
+    {
+     "title": "스피어, '5천만불 수출의 탑' 수상…3분기 매출 3.5배로",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680537",
+     "publishedAt": "2026-12-04T18:50:11.000Z",
+     "outlet": null
+    },
+    {
+     "title": "공유 모빌리티 설문조사 응답자 절반 '올바른 이용 위한 기준 필요'",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680538",
+     "publishedAt": "2026-12-04T18:08:45.000Z",
+     "outlet": null
+    },
+    {
+     "title": "8개월 만에 B2C·AX 수장 교체…박윤영號 KT 인사 문법 바뀌었다",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680517",
+     "publishedAt": "2026-12-04T17:50:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "한컴, '노마디안' 美 베타 초읽기…핵심 직원 5명 선공개",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680526",
+     "publishedAt": "2026-12-04T17:36:25.000Z",
+     "outlet": null
+    },
+    {
+     "title": "SKC, 'HBM 성공 주역' 이상락에 ISC 맡긴 까닭",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680530",
+     "publishedAt": "2026-12-04T17:32:19.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[검사장비 삼각구도③] 샘씨엔에스, HBM 성장 발판에 새 주주 맞나",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680397",
+     "publishedAt": "2026-12-04T17:32:16.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[대동 줌인]④ 모빌리티 IPO 지연 대가…1300억 청구서",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680522",
+     "publishedAt": "2026-12-04T17:29:18.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[엔켐 밸류체인 해부]④ 중앙첨단소재, 사업 축소에 최대주주 변경 변수",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=679754",
+     "publishedAt": "2026-12-04T17:25:41.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[K-빅바이오 동행]② 외주 줄였던 셀트리온…삼성 활용해 공급 속도전",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680507",
+     "publishedAt": "2026-12-04T17:17:20.000Z",
+     "outlet": null
+    },
+    {
+     "title": "SK바이오팜, 임상 보류에도 오파칼림 품었다…개발 불확실성 해소 과제",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680520",
+     "publishedAt": "2026-12-04T17:07:20.000Z",
+     "outlet": null
+    },
+    {
+     "title": "삼성증권, 정보 유출 고객에 3만원 지급·보상보험 무료 가입",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680518",
+     "publishedAt": "2026-12-04T16:31:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "열돌 맞은 산은 넥스트라운드…스타트업 1106곳 12.5조 유치 견인",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680488",
+     "publishedAt": "2026-12-04T16:26:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "강병관 신한EZ손보 대표 연임…롯데손보 통합 앞두고 택한 '연속성'",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680492",
+     "publishedAt": "2026-12-04T16:24:20.000Z",
+     "outlet": null
+    },
+    {
+     "title": "메모리값 급등에도 구독 스토리지 단가 보장…에버퓨어의 낸드 셈법",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680514",
+     "publishedAt": "2026-12-04T16:21:21.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[단독] 현대모비스, 6년 베팅한 英 '엔비직스' 법정관리",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680508",
+     "publishedAt": "2026-12-04T16:14:59.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[어바웃 삼성重] 해양 데이터센터 승부, 삼성전자와 '동맹 모드'",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680504",
+     "publishedAt": "2026-12-04T16:03:36.000Z",
+     "outlet": null
+    },
+    {
+     "title": "농심, 미국이 이끈 해외 성장…녹산 가동에 신시장 공략 2라운드",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680483",
+     "publishedAt": "2026-12-04T16:03:20.000Z",
+     "outlet": null
+    },
+    {
+     "title": "CJ그룹, 제일제당 식품·소재 수장 교체…글로벌 사업 실행력 강화",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680510",
+     "publishedAt": "2026-12-04T16:02:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "적자 늪 11번가 재매각설 '솔솔'…SK스퀘어 \"확정된 바 없다\"",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680474",
+     "publishedAt": "2026-12-04T16:02:23.000Z",
+     "outlet": null
+    },
+    {
+     "title": "조현상표 HS효성 '가치경영' 이면…줄어든 현금 불어난 차입금",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680502",
+     "publishedAt": "2026-12-04T15:57:31.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[부동산 PF 점검] 세종 스마트시티, 주택 개발에 묶인 IT사업",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680505",
+     "publishedAt": "2026-12-04T15:55:59.000Z",
+     "outlet": null
+    },
+    {
+     "title": "KT, 세대교체 인사…임원·상무보 25% 감축·AX 조직 확대",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680499",
+     "publishedAt": "2026-12-04T15:27:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "中 국경 간 도박 조례에 韓 카지노주만 급락…'과잉반응' 지적",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680482",
+     "publishedAt": "2026-12-04T15:08:39.000Z",
+     "outlet": null
+    },
+    {
+     "title": "KB라이프, 금리·후순위채 상환에도 K-ICS 220%대…재보험 주효",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680489",
+     "publishedAt": "2026-12-04T15:08:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[어바웃 C] '재무통' 정문목, 상폐 이후 동원F&B 새판 짠다",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680494",
+     "publishedAt": "2026-12-04T15:07:30.000Z",
+     "outlet": null
+    },
+    {
+     "title": "스틱인베, 국민성장펀드 1조 결성…'스케일업 1호' 목표 2배",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680497",
+     "publishedAt": "2026-12-04T15:02:50.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[인사]딜사이트·딜사이트경제TV",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680501",
+     "publishedAt": "2026-12-04T14:53:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "인텔리안테크, '2억불 수출의 탑' 수상…4년 만에 수출 2배",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680495",
+     "publishedAt": "2026-12-04T14:44:24.000Z",
+     "outlet": null
+    },
+    {
+     "title": "대진첨단소재, 상폐 기로 속 현금 고갈…재무 정상화 난항",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680472",
+     "publishedAt": "2026-12-04T14:43:23.000Z",
+     "outlet": null
+    },
+    {
+     "title": "​연재 잡지처럼…아스트라에 오라티오, 연 30종 캐릭터로 승부수",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680486",
+     "publishedAt": "2026-12-04T14:23:26.000Z",
+     "outlet": null
+    },
+    {
+     "title": "출판부터 굿즈까지…AGF서 만난 대원미디어의 IP 세계 [현장+]",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680481",
+     "publishedAt": "2026-12-04T14:21:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[어바웃C] '대한항공맨' 송보영, 아시아나 거쳐 통합 사장으로…원팀 시동",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680470",
+     "publishedAt": "2026-12-04T13:02:57.000Z",
+     "outlet": null
+    },
+    {
+     "title": "SK에코플랜트, AI 데이터센터 사업단 재편…'설계·시공' 강화",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680478",
+     "publishedAt": "2026-12-04T13:00:27.000Z",
+     "outlet": null
+    },
+    {
+     "title": "사업 다각화에 발목잡힌 드리미…협력사 대금 정산도 못해줄 판",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680469",
+     "publishedAt": "2026-12-04T12:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "SK바사, BD·재무 책임자 동반 발탁…개발 단계부터 투자 부담 분산",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680475",
+     "publishedAt": "2026-12-04T11:53:51.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[단독] SK온, 中 베이징차와 13년 합작 청산…지분 전량 매각",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680471",
+     "publishedAt": "2026-12-04T11:31:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[디깅노트] 증안펀드 증액론…금융지주의 자본은 화수분인가",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680353",
+     "publishedAt": "2026-12-04T11:20:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[우버 韓 재공략]① DH 공개매수 마감…모빌리티에 배달 얹는다",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680460",
+     "publishedAt": "2026-12-04T11:02:33.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[예매처의 진화]③ 멜론티켓이 공연에 투자하고 팬클럽 잇는 까닭",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680449",
+     "publishedAt": "2026-12-04T10:59:30.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[어바웃 C]통신·AI 묶은 SKT…한명진에 '성장 기어' 본궤도 특명",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680406",
+     "publishedAt": "2026-12-04T10:57:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "은행장 교체에 담긴 5대 금융의 차기 회장 승계 전략",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680463",
+     "publishedAt": "2026-12-04T10:51:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "김정남 신한은행장 후보 \"협업 넘어 하나의 회사처럼\"…은행은 고객 관문",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680464",
+     "publishedAt": "2026-12-04T10:48:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[데스크시각] 진화하는 모트렉스표 M&A 방정식",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680431",
+     "publishedAt": "2026-12-04T10:45:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[단독] 대진첨단소재 CB, 원금 15%에 NPL 매각",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680349",
+     "publishedAt": "2026-12-04T10:34:28.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[디깅노트] 삼성SDS·LG CNS가 공공SW 사업에서 증명해야 할 것",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=679067",
+     "publishedAt": "2026-12-04T10:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "400마력 BMW X5, 100㎞ 달리니 연비 13.6㎞/ℓ [카미경]",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680455",
+     "publishedAt": "2026-12-04T10:03:33.000Z",
+     "outlet": null
+    },
+    {
+     "title": "SBS, 등촌 공개홀 리츠 1074억 현물출자…데이터센터 개발",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680461",
+     "publishedAt": "2026-12-04T10:01:40.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[디깅노트] 건설사 신사업 가치와 투자 기준",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=679847",
+     "publishedAt": "2026-12-04T09:15:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[디깅노트] 마스가의 성적표에 담겨야 할 것",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=680215",
+     "publishedAt": "2026-12-04T08:30:00.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "digitaltoday",
+   "name": "디지털투데이",
+   "url": "https://www.digitaltoday.co.kr/rss/allArticle.xml",
+   "maxGapH": 12,
+   "lang": "ko",
+   "status": "ok",
+   "fetchedAt": "2026-12-04T21:38:17.685Z",
+   "httpDate": "Fri, 04 Dec 2026 21:38:18 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-04T21:25:00.000Z",
+   "gapHours": 0.2,
+   "tzAdjusted": true,
+   "count": 50,
+   "items": [
+    {
+     "title": "비트코인 팔면 세금만 내면 끝?…매도 전 따져볼 3가지",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720700",
+     "publishedAt": "2026-12-04T21:25:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "양자 위협에 흔들린 비트코인…하드포크가 해법일까",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720845",
+     "publishedAt": "2026-12-04T15:01:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "오픈웨이트 AI 모델, 최첨단 비공개 모델에 얼마나 뒤처져 있나",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720844",
+     "publishedAt": "2026-12-04T12:34:23.000Z",
+     "outlet": null
+    },
+    {
+     "title": "서울전자통신, 운영자금 147억원 조달 위한 제3자배정 유상증자 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720842",
+     "publishedAt": "2026-12-04T10:20:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "피에스에이케이디에너지밸류사모투자 측, 극동유화 주식등 보유 비율 22.08%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720841",
+     "publishedAt": "2026-12-04T09:50:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "서울전자통신, 운영자금 151억원 조달 위한 제3자배정 유상증자 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720840",
+     "publishedAt": "2026-12-04T09:50:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "한진, 전환사채 전환청구권 행사로 신주 15만4282주 발행",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720839",
+     "publishedAt": "2026-12-04T09:32:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "엠83 박민수 부대표이사, 소유 주식 수량 8만주 감소…소유 지분율 0.99%p 하락",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720838",
+     "publishedAt": "2026-12-04T09:32:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "엠83 정철황 부대표이사, 소유 주식 수량 8만주 감소…소유 지분율 0.99%p 하락",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720837",
+     "publishedAt": "2026-12-04T09:32:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "엠83, 최대주주 정성진 측 주식등 보유 비율 2.09%p 감소…특별관계자 주식 증여 영향",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720836",
+     "publishedAt": "2026-12-04T09:32:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "롯데관광개발 10%이상주주 동화투자개발, 소유 주식 수량 804만7656주 보고…소유 지분율 10.09%",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720835",
+     "publishedAt": "2026-12-04T09:32:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "다보링크, 불성실공시법인 지정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720834",
+     "publishedAt": "2026-12-04T09:02:09.000Z",
+     "outlet": null
+    },
+    {
+     "title": "휴림에이텍, 불성실공시법인 지정 예고",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720833",
+     "publishedAt": "2026-12-04T09:02:08.000Z",
+     "outlet": null
+    },
+    {
+     "title": "디에이치엑스컴퍼니, 불성실공시법인 지정 예고",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720832",
+     "publishedAt": "2026-12-04T09:02:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "삼성물산, 최대주주 이재용 측 주식등 보유 비율 0.01%p 감소",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720831",
+     "publishedAt": "2026-12-04T09:02:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "코콤 사실상지배주주 고상호 부사장, 소유 주식 수량 50만주 증가…소유 지분율 2.86%p 상승",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720830",
+     "publishedAt": "2026-12-04T09:02:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "코콤 사실상지배주주 고진호 사장, 소유 주식 수량 60만주 증가…소유 지분율 3.43%p 상승",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720829",
+     "publishedAt": "2026-12-04T09:02:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "글로본 사실상지배주주 한상호 대표이사, 소유 주식 수량 1만8829주 증가…소유 지분율 0.14%p 상승",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720828",
+     "publishedAt": "2026-12-04T09:02:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "휴엠앤씨, 최대주주 휴온스글로벌 측 주식등 보유 비율 0.19%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720827",
+     "publishedAt": "2026-12-04T09:02:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "오늘이엔엠, 1주당 가액 200원에서 500원으로 주식병합 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720826",
+     "publishedAt": "2026-12-04T08:44:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "에스엠컬처앤콘텐츠, 주권매매거래정지",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720825",
+     "publishedAt": "2026-12-04T08:44:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "비지에프, 최대주주 홍석조 등 주식 3439주 증가…계열사임원 김우회 신규선임 영향",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720824",
+     "publishedAt": "2026-12-04T08:44:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "코콤 사실상지배주주 고성욱 회장, 소유 주식 수량 190만주 감소…소유 지분율 10.83%p 하락",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720823",
+     "publishedAt": "2026-12-04T08:44:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "스마트레이더시스템 김용재 사내이사, 소유 주식 수량 18만주 감소…소유 지분율 1.42%p 하락",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720822",
+     "publishedAt": "2026-12-04T08:41:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "한탑 10%이상주주 류지훈 사장, 소유 주식 수량 1만2066주 증가…소유 지분율 0.16%p 상승",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720821",
+     "publishedAt": "2026-12-04T08:41:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "삼익악기, 주요주주 스페코 측 주식등 보유 비율 4.21%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720820",
+     "publishedAt": "2026-12-04T08:41:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "에이루트대부 측, 에코글로우 주식등 보유 비율 2.56%p 감소",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720819",
+     "publishedAt": "2026-12-04T08:41:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "정부, AI 에이전트 연동 사업자 간 자율 우선...공정경쟁 이슈도 검토",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720780",
+     "publishedAt": "2026-12-04T08:37:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "플레이태그, 일본 지자체·기업과 AI 돌봄·산업안전 협력 모색",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720817",
+     "publishedAt": "2026-12-04T08:34:48.000Z",
+     "outlet": null
+    },
+    {
+     "title": "엑셈, 한국전력공사와 56억2577만원 규모 MDMS 사업 자재 공급계약 체결",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720816",
+     "publishedAt": "2026-12-04T08:23:18.000Z",
+     "outlet": null
+    },
+    {
+     "title": "티에스트릴리온, 주권매매거래정지 해제",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720815",
+     "publishedAt": "2026-12-04T08:23:17.000Z",
+     "outlet": null
+    },
+    {
+     "title": "파인엠텍, 전환우선주 236만8682주 보통주 전환청구권 행사",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720814",
+     "publishedAt": "2026-12-04T08:23:16.000Z",
+     "outlet": null
+    },
+    {
+     "title": "비지에프리테일, 최대주주 비지에프 등 주식 1382주 증가…계열사임원 김우회 신규선임 영향",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720813",
+     "publishedAt": "2026-12-04T08:23:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "엘에스일렉트릭, 엘에스파워솔루션 주식 591억원 규모 추가 취득",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720812",
+     "publishedAt": "2026-12-04T08:23:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "한세엠케이, 최대주주 한세예스24홀딩스 등 주식 9260주 증가…친인척 박건희 장내매수 영향",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720811",
+     "publishedAt": "2026-12-04T08:23:13.000Z",
+     "outlet": null
+    },
+    {
+     "title": "유캐스트 이문규 상무이사, 소유 특정증권등 수량 2만3055주 보고…소유 비율 0.39%",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720810",
+     "publishedAt": "2026-12-04T08:23:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "유캐스트 이동관 상무이사, 소유 특정증권등 수량 2만2000주 보고…소유 비율 0.38%",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720809",
+     "publishedAt": "2026-12-04T08:23:11.000Z",
+     "outlet": null
+    },
+    {
+     "title": "유캐스트 전형준 전무이사, 소유 특정증권등 수량 7만주 보고…소유 비율 1.19%",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720808",
+     "publishedAt": "2026-12-04T08:23:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "비지에프, 최대주주 홍석조 측 주식등 보유 비율 0.01%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720807",
+     "publishedAt": "2026-12-04T08:23:09.000Z",
+     "outlet": null
+    },
+    {
+     "title": "유캐스트 강신하 상무이사, 소유 특정증권등 수량 2만2250주 보고…소유 비율 0.38%",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720806",
+     "publishedAt": "2026-12-04T08:23:08.000Z",
+     "outlet": null
+    },
+    {
+     "title": "아이티엠반도체 10%이상주주 나이스프라퍼티, 소유 주식 수량 265만847주 보고…소유 지분율 11.68%",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720805",
+     "publishedAt": "2026-12-04T08:23:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "유캐스트 10%이상주주 김재형 대표이사, 소유 주식 수량 97만6767주 보고…소유 지분율 16.65%",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720804",
+     "publishedAt": "2026-12-04T08:23:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "솔브레인홀딩스, 100% 자회사 솔브레인네트워크 흡수합병 종료",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720803",
+     "publishedAt": "2026-12-04T08:23:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "비지에프리테일, 최대주주 비지에프 측 주식등 보유 비율 0.03%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720802",
+     "publishedAt": "2026-12-04T08:23:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "그레이트리치과기 10%이상주주 씨디아이비캐피탈아시아파트너스, 소유 주식 수량 86만6756주 증가…소유 지분율 2.24%p 하락",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720801",
+     "publishedAt": "2026-12-04T08:23:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "유캐스트, 최대주주 김재형 측 주식등 보유 비율 28.64%p 증가…코스닥 신규상장 따른 신규보고",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720800",
+     "publishedAt": "2026-12-04T08:23:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "에이치디씨현대이피, 계열사 에이치디씨폴리올 대여금 50억원 만기연장",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720799",
+     "publishedAt": "2026-12-04T08:20:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "그레이트리치과기, 주주 씨디아이비캐피탈아시아파트너스 측 주식등 보유 비율 9.93%p 증가…공동보유관계 해소 따른 신규보고",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720798",
+     "publishedAt": "2026-12-04T08:20:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "광무 사실상지배주주 앤로보틱스, 소유 주식 수량 1583만2593주 보고…소유 지분율 26.51%",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720797",
+     "publishedAt": "2026-12-04T08:20:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "에이치디씨현대이피, 계열사 에이치디씨폴리올에 47억원 대여 만기연장",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720796",
+     "publishedAt": "2026-12-04T08:20:02.000Z",
+     "outlet": null
+    }
+   ]
+  }
+ ]
+}
