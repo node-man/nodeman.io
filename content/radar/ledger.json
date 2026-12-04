@@ -838,5 +838,30 @@
     "due": "2027-06-30",
     "dueLabel": "2027.6",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-05-1",
+    "issued": "2026-12-05",
+    "statement": "비트코인 코어 개발자 그룹이 2027년 1월 31일까지 양자내성 서명 방식을 담은 BIP 초안을 공개한다",
+    "probability": 0.7,
+    "due": "2027-01-31",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-05-2",
+    "issued": "2026-12-05",
+    "statement": "리플이 2026년 12월 31일까지 XRP 레저의 양자내성 전환 전체 로드맵을 공개한다",
+    "probability": 0.6,
+    "due": "2026-12-31",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-05-3",
+    "issued": "2026-12-05",
+    "statement": "F5가 2027년 3월 31일까지 Zenity 인수 완료를 발표한다",
+    "probability": 0.65,
+    "due": "2027-03-31",
+    "dueLabel": "2027.3",
+    "status": "pending"
   }
 ]
