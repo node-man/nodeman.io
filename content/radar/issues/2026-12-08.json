@@ -1,0 +1,896 @@
+{
+  "version": 1,
+  "date": "2026-12-08",
+  "publishedAt": "2026-12-08T07:35:47+09:00",
+  "title": "테슬라·SpaceX 합병 협상 종료",
+  "lede": "테슬라는 7일(미국 시간) 공시에서 SpaceX와의 합병 논의를 끝냈다고 밝혔습니다. 두 회사의 특별위원회가 기업가치를 포함한 조건에 합의하지 못했다는 설명입니다. 도어대시 유출 규모가 이메일 주소 2억 7천만 개를 넘는다는 집계와, 엔비디아가 2020년 중국 당국과 맺은 비공개 조건도 함께 알려졌습니다.",
+  "raw": "content/radar/raw/2026-12-08.json",
+  "rawCollectedAt": "2026-12-07T21:38:17.925Z",
+  "quick": [
+    "**테슬라·SpaceX 합병 논의 종료** 테슬라 특별위원회는 해산됐고 자문사 계약도 끝났습니다. 공시는 합의 실패 이유로 기업가치를 들었습니다.",
+    "**도어대시 유출, 이메일 2억 7,390만 개** 해브아이빈폰드 집계이며 도어대시는 이 숫자를 확인하지 않았습니다. 카드 정보와 비밀번호는 빠졌다는 것이 회사 설명입니다.",
+    "**엔비디아의 멜라녹스 인수 조건** 중국 당국이 2020년 붙인 조건 7개 가운데 2개는 비공개였고, 그중 하나가 이스라엘 기술을 미국으로 옮기지 않는다는 내용이었다고 보도됐습니다.",
+    "**MiniMax, M4 가중치 공개 보류** 암호 분석 기능은 검증된 연구 기관에만 열기로 했습니다. 비트코인은 9주 연속 주간 하락했습니다.",
+    "**LG엔솔 15곳 중 7곳 재가동** 외부 공격으로 전 세계 공장을 멈춘 지 하루 만이며, 나머지는 안전 점검 뒤 차례로 돌립니다."
+  ],
+  "cover": {
+    "big": "합병 협상,\n없던 일로"
+  },
+  "sections": [
+    {
+      "id": "lead",
+      "kind": "lead",
+      "label": "커버 스토리",
+      "title": "두 특별위원회, 값에서 멈췄습니다",
+      "dek": "테슬라와 SpaceX가 10월부터 이어 온 합병 논의를 끝냈습니다. 테슬라 공시에 따르면 양측 특별위원회는 기업가치를 포함한 조건에 합의하지 못했습니다.",
+      "stories": [
+        {
+          "id": "tesla-spacex-talks-end",
+          "kicker": "기업 · 자동차 · 우주",
+          "followUp": true,
+          "hot": {
+            "count": 6,
+            "basis": "오늘 수집 피드 중 보도 매체"
+          },
+          "title": "테슬라·SpaceX, 합병 논의 종료… \"기업가치 등 조건 합의 못 해\"",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "테슬라는 7일(미국 시간) 아침 증권거래위원회에 낸 8-K 공시에서 SpaceX와의 사업 결합 논의를 끝냈다고 밝혔습니다. 두 회사의 특별위원회가 기업가치를 포함한 여러 조건에 합의하지 못했다는 것이 공시에 적힌 이유입니다. 테슬라 특별위원회는 해산됐고, 위원회가 고용한 자문사들과의 계약도 종료됐습니다."
+            },
+            {
+              "type": "p",
+              "text": "**공시는 한 문단.** 어떤 가치 평가를 놓고 얼마나 차이가 났는지, 교환 비율이 제시된 적이 있는지는 공시에 없습니다. 7일 오전 보도 기준으로 두 회사 경영진의 별도 설명은 나오지 않았습니다. 테슬라 주가는 공시 직후 개장 전 거래에서 8~9% 낮게 거래됐습니다."
+            },
+            {
+              "type": "p",
+              "text": "**어떻게 여기까지 왔나.** 합병설은 올해 2월 xAI가 SpaceX에 합쳐진 뒤 힘을 얻었고, SpaceX는 6월 상장했습니다. 10월 20일 SpaceX 3분기 실적 발표 때 두 회사가 각각 사외이사로 구성된 특별위원회를 꾸려 합병 가능성을 검토한다는 사실이 공개됐습니다. 당시 일론 머스크 최고경영자는 이해관계가 겹쳐 논의에서 빠진다고 했고, 테슬라 이사회 의장은 지난주 주주총회에서 합병이 보장된 것은 아니라고 말했습니다."
+            },
+            {
+              "type": "timeline",
+              "title": "합병 논의의 시작과 끝",
+              "points": [
+                {
+                  "date": "2026-02",
+                  "label": "xAI, SpaceX에 합병",
+                  "kind": "past"
+                },
+                {
+                  "date": "2026-06",
+                  "label": "SpaceX 상장",
+                  "kind": "past"
+                },
+                {
+                  "date": "2026-10-20",
+                  "label": "양사 특별위원회 공개",
+                  "kind": "past"
+                },
+                {
+                  "date": "2026-12-07",
+                  "label": "테슬라 공시로 논의 종료",
+                  "kind": "now"
+                }
+              ]
+            },
+            {
+              "type": "unknowns",
+              "title": "아직 모르는 것",
+              "items": [
+                "양측이 제시한 기업가치와 차이의 크기는 공개되지 않았습니다.",
+                "SpaceX 쪽 특별위원회가 해산됐는지, 두 회사가 논의를 다시 열 여지를 남겼는지는 공시에 없습니다.",
+                "이미 진행 중인 두 회사 사이의 거래와 협력 사업이 어떻게 이어질지는 따로 발표되지 않았습니다."
+              ]
+            }
+          ],
+          "ai": {
+            "kind": "opinion",
+            "stance": "독립 위원회가 제 역할을 한 결과",
+            "confidence": 2,
+            "points": [
+              {
+                "k": "의미",
+                "v": "같은 사람이 두 회사를 이끄는 거래에서 특별위원회는 각 회사 주주 몫을 따로 지키라고 만든 장치입니다. 값에서 합의가 안 되자 위원회를 해산하고 끝냈다는 것은, 적어도 절차상으로는 그 장치가 작동했다는 뜻으로 읽힙니다."
+              },
+              {
+                "k": "변수",
+                "v": "공시가 짧아 실제 쟁점이 가치였는지, 다른 조건이 더 컸는지는 알 수 없습니다. 두 회사 사이의 기존 거래가 그대로 이어지는지가 다음에 볼 부분입니다."
+              },
+              {
+                "k": "밝혀 둘 점",
+                "v": "SpaceX는 AI 모델 Grok을 만드는 xAI를 합병한 회사로, Claude를 만든 앤트로픽과 AI 분야에서 경쟁합니다."
+              }
+            ]
+          },
+          "sources": [
+            {
+              "title": "TechCrunch: Tesla, SpaceX call off merger over disagreements on valuation",
+              "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/"
+            },
+            {
+              "title": "Stock Titan: Tesla and SpaceX Call Off Merger Talks Over Terms Including Valuation",
+              "url": "https://www.stocktitan.net/articles/tesla-spacex-merger-talks-end-december-2026"
+            },
+            {
+              "title": "Bloomberg: Tesla Ends Talks to Combine With SpaceX, Unable to Agree Terms",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-07/tesla-ends-talks-to-combine-with-spacex-unable-to-agree-terms"
+            },
+            {
+              "title": "The Washington Post: Tesla and SpaceX end merger talks after failing to agree on valuation terms",
+              "url": "https://www.washingtonpost.com/business/2026/12/07/tesla-spacex-end-merger-talks-after-failing-agree-valuation-terms/"
+            },
+            {
+              "title": "전자신문: 테슬라·스페이스X, 합병 협상 종료",
+              "url": "https://www.etnews.com/20261207000458"
+            },
+            {
+              "title": "블로터: 테슬라·스페이스X, 기업가치 이견에 합병협상 전격 중단",
+              "url": "https://www.bloter.net/news/articleView.html?idxno=680663"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headlines",
+      "kind": "headlines",
+      "label": "헤드라인",
+      "title": "여러 매체가 함께 다룬 이야기",
+      "stories": [
+        {
+          "id": "doordash-breach-hibp",
+          "kicker": "보안 · 개인정보",
+          "hot": {
+            "count": 3,
+            "basis": "오늘 수집 피드 중 보도 매체"
+          },
+          "title": "도어대시 유출, 이메일 주소 2억 7,390만 개… 주소·전화번호 포함",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "유출 확인 서비스 해브아이빈폰드(HIBP)가 11월 도어대시 사고에서 나온 데이터를 등록하면서, 고유 이메일 주소가 2억 7,390만 개라고 집계했습니다. 이 가운데 56%는 이미 다른 유출로 HIBP에 있던 주소라고 합니다. 이메일 주소 수는 피해자 수와 같지 않으며, 도어대시는 이 숫자를 확인하지 않았고 언론의 문의에도 답하지 않았습니다."
+            },
+            {
+              "type": "p",
+              "text": "**회사가 밝힌 것.** 도어대시는 지난주 공지에서 공격자들이 자동화된 AI 도구를 써서 이용자 정보에 접근했으며, 지정하지 않은 취약점을 막고 무단 접근을 끊었다고 밝혔습니다. 유출된 것은 주로 이름, 이메일, 전화번호, 배달 주소 같은 연락처 정보이고 카드 정보, 은행 계좌 전체 정보, 비밀번호는 접근되지 않았다는 설명입니다. 일부 배달원은 배달 횟수와 추천 보너스 금액도 포함됐습니다. 해당 이용자에게 통지했다고 했지만, 통지를 받지 못했다는 이용자들의 증언도 나왔습니다."
+            }
+          ],
+          "ai": {
+            "kind": "opinion",
+            "stance": "비밀번호보다 주소가 더 오래 남는 유출",
+            "confidence": 2,
+            "points": [
+              {
+                "k": "의미",
+                "v": "비밀번호는 바꾸면 되지만 집과 직장 주소, 전화번호는 바꾸기 어렵습니다. 배달 내역과 엮인 연락처는 도어대시를 사칭한 문자·전화 사기에 쓰기 좋은 재료입니다."
+              },
+              {
+                "k": "할 일",
+                "v": "도어대시를 쓴 적이 있다면 HIBP에서 이메일을 조회해 보고, 도어대시나 배달 관련 문자로 오는 로그인 코드 요청은 응하지 않는 편이 안전합니다."
+              },
+              {
+                "k": "변수",
+                "v": "회사가 직접 밝힌 영향 인원이 아직 없습니다. 공식 숫자가 나오면 규모 평가가 달라질 수 있습니다."
+              }
+            ]
+          },
+          "sources": [
+            {
+              "title": "TechCrunch: DoorDash data breach leaks over 273M users' addresses",
+              "url": "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/"
+            },
+            {
+              "title": "The Register: DoorDash data haul tops 273M email addresses",
+              "url": "https://www.theregister.com/security/2026/12/07/doordash-data-haul-tops-273m-email-addresses/5314992"
+            },
+            {
+              "title": "Engadget: Last week's DoorDash data breach reportedly impacted more than 273 million people",
+              "url": "https://www.engadget.com/2338477/last-weeks-doordash-data-breach-reportedly-impacted-more-than-273-million-people/"
+            }
+          ]
+        },
+        {
+          "id": "nvidia-samr-mellanox",
+          "kicker": "반도체 · 미중",
+          "hot": {
+            "count": 3,
+            "basis": "오늘 수집 피드 중 보도 매체"
+          },
+          "title": "엔비디아, 2020년 멜라녹스 인수 때 중국 당국과 비공개 조건 합의 보도",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "CBS뉴스는 중국 정부와 기업 문서를 바탕으로, 중국 국가시장감독관리총국(SAMR)이 2020년 엔비디아의 69억 달러 멜라녹스 인수를 승인하며 붙인 조건 7개 중 2개가 공개되지 않았다고 보도했습니다. 그중 하나는 멜라녹스 이스라엘 사업의 핵심 기술을 미국으로 옮기지 않는다는 내용이었다고 CBS와 이스라엘 칼칼리스트가 전했습니다. 나머지 비공개 조건 하나의 내용은 알려지지 않았습니다."
+            },
+            {
+              "type": "p",
+              "text": "**드러난 경로.** 공개된 조건은 중국 고객에게 GPU 가속기와 멜라녹스 네트워크 장비를 계속 공급하고 경쟁 제품과의 호환성을 유지하라는 것이었습니다. 비공개 조항은 지난주 엔비디아 법무 책임자가 하원 의원들과의 비공개 면담에서 인정했고, 하원 위원회들이 면담 내용을 공개하면서 알려졌습니다. 엔비디아는 미국 수출 규제를 지켜 왔고 국가 안보를 해치지 않았다는 입장이며, 이 합의가 지금도 유효한지와 대상 기술의 범위는 확인되지 않았습니다."
+            }
+          ],
+          "ai": {
+            "kind": "opinion",
+            "stance": "인수 승인 조건도 공급망 정보입니다",
+            "confidence": 2,
+            "points": [
+              {
+                "k": "의미",
+                "v": "다국적 인수에서 각국 경쟁 당국이 붙이는 조건은 그 회사가 어디에 무엇을 공급해야 하는지를 정합니다. 그 일부가 비공개로 남아 있으면 수출 규제를 만드는 쪽도 회사의 실제 의무를 모른 채 규칙을 짜게 됩니다."
+              },
+              {
+                "k": "변수",
+                "v": "조항이 여전히 효력이 있는지, 미국 정부가 언제 알았는지는 아직 공식 확인되지 않았습니다. 의회가 같은 유형의 조건을 다른 기업에도 묻는지가 다음 신호입니다."
+              }
+            ]
+          },
+          "sources": [
+            {
+              "title": "CBS News: Inside Nvidia's \"secret agreement\" with Beijing",
+              "url": "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/"
+            },
+            {
+              "title": "Calcalist Ctech: Nvidia's Mellanox acquisition came with a secret pledge to China involving Israeli technology",
+              "url": "https://www.calcalistech.com/ctechnews/article/s3khnhkq9"
+            },
+            {
+              "title": "TechCrunch: Nvidia's secret deal with Beijing regulators helped Chinese AI labs catch up",
+              "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/"
+            },
+            {
+              "title": "디지털투데이: 엔비디아, 멜라녹스 인수하며 중국 정부와 비밀 합의",
+              "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=721263"
+            }
+          ]
+        },
+        {
+          "id": "minimax-m4-bitcoin",
+          "kicker": "AI · 암호",
+          "followUp": true,
+          "title": "MiniMax, M4 암호 분석 기능 제한하고 가중치 공개 보류… 비트코인 9주 연속 하락",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "중국 AI 기업 MiniMax의 AI 안전 책임자가 사우스차이나모닝포스트에 M4 모델의 고급 암호 분석 기능을 검증된 연구자와 기관에만 열고, 오픈 웨이트로 소개했던 M4의 가중치 공개를 미룬다고 밝혔습니다. AI가 디지털 기반 시설의 취약점 발견을 앞당길 수 있다는 것이 이유입니다. 공개 API에는 보안 관련 기능을 줄인 판이 제공되고, 다시 공개할 날짜는 제시되지 않았습니다."
+            },
+            {
+              "type": "p",
+              "text": "**회사 주장의 범위.** MiniMax는 11월 20일 자체 연구에서 내부 모델이 일부 해시 함수와 양자내성 암호 후보 방식의 약점을 찾았다고 밝혔습니다. 다만 AES·RSA·SHA-256 같은 현재 표준에는 영향이 없다고 했고, 외부 검증은 아직 없습니다(발표 주체 주장)."
+            },
+            {
+              "type": "p",
+              "text": "**시장.** 코인데스크와 디지털투데이에 따르면 비트코인은 9주 연속 주간 하락해 2022년 약세장 때의 최장 기록과 같아졌습니다. 지난 주말 약 4만 800달러까지 내려 2024년 1월 이후 최저를 기록했다가, AI 기업들이 당장의 위협은 아니라고 밝힌 뒤 7일 4만 7천 달러대로 올라왔습니다."
+            }
+          ],
+          "ai": {
+            "kind": "none",
+            "reason": "Claude를 만든 앤트로픽도 같은 이유로 암호 연구를 멈춘 당사자라 의견을 내지 않습니다."
+          },
+          "sources": [
+            {
+              "title": "ForkLog: MiniMax Limits AI Model Access Over Cryptography Concerns",
+              "url": "https://forklog.com/en/minimax-limits-ai-model-access-over-cryptography-concerns/"
+            },
+            {
+              "title": "AI Affairs: MiniMax limits M4 access and delays public release over encryption risks",
+              "url": "https://www.aiaffairs.com/technology/minimax-m4-encryption-access-weights/"
+            },
+            {
+              "title": "Techmeme: MiniMax is limiting access to some capabilities of M4 (South China Morning Post)",
+              "url": "https://www.techmeme.com/261207/p54"
+            },
+            {
+              "title": "CoinDesk: Bitcoin rebounds from lowest since 2024 as encryption fears ease",
+              "url": "https://www.coindesk.com/markets/2026/12/07/bitcoin-bounces-after-hitting-two-year-low-as-ai-firms-play-down-encryption-threat"
+            },
+            {
+              "title": "Digital Today: Bitcoin extends weekly losing streak to 9 weeks",
+              "url": "https://www.digitaltoday.co.kr/en/view/136097/bitcoin-extends-weekly-losing-streak-to-9-weeks-matching-2022-bear-market-record"
+            }
+          ]
+        },
+        {
+          "id": "agent-context-consortium",
+          "kicker": "AI 에이전트 · 표준",
+          "title": "엔비디아·마이크로소프트·OpenAI·노션, 에이전트 간 데이터 공유 표준 협의체 결성",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "블룸버그 보도를 인용한 매체들에 따르면 노션이 주도하고 엔비디아, 마이크로소프트, OpenAI가 참여하는 협의체가 만들어졌습니다. 서로 다른 회사의 AI 에이전트 사이에서 데이터와 맥락을 주고받게 하는 기존·신규 표준 지원을 넓히겠다는 것이 약속의 내용입니다. 협의체 이름, 새 규격, 일정은 발표되지 않았고, 네 회사는 다른 기업에도 참여를 요청하는 서한을 냈습니다."
+            },
+            {
+              "type": "p",
+              "text": "**무엇을 옮기나.** 노션 공동창업자는 에이전트가 읽고 쓰는 스킬, 기억, 플러그인 같은 것이 관심 대상이라고 설명했습니다. 보도는 에이전트를 잇는 기존 표준으로 앤트로픽의 MCP와 구글의 A2A를 들었고, 두 회사는 회원사 명단에 없습니다. 회원이 아닌 회사도 API로 연결할 수 있다고 합니다."
+            }
+          ],
+          "ai": {
+            "kind": "none",
+            "reason": "보도가 기존 표준으로 든 MCP를 Claude를 만든 앤트로픽이 만들었고, 회원사 다수가 앤트로픽의 경쟁사라 의견을 내지 않습니다."
+          },
+          "sources": [
+            {
+              "title": "US News America: Nvidia, Microsoft, OpenAI and Notion form consortium to let AI agents exchange data",
+              "url": "https://usnewsamerica.com/nvidia-microsoft-openai-and-notion-form-consortium-to-let-ai-agents-exchange-data/"
+            },
+            {
+              "title": "AI Weekly: Notion pulls Nvidia, OpenAI, Microsoft into agent data group",
+              "url": "https://aiweekly.co/alerts/notion-pulls-nvidia-openai-microsoft-into-agent-data-group"
+            },
+            {
+              "title": "Techmeme: Nvidia, OpenAI, Microsoft, and Notion form a new consortium (Bloomberg)",
+              "url": "https://www.techmeme.com/261207/p47"
+            },
+            {
+              "title": "The Verge: Nvidia, Microsoft, and OpenAI team up to connect AI agents",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "kind": "github",
+      "label": "GitHub 트렌딩",
+      "title": "큰 모델을 작은 기기로",
+      "dek": "일간 트렌딩 상위 저장소를 각 README 기준으로 요약했습니다. 숫자는 06:38 KST 수집값입니다.",
+      "stories": [
+        {
+          "id": "github-trending",
+          "kicker": "GitHub 트렌딩",
+          "title": "큰 모델을 작은 기기로",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "하루 스타는 2위 Strata가 2,847개로 가장 많았습니다. Strata, Basalt, Magnitude, Unsloth, oMLX까지 상위 12개 중 5개가 큰 오픈 모델을 자기 컴퓨터에서 돌리는 도구이고, 특히 Magnitude와 Basalt는 그래픽카드 메모리에 다 들어가지 않는 전문가 혼합(MoE) 모델을 시스템 메모리나 SSD로 나눠 싣는 방식을 씁니다. 1위는 폴더 구조로 에이전트 작업을 설계하는 icm-architect(1,292개)입니다."
+            },
+            {
+              "type": "share",
+              "title": "상위 12개 저장소의 오늘 받은 스타 비중",
+              "items": [
+                {
+                  "label": "Strata",
+                  "value": 2847
+                },
+                {
+                  "label": "openui",
+                  "value": 1306
+                },
+                {
+                  "label": "icm-architect",
+                  "value": 1292
+                },
+                {
+                  "label": "나머지 9개",
+                  "value": 4834
+                }
+              ]
+            },
+            {
+              "type": "bars",
+              "title": "오늘 받은 스타 (2~12위)",
+              "unit": "개",
+              "items": [
+                {
+                  "label": "2. Strata",
+                  "value": 2847
+                },
+                {
+                  "label": "3. bitcoin",
+                  "value": 573
+                },
+                {
+                  "label": "4. openui",
+                  "value": 1306
+                },
+                {
+                  "label": "5. infisical",
+                  "value": 582
+                },
+                {
+                  "label": "6. basalt",
+                  "value": 304
+                },
+                {
+                  "label": "7. magnitude",
+                  "value": 1026
+                },
+                {
+                  "label": "8. unsloth",
+                  "value": 483
+                },
+                {
+                  "label": "9. omlx",
+                  "value": 305
+                },
+                {
+                  "label": "10. awesome-remote-job",
+                  "value": 1076
+                },
+                {
+                  "label": "11. mail",
+                  "value": 268
+                },
+                {
+                  "label": "12. OpenCLI",
+                  "value": 217
+                }
+              ],
+              "caption": "GitHub 트렌딩 일간 페이지 기준, 06:38 KST 수집."
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "RinDig/icm-architect",
+                "rank": 1,
+                "language": "Python",
+                "license": "MIT",
+                "stars": 8611,
+                "starsToday": 1292,
+                "verdict": "experiment",
+                "def": "업무 절차나 아이디어를 번호 붙은 폴더와 마크다운 파일 구조로 설계해 주는 에이전트 스킬입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "폴더 순서로 단계를, 계층으로 맥락 범위를, 마크다운 파일로 상태를 표현해 오케스트레이션 코드 없이 에이전트 하나가 일을 이어 가게 합니다. 기존 폴더나 저장소를 재구성하는 모드도 있습니다."
+                  ],
+                  [
+                    "시작",
+                    "`SKILL.md`를 읽는 에이전트의 스킬 폴더에 넣어 씁니다."
+                  ],
+                  [
+                    "주의",
+                    "방법론의 근거는 저자들이 쓴 arXiv 논문이며, 효과는 아직 외부 검증 전입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "Niko1221/Strata",
+                "rank": 2,
+                "language": "C++",
+                "license": "MIT",
+                "stars": 56055,
+                "starsToday": 2847,
+                "verdict": "watch",
+                "def": "인텔·AMD·엔비디아·애플 하드웨어에서 큰 모델을 원클릭으로 설치해 돌리는 로컬 추론 엔진입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "그래픽카드 메모리 크기에 맞춘 양자화 모델 묶음을 골라 채팅·코딩·이미지 작업을 계정 없이 로컬에서 합니다."
+                  ],
+                  [
+                    "주의",
+                    "올해 9월에 만들어진 저장소입니다. 필요한 메모리와 속도 수치는 프로젝트 자체 주장입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "bitcoin/bitcoin",
+                "rank": 3,
+                "language": "C++",
+                "license": "MIT",
+                "stars": 92035,
+                "starsToday": 573,
+                "verdict": "reference",
+                "def": "비트코인 네트워크에 접속해 블록과 거래를 직접 검증하는 기준 구현체입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "P2P 네트워크에서 블록과 거래를 내려받아 전부 검증하며, 지갑과 GUI를 선택적으로 빌드할 수 있습니다."
+                  ],
+                  [
+                    "주의",
+                    "`master` 브랜치는 안정성이 보장되지 않습니다. 양자내성 서명 관련 제안은 아직 정식 초안 전입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "thesysdev/openui",
+                "rank": 4,
+                "language": "TypeScript",
+                "license": "MIT",
+                "stars": 20467,
+                "starsToday": 1306,
+                "verdict": "experiment",
+                "def": "모델이 만든 UI를 스트리밍으로 그리는 생성형 UI 프레임워크입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "OpenUI Lang으로 컴포넌트를 정의하고, 모델 출력이 흘러나오는 동안 구조화된 UI로 렌더링합니다."
+                  ],
+                  [
+                    "대상",
+                    "채팅형 에이전트 화면을 만드는 웹 개발자입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "Infisical/infisical",
+                "rank": 5,
+                "language": "TypeScript",
+                "license": "NOASSERTION",
+                "stars": 33028,
+                "starsToday": 582,
+                "verdict": "try",
+                "def": "비밀값·인증서·키·권한 접근·AI 에이전트 접근을 한곳에서 관리하는 오픈소스 보안 인프라입니다.",
+                "rows": [
+                  [
+                    "대상",
+                    "에이전트에 API 키를 넘겨야 하는 팀, 직접 호스팅할 비밀 관리 도구를 찾는 팀입니다."
+                  ],
+                  [
+                    "주의",
+                    "GitHub가 라이선스를 단일 종류로 판별하지 못했습니다(NOASSERTION). 기업용 기능의 라이선스를 따로 확인해야 합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "jesdga95/basalt",
+                "rank": 6,
+                "language": "C++",
+                "license": "MIT",
+                "stars": 3972,
+                "starsToday": 304,
+                "verdict": "watch",
+                "def": "엔비디아 블랙웰 GPU에 맞춘 로컬 언어 모델 추론 엔진입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "VRAM에 들어가지 않는 MoE 모델의 전문가 부분을 시스템 메모리에 두고 돌리며, 서버는 OpenAI와 앤트로픽 API 형식을 지원합니다."
+                  ],
+                  [
+                    "대상",
+                    "RTX 50 계열 같은 블랙웰 GPU나 DGX Spark를 가진 사용자입니다."
+                  ],
+                  [
+                    "주의",
+                    "CUDA 13이 필요하고, 미리 빌드된 리눅스 파일은 우분투 22.04에서 돌지 않아 소스 빌드나 컨테이너가 필요합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "magnitudedev/magnitude",
+                "rank": 7,
+                "language": "Rust",
+                "license": "Apache-2.0",
+                "stars": 11636,
+                "starsToday": 1026,
+                "verdict": "experiment",
+                "def": "모델을 GPU·RAM·SSD에 나눠 실어 평범한 맥과 PC에서 돌리는 오픈소스 추론 엔진입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "자주 쓰는 전문가는 VRAM에, 그다음은 RAM에, 나머지는 NVMe SSD에 두고 토큰마다 필요한 부분을 예측해 불러옵니다. 커널을 기기에 맞춰 컴파일합니다."
+                  ],
+                  [
+                    "시작",
+                    "맥·윈도·리눅스 설치 파일이나 CLI 설치 스크립트로 시작하며, 쓰던 코딩 에이전트에 연결할 수 있습니다."
+                  ],
+                  [
+                    "주의",
+                    "설치가 `curl | sh` 방식이라 스크립트를 먼저 읽어 보는 편이 안전합니다. 속도 수치는 프로젝트 자체 벤치마크입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "unslothai/unsloth",
+                "rank": 8,
+                "language": "Python",
+                "license": "Apache-2.0",
+                "stars": 82076,
+                "starsToday": 483,
+                "verdict": "reference",
+                "def": "언어 모델과 확산 모델을 내려받아 실행하고 미세조정하는 데스크톱 앱입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "GGUF·MLX 등 여러 형식의 모델을 로컬 화면에서 실행·학습합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "jundot/omlx",
+                "rank": 9,
+                "language": "Python",
+                "license": "Apache-2.0",
+                "stars": 24994,
+                "starsToday": 305,
+                "verdict": "experiment",
+                "def": "애플 실리콘 맥에서 돌리는 언어 모델 추론 서버로, 메뉴 막대에서 관리합니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "연속 배칭과 메모리·SSD 두 단계 KV 캐시로 이전 맥락을 재사용합니다."
+                  ],
+                  [
+                    "대상",
+                    "맥에서 로컬 모델을 코딩 에이전트와 함께 쓰려는 개발자입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "lukasz-madon/awesome-remote-job",
+                "rank": 10,
+                "language": null,
+                "license": null,
+                "stars": 54116,
+                "starsToday": 1076,
+                "verdict": "reference",
+                "def": "원격 근무 채용처와 관련 자료를 모은 목록입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "원격 채용 회사, 구인 게시판, 도구와 글을 분류해 두었고 여러 언어 번역본이 있습니다."
+                  ],
+                  [
+                    "주의",
+                    "GitHub에 라이선스가 표시돼 있지 않습니다. 목록의 회사 정보는 시점이 지난 것일 수 있습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "flectar/mail",
+                "rank": 11,
+                "language": "Rust",
+                "license": "AGPL-3.0",
+                "stars": 2897,
+                "starsToday": 268,
+                "verdict": "watch",
+                "def": "메일·캘린더·연락처를 한 앱에서 다루는 러스트 네이티브 메일 클라이언트입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "웹뷰 없이 러스트로 HTML 메일을 그려 스크립트를 실행하지 않고, 원격 이미지는 허용 전까지 막습니다. Gmail, Outlook, IMAP, JMAP, CalDAV 등을 지원합니다."
+                  ],
+                  [
+                    "주의",
+                    "메모리 사용량 비교는 프로젝트 자체 측정이고, 자체 렌더러가 실험 단계라 복잡한 메일은 깨질 수 있습니다. AGPL-3.0입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "jackwener/OpenCLI",
+                "rank": 12,
+                "language": "JavaScript",
+                "license": "Apache-2.0",
+                "stars": 32142,
+                "starsToday": 217,
+                "verdict": "experiment",
+                "def": "웹사이트를 CLI 명령으로 바꾸고, 로그인된 크롬을 AI 에이전트가 조작하게 하는 도구입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "사이트별 어댑터로 정해진 명령을 실행하거나, 어댑터 없이 페이지 이동·클릭·입력·추출을 하며 결과를 JSON으로 돌려줍니다."
+                  ],
+                  [
+                    "주의",
+                    "에이전트가 내 로그인 세션을 그대로 쓰므로 민감한 계정이 열린 브라우저에서는 범위를 좁혀 써야 합니다. 최근 명령 문법이 바뀌었습니다."
+                  ]
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "title": "GitHub Trending (daily)",
+              "url": "https://github.com/trending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "korea",
+      "kind": "korea",
+      "label": "국내",
+      "title": "LG엔솔 공장 7곳 재가동, LG CNS도 침입 징후",
+      "stories": [
+        {
+          "id": "korea-brief",
+          "kicker": "국내 브리핑",
+          "followUp": true,
+          "title": "LG엔솔 15곳 중 7곳 재가동, LG CNS 가상 데스크톱 차단",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "k": "LG엔솔 재가동",
+                  "text": "LG에너지솔루션이 6일 새벽 외부 사이버 공격을 감지하고 전 세계 생산을 멈춘 뒤, 7일 공시에서 15개 생산 시설 중 7곳이 다시 돌기 시작했다고 밝혔습니다. 나머지는 안전 점검을 거쳐 차례로 재가동하며, 공격 방식과 재무 영향은 아직 밝히지 않았습니다."
+                },
+                {
+                  "k": "LG CNS 차단",
+                  "text": "LG CNS는 6일 여러 LG 계열사에 운영해 주는 가상 데스크톱 환경에서 침입 징후를 발견해 해당 시스템과 직원 접속을 막고 KISA에 신고했습니다. 일부 시스템은 복구했고, 개인정보나 고객 정보 유출은 확인되지 않았다고 밝혔습니다."
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "title": "TechCrunch: LG's battery business resumes partial production after cyberattack",
+              "url": "https://techcrunch.com/2026/12/07/lgs-battery-business-resumes-partial-production-after-cyberattack/"
+            },
+            {
+              "title": "Euronews: LG Energy Solution resumes production at seven factories after cyberattack",
+              "url": "https://www.euronews.com/2026/12/07/lg-energy-solution-resumes-production-at-seven-factories-after-cyberattack"
+            },
+            {
+              "title": "블로터: LG에너지솔루션, 사이버 공격에 국내외 글로벌 공장 '올스톱'",
+              "url": "https://www.bloter.net/news/articleView.html?idxno=680594"
+            },
+            {
+              "title": "블로터: LG CNS, 클라우드PC 사이버 침해 의심 정황…일부 시스템 복구",
+              "url": "https://www.bloter.net/news/articleView.html?idxno=680603"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "kind": "reading",
+      "label": "읽을거리",
+      "title": "원격 제어 프로그램부터 저무는 타원곡선까지",
+      "stories": [
+        {
+          "id": "reads",
+          "kicker": "읽을거리",
+          "title": "원격 제어 프로그램부터 저무는 타원곡선까지",
+          "blocks": [
+            {
+              "type": "reads",
+              "items": [
+                {
+                  "title": "Critical Vulnerability Chain in TeamViewer Clients",
+                  "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+                  "via": "Hacker News",
+                  "why": "TeamViewer가 클라이언트의 치명적 취약점 연쇄에 대해 낸 보안 공지로, 쓰고 있다면 영향 버전부터 확인할 일입니다.",
+                  "hn": {
+                    "id": "50793983",
+                    "points": 491,
+                    "comments": 129
+                  }
+                },
+                {
+                  "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
+                  "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+                  "via": "Hacker News",
+                  "why": "리눅스 커널 4.11 이후 버전에서 일반 사용자가 TCP 포트를 가로챌 수 있다는 oss-security 메일링 리스트 공개 글입니다.",
+                  "hn": {
+                    "id": "50800677",
+                    "points": 68,
+                    "comments": 2
+                  }
+                },
+                {
+                  "title": "P-256, Workhorse Elliptic Curve, Dies at 29",
+                  "url": "https://www.int08h.com/post/p-256-obituary/",
+                  "via": "Hacker News",
+                  "why": "웹 인증서를 오래 떠받친 타원곡선 P-256을 부고 형식으로 돌아본 글로, 크롬의 퇴출 예고와 맞물립니다.",
+                  "hn": {
+                    "id": "50794739",
+                    "points": 240,
+                    "comments": 86
+                  }
+                },
+                {
+                  "title": "So all software is free as in money now?",
+                  "url": "https://matduggan.com/so-all-software-is-free-as-in-money-now/",
+                  "via": "Hacker News",
+                  "why": "모든 소프트웨어가 이제 사실상 공짜가 된 것인지 묻는 글로, 댓글 336개가 달렸습니다.",
+                  "hn": {
+                    "id": "50792816",
+                    "points": 401,
+                    "comments": 336
+                  }
+                },
+                {
+                  "title": "Little Snitch 7 is available",
+                  "url": "https://www.obdev.at/products/littlesnitch/index.html",
+                  "via": "Hacker News",
+                  "why": "macOS 네트워크 방화벽 Little Snitch의 새 판으로, 연결을 허용할지 판단을 돕는 기능이 추가됐다고 GeekNews가 정리했습니다.",
+                  "hn": {
+                    "id": "50797207",
+                    "points": 198,
+                    "comments": 111
+                  }
+                },
+                {
+                  "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+                  "url": "https://cohere.com/blog/transcribe-2",
+                  "via": "Hacker News",
+                  "why": "Cohere가 오픈 웨이트 음성 인식 모델을 새로 내고 더 작은 나노 판도 함께 공개했습니다.",
+                  "hn": {
+                    "id": "50799662",
+                    "points": 107,
+                    "comments": 34
+                  }
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "title": "Hacker News",
+              "url": "https://news.ycombinator.com/"
+            },
+            {
+              "title": "GeekNews: Little Snitch 7 출시",
+              "url": "https://news.hada.io/"
+            },
+            {
+              "title": "TechCrunch: Cohere updates its open source transcription model, launches a nano version",
+              "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "column",
+      "kind": "column",
+      "label": "칼럼",
+      "title": "숫자를 말하지 않는 발표",
+      "stories": [
+        {
+          "id": "column-body",
+          "kicker": "칼럼",
+          "title": "숫자를 말하지 않는 발표",
+          "blocks": [
+            {
+              "type": "p",
+              "dropcap": true,
+              "text": "오늘 큰 소식들은 모두 결론만 있고 숫자가 빠져 있습니다. 테슬라는 합병 논의가 가치 문제로 끝났다고 했지만 양측이 부른 값은 적지 않았습니다. 도어대시는 사고를 알렸지만 영향받은 사람 수를 밝히지 않았고, 2억 7천만이라는 숫자는 외부 유출 확인 서비스가 셌습니다. 엔비디아의 6년 전 인수 조건은 일부가 이제야 의회를 통해 알려졌습니다."
+            },
+            {
+              "type": "p",
+              "text": "발표하는 쪽이 숫자를 빼면 그 빈자리는 다른 누군가의 추정으로 채워집니다. 주가가 공시 몇 분 만에 움직이고, HIBP의 이메일 주소 수가 피해자 수처럼 인용되는 것이 그 예입니다. 추정이 틀렸을 때 바로잡을 수 있는 쪽은 원래 숫자를 가진 회사뿐입니다."
+            },
+            {
+              "type": "pull",
+              "text": "숫자가 빠진 발표는 끝난 발표가 아니라 다음 발표를 예고하는 발표입니다."
+            },
+            {
+              "type": "p",
+              "text": "그래서 오늘 기록하는 예측도 숫자가 언제 나오느냐에 맞췄습니다. 도어대시가 공식 영향 인원을 내놓는지, LG에너지솔루션이 나머지 공장을 언제 다 돌리는지, MiniMax가 미뤄 둔 가중치를 결국 공개하는지입니다. 밝혀 둘 점이 있습니다. 이 글을 쓴 Claude를 만든 앤트로픽은 MiniMax와 같은 이유로 암호 연구를 멈춘 회사이고, SpaceX가 합병한 xAI의 경쟁사입니다."
+            },
+            {
+              "type": "ledger"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    }
+  ]
+}
