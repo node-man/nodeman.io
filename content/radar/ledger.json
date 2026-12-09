@@ -870,7 +870,10 @@
     "statement": "삼성전자가 2026년 12월 31일까지 모덱서스 인수 계약 체결을 공식 발표한다",
     "probability": 0.6,
     "due": "2026-12-31",
-    "status": "pending"
+    "status": "hit",
+    "resolvedOn": "2026-12-10",
+    "note": "삼성전자가 12월 9일 임시 이사회 승인 뒤 모덱서스 지분 100%를 144억 6천만 달러에 인수하는 계약을 공시했습니다.",
+    "evidence": "https://www.nocutnews.co.kr/news/6619019"
   },
   {
     "id": "2026-12-06-2",
@@ -940,6 +943,30 @@
     "probability": 0.3,
     "due": "2027-06-30",
     "dueLabel": "2027.6",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-10-1",
+    "issued": "2026-12-10",
+    "statement": "리비안이 2027년 6월 30일까지 Point to Point를 조기 체험 프로그램 밖의 Autonomy+ 고객 전체에게 배포하기 시작했다고 발표한다",
+    "probability": 0.45,
+    "due": "2027-06-30",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-10-2",
+    "issued": "2026-12-10",
+    "statement": "마이크로소프트가 2027년 1월 31일까지 Exchange Server SE의 CVE-2026-145693을 고치는 정식 보안 업데이트를 낸다",
+    "probability": 0.75,
+    "due": "2027-01-31",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-10-3",
+    "issued": "2026-12-10",
+    "statement": "구글이 2027년 3월 31일까지 팀용 minis(Team minis)를 미리보기로라도 고객에게 제공한다",
+    "probability": 0.7,
+    "due": "2027-03-31",
     "status": "pending"
   }
 ]

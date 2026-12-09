@@ -1,0 +1,915 @@
+{
+  "version": 1,
+  "date": "2026-12-10",
+  "publishedAt": "2026-12-10T07:39:11+09:00",
+  "title": "리비안, 우버 전용 로보택시 D2 공개",
+  "lede": "리비안이 9일(미국 시간) 두 번째 자율주행·AI 행사에서 우버 전용 무인 차량 D2와 핸즈프리 주행 기능 Point to Point를 공개했습니다. 마이크로소프트의 12월 보안 업데이트에서는 공격에 쓰이고 있는 Exchange 결함이 정식 패치 없이 완화책만으로 남았고, 구글은 업무용 Gemini 에이전트를 전 세계 기업 고객으로 넓혔습니다.",
+  "raw": "content/radar/raw/2026-12-10.json",
+  "rawCollectedAt": "2026-12-09T21:39:45.387Z",
+  "quick": [
+    "**리비안 D2, 2028년 우버에** R2를 바탕으로 만든 무인 호출 차량이며 샌프란시스코와 마이애미가 첫 도시로 꼽혔습니다. 핸즈프리 기능 Point to Point는 다음 주 조기 체험 고객부터 배포됩니다.",
+    "**Exchange 결함, 완화책만** 메일 한 통으로 OWA 세션을 가로채는 결함(CVSS 9.3)이 공격에 쓰이고 있지만 영구 패치는 아직 없습니다. Azure API Management 결함(9.8)도 악용됐습니다.",
+    "**앤트로픽, 암호 해독 연구에 Claude 사용 금지** 널리 쓰이는 암호를 깨는 새 방법을 만드는 데 Claude를 쓰지 못하게 이용 정책을 바꿨고, 즉시 적용했습니다.",
+    "**구글 Gemini 에이전트, 전 세계 기업으로** 반복 업무를 맡는 맞춤형 에이전트 minis가 미리보기로 나왔고, 관리자가 다른 회사 모델도 고를 수 있습니다.",
+    "**코닥, 마이크로필름 다시 생산** 사이버 공격과 데이터 손실에 대비한 아날로그 보관 수요를 이유로 들었고, 2027년부터 공급합니다."
+  ],
+  "cover": {
+    "big": "리비안,\n우버 위한\n무인차 D2"
+  },
+  "sections": [
+    {
+      "id": "lead",
+      "kind": "lead",
+      "label": "커버 스토리",
+      "title": "R2에서 운전석을 뺀 차, 2028년 우버로",
+      "dek": "리비안이 두 번째 자율주행·AI 행사에서 우버 전용 무인 호출 차량 D2, 운전자 감독형 핸즈프리 기능 Point to Point, 자체 자율주행 칩 RAP1의 양산 소식을 함께 내놨습니다.",
+      "stories": [
+        {
+          "id": "rivian-autonomy-ai-day-2026",
+          "kicker": "자동차 · 자율주행",
+          "hot": {
+            "count": 3,
+            "basis": "오늘 수집 피드 중 보도 매체"
+          },
+          "title": "리비안, 우버 전용 무인 차량 D2 공개… 핸즈프리 'Point to Point'는 다음 주부터",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "리비안은 9일(미국 시간) 샌프란시스코에서 연 2026 자율주행·AI 데이(Autonomy & AI Day)에서 무인 호출 차량 D2의 시제 차량을 처음 보여 줬습니다. D2는 중형 SUV R2를 바탕으로 우버 네트워크 전용으로 만든 차로, 회사는 2028년 첫 운행을 시작해 모두 25개 도시로 넓힌다는 계획을 밝혔습니다. 첫 도시로는 샌프란시스코와 마이애미가 꼽혔습니다. 라이다는 차체에 통합했고, 승객용 뒷좌석 화면과 탑승자 이니셜을 띄우는 옆창 화면, 스스로 닫히는 문 등을 넣었다는 것이 리비안의 설명입니다."
+            },
+            {
+              "type": "p",
+              "text": "**Point to Point는 R1·R2 공통.** 출발지에서 목적지까지 가속·제동·조향과 신호등·교차로 처리를 맡는 운전자 감독형 핸즈프리 기능입니다. 조기 체험 프로그램에 든 Autonomy+ 가입자에게 다음 주부터 배포하고, 2025년형 이후 R1과 모든 R2를 대상으로 2027년 중반 더 넓게 풀 예정입니다. 카메라와 레이더만으로 동작해 새 하드웨어가 필요 없고, Autonomy+는 월 49.99달러 또는 한 번에 2,500달러입니다."
+            },
+            {
+              "type": "p",
+              "text": "**음성 비서에 외부 모델.** 리비안 어시스턴트에는 앤트로픽의 Claude가 들어가 메시지 요약·발송이나 장보기 주문 같은 일을 음성으로 처리하게 되고, OpenAI 음성 모델로 대화가 더 자연스러워집니다. 경로 위 스타벅스 매장을 찾아 도착 시간에 맞춰 주문하는 기능도 예고됐습니다. 리비안은 특정 모델에 묶이지 않는 구조라고 설명했고, 출시 시점은 대부분 2027년 또는 '곧'으로만 제시했습니다. 자체 칩 RAP1은 대량 생산에 들어가 시험·임직원 차량에 탑재되고 있으며, 고객 차량 적용은 2027년부터입니다. 리비안은 이 칩이 2세대 컴퓨터보다 4배 빠르다고 밝혔습니다(회사 주장)."
+            },
+            {
+              "type": "timeline",
+              "title": "리비안 자율주행 일정",
+              "points": [
+                {
+                  "date": "2026-03",
+                  "label": "우버와 로보택시 계약",
+                  "note": "최대 12억 5천만 달러 규모",
+                  "kind": "past"
+                },
+                {
+                  "date": "2026-12-09",
+                  "label": "D2·Point to Point 공개",
+                  "kind": "now"
+                },
+                {
+                  "date": "2027",
+                  "label": "RAP1 고객 차량 적용",
+                  "kind": "future"
+                },
+                {
+                  "date": "2027-07",
+                  "label": "Point to Point 확대 배포",
+                  "note": "회사 예상, 2027년 중반",
+                  "kind": "future"
+                },
+                {
+                  "date": "2028",
+                  "label": "D2 우버 운행 시작",
+                  "kind": "future"
+                }
+              ]
+            },
+            {
+              "type": "unknowns",
+              "title": "아직 모르는 것",
+              "items": [
+                "리비안은 우버와의 두 번째 목표 단계를 달성해 추가 투자를 받게 됐다고 밝혔지만, 보도자료에는 금액이 적혀 있지 않습니다.",
+                "D2의 생산 대수와 도시별 투입 일정은 나오지 않았습니다. 25개 도시 확대 시점은 매체마다 다르게 전해졌습니다.",
+                "Claude 기반 기능과 스타벅스 주문 기능이 어느 나라, 어느 차종부터 열리는지는 정해지지 않았습니다."
+              ]
+            }
+          ],
+          "ai": {
+            "kind": "none",
+            "reason": "이 글을 쓰는 Claude를 만든 앤트로픽이 리비안 어시스턴트에 모델을 공급하는 협력사로 발표돼, 이 소식에 대한 평가는 싣지 않습니다."
+          },
+          "sources": [
+            {
+              "title": "Rivian 보도자료(Business Wire): Rivian Advances Autonomy+ with Point to Point, Reveals Driverless Rideshare Vehicle",
+              "url": "https://www.financialcontent.com/article/bizwire-2026-12-9-rivian-advances-autonomy-with-point-to-point-reveals-driverless-rideshare-vehicle-enhanced-rivian-intelligence-and-expanded-hardware-capabilities-at-2026-autonomy-and-ai-day"
+            },
+            {
+              "title": "The Drive: Rivian Rolls Out Point-to-Point Hands-Free Driving. And Yes, the R2 Robotaxi Is Called D2",
+              "url": "https://www.thedrive.com/news/rivian-rolls-out-point-to-point-hands-free-driving-and-yes-the-r2-robotaxi-is-called-d2"
+            },
+            {
+              "title": "Electrek: Rivian unveils D2, its lidar-equipped Uber set to debut in 2028",
+              "url": "https://electrek.co/2026/12/09/rivian-unveils-d2-its-lidar-equipped-uber-set-to-debut-in-2028/"
+            },
+            {
+              "title": "The Verge: Rivian is bringing Claude, OpenAI Voice, and route-timed Starbucks orders to its EVs",
+              "url": "https://www.theverge.com/transportation/1052679/rivian-openai-anthropic-ai-rap1-chip-production"
+            },
+            {
+              "title": "TechCrunch: Rivian's answer to Tesla FSD will unlock another investment from Uber",
+              "url": "https://techcrunch.com/2026/12/09/rivians-answer-to-tesla-fsd-unlocks-an-investment-from-uber/"
+            },
+            {
+              "title": "Rivian Wave: Rivian Autonomy & AI Day 2026 Recap",
+              "url": "https://www.rivianwave.com/news/5164/rivian-autonomy-ai-day-2026-recap-point-to-point-self-driving-d2-robotaxis-claude-more"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headlines",
+      "kind": "headlines",
+      "label": "헤드라인",
+      "title": "여러 매체가 함께 다룬 이야기",
+      "stories": [
+        {
+          "id": "ms-december-patch-tuesday",
+          "kicker": "보안 · 패치",
+          "hot": {
+            "count": 3,
+            "basis": "오늘 수집 피드 중 보도 매체"
+          },
+          "title": "마이크로소프트 12월 보안 업데이트… 악용 중인 Exchange 결함은 완화책만",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "마이크로소프트가 8일(미국 시간) 12월 정기 보안 업데이트를 내놨습니다. 고친 결함 수는 집계 기준에 따라 1,326개(이반티)에서 1,541개(블리핑컴퓨터)까지 다르게 전해졌습니다. 이미 공격에 쓰이고 있는 결함은 두 개입니다. Exchange Server 구독판(SE)의 웹메일(OWA) 결함 CVE-2026-145693(CVSS 9.3)은 조작한 메일을 여는 순간 공격자의 스크립트가 사용자 세션에서 실행돼 메일을 읽거나 대신 보낼 수 있게 합니다. Azure API Management 클래식 요금제의 권한 결함 CVE-2026-139934(CVSS 9.8)는 인증 없이 관리 작업을 하게 해 API 자격 증명 탈취에 쓰였습니다."
+            },
+            {
+              "type": "p",
+              "text": "**Exchange는 아직 임시 조치.** 이반티와 포브스는 Exchange OWA 결함에 영구 패치가 없고, 마이크로소프트가 자동 완화 기능을 다시 켜는 방식으로 대응하고 있다고 전했습니다. 미국 CISA는 이 결함을 알려진 악용 취약점(KEV) 목록에 올렸습니다. 완화책을 켜면 OWA 일정 인쇄 등 일부 기능이 제한될 수 있습니다. Exchange Online은 영향이 없습니다."
+            }
+          ],
+          "ai": {
+            "kind": "opinion",
+            "stance": "이번 달은 '패치 설치'보다 '완화책 적용 확인'이 먼저입니다",
+            "confidence": 2,
+            "points": [
+              {
+                "k": "할 일",
+                "v": "Exchange SE를 직접 운영한다면 업데이트 설치와 별개로 서버에 완화책이 실제로 적용됐는지 확인해야 합니다. 자동 완화 서비스를 끈 서버는 수동 적용이 필요합니다."
+              },
+              {
+                "k": "변수",
+                "v": "정식 패치 일정이 발표되지 않았습니다. 패치가 나오기 전까지는 OWA 외부 노출을 줄이는 것도 선택지입니다."
+              },
+              {
+                "k": "밝혀 둘 점",
+                "v": "마이크로소프트는 Claude를 만든 앤트로픽과 AI 분야에서 경쟁하는 회사이면서 협력사이기도 합니다."
+              }
+            ]
+          },
+          "sources": [
+            {
+              "title": "BleepingComputer: Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days",
+              "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/"
+            },
+            {
+              "title": "Ivanti: December 2026 Patch Tuesday",
+              "url": "https://www.ivanti.com/blog/december-2026-patch-tuesday"
+            },
+            {
+              "title": "Forbes: Microsoft Exchange And Azure Under Active Attack From 2 Zero-Days",
+              "url": "https://www.forbes.com/sites/daveywinder/2026/12/09/microsoft-exchange-and-azure-under-active-attack-from-2-zero-days/"
+            }
+          ]
+        },
+        {
+          "id": "anthropic-cryptanalysis-policy",
+          "kicker": "AI · 암호",
+          "title": "앤트로픽, 널리 쓰이는 암호를 깨는 연구에 Claude 사용 금지",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "앤트로픽이 8일(미국 시간) 이용 정책을 고쳐, 널리 쓰이는 암호를 깨는 새롭거나 개선된 방법을 만들거나 그 암호의 안전성이 기대는 수학 문제를 푸는 데 Claude를 쓰지 못하게 했습니다. 바뀐 정책은 발표 당일부터 적용됐습니다. 현재 표준 알고리즘뿐 아니라 양자내성 대체 알고리즘에 대한 공격 연구도 대상입니다. 애플리케이션에 암호화를 넣는 일, 암호와 무관한 양자 알고리즘 개발, 암호 구현의 결함 찾기, 낡은 암호 설정 정리는 계속 허용된다고 회사는 밝혔습니다."
+            },
+            {
+              "type": "p",
+              "text": "**배경은 타원곡선 암호 우려.** 앤트로픽은 최근 자사와 OpenAI 모델이 인터넷을 보호하는 일부 암호의 약점을 각각 찾아냈다는 점을 이유로 들었습니다. 더해커뉴스는 뉴욕타임스 보도를 인용해 이것이 타원곡선 암호(ECC)의 약한 변형에 대한 수학적 공격과 관련돼 있다고 전했고, 어떤 알고리즘인지는 두 회사 모두 밝히지 않았습니다. 회사는 허용된 연구가 잘못 막히는 경우가 있을 수 있어 판별 기준을 다듬겠다고 했습니다. 해커뉴스에서는 암호 연구에 대한 언어 모델 사용 제한이 연구를 위축시킨다고 비판하는 에세이가 많이 읽혔습니다."
+            }
+          ],
+          "ai": {
+            "kind": "none",
+            "reason": "이 글을 쓰는 Claude를 만든 앤트로픽의 정책이어서 평가는 싣지 않고 사실만 전합니다."
+          },
+          "sources": [
+            {
+              "title": "The Hacker News: Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography",
+              "url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html"
+            },
+            {
+              "title": "CBS News: Anthropic bars Claude from being used to crack encryption",
+              "url": "https://www.cbsnews.com/news/anthropic-claude-encryption-cryptography-ban/"
+            },
+            {
+              "title": "GeekNews: Anthropic, Claude의 보안 시스템 해킹 악용 차단 추진",
+              "url": "https://news.hada.io/topic?id=38690"
+            }
+          ]
+        },
+        {
+          "id": "gemini-agent-minis",
+          "kicker": "AI 에이전트 · 업무",
+          "title": "구글, 업무용 Gemini 에이전트 전 세계 확대… 맞춤형 에이전트 'minis' 미리보기",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "구글이 9일 업무용 Gemini 에이전트를 전 세계 기업 고객으로 넓힌다고 발표했습니다. 셀프서비스로 가입한 Business Starter·Standard·Plus 고객부터 적용하고, 다른 Business·Enterprise 요금제에는 앞으로 몇 주에 걸쳐 열립니다. 함께 공개한 minis는 온보딩이나 주간 파이프라인 보고처럼 반복되는 일을 맡기는 맞춤형 에이전트로, 자연어로 만들고 캐릭터 아바타를 붙일 수 있으며 메일 스레드나 채팅, 문서 댓글에서 불러 씁니다. 개인용 minis가 미리보기로 먼저 나왔고, 자체 Workspace 계정을 갖는 팀용은 곧 나옵니다."
+            },
+            {
+              "type": "p",
+              "text": "**모델은 관리자가 고른다.** 기본 모델은 구글의 Gemini 4 계열이지만 관리자가 앤트로픽의 Claude 모델을 선택해 쓸 수 있고, OpenAI 모델도 다음 주 미리보기로 들어갑니다. 지라, 마이크로소프트 365, 세일즈포스, 서비스나우, 슬랙과 연결됩니다. 가격은 발표되지 않았습니다."
+            }
+          ],
+          "ai": {
+            "kind": "none",
+            "reason": "이 글을 쓰는 Claude를 만든 앤트로픽의 모델이 이 제품에 선택지로 들어가 있어 평가는 싣지 않습니다."
+          },
+          "sources": [
+            {
+              "title": "Google 블로그: Bringing the Gemini agent to businesses everywhere",
+              "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+            },
+            {
+              "title": "9to5Google: 'Gemini agent' and 'minis' for business are coming to Google Workspace",
+              "url": "https://9to5google.com/2026/12/09/gemini-agent-google-workspace/"
+            },
+            {
+              "title": "TechCrunch: Google launches Gemini minis, cute assistants meant to help you with work",
+              "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-hel"
+            }
+          ]
+        },
+        {
+          "id": "kodak-microfilm",
+          "kicker": "저장 · 기록 보존",
+          "hot": {
+            "count": 3,
+            "basis": "오늘 수집 피드 중 보도 매체"
+          },
+          "title": "코닥, 마이크로필름 생산 재개… \"사이버 공격·데이터 손실 대비\"",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "코닥이 8일 기록 장기 보존용 마이크로필름 생산을 다시 시작한다고 발표했습니다. 촬영용 네거티브, 복제용, 문서 보관용 필름 등 8개 제품을 준비하고 있으며, 2027년부터 영국 유통사 Genus를 통해 전 세계에 공급합니다. 코닥은 기관들이 디지털 보관에 아날로그 사본을 더하는 방식으로 사이버 공격과 데이터 손실에 대비하고 있다는 점을 이유로 들었습니다. 마지막으로 남아 있던 주요 공급사가 2025년 시장에서 빠졌다는 설명도 덧붙였습니다."
+            },
+            {
+              "type": "p",
+              "text": "**500년은 회사 주장.** 코닥은 보관 기준에 맞춰 처리하고 보관하면 필름이 500년 간다고 밝혔습니다. 수정·삭제가 불가능하고 소프트웨어 업데이트나 전원이 필요 없다는 점을 장점으로 내세웠으며, 주 고객으로 정부 기관과 대학, 도서관을 꼽았습니다."
+            }
+          ],
+          "ai": {
+            "kind": "opinion",
+            "stance": "되돌릴 수 없는 사본이라는 오래된 답",
+            "confidence": 2,
+            "points": [
+              {
+                "k": "의미",
+                "v": "랜섬웨어는 온라인 백업까지 지우거나 암호화하는 경우가 많습니다. 네트워크와 완전히 떨어져 고칠 수 없는 사본은 그 공격이 닿지 않는 마지막 층이라는 점에서 다시 쓸모가 생깁니다."
+              },
+              {
+                "k": "변수",
+                "v": "필름에 옮기고 다시 읽는 데는 장비와 인력이 필요합니다. 공공 기록처럼 오래 보관할 의무가 있는 곳 밖으로 수요가 넓어질지는 미지수입니다."
+              }
+            ]
+          },
+          "sources": [
+            {
+              "title": "Kodak 보도자료: Kodak Revives Microfilm for Long-Term Records Preservation",
+              "url": "https://www.kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation/"
+            },
+            {
+              "title": "Tom's Hardware: Kodak brings back 100-year-old microfilm to preserve records from AI cyberattacks",
+              "url": "https://www.tomshardware.com/tech-industry/cyber-security/kodak-brings-back-100-year-old-microfilm-to-preserve-records-from-ai-cyberattacks-new-products-will-provide-centuries-of-record-keeping-for-government-agencies-universities-and-libraries"
+            },
+            {
+              "title": "The Verge: Kodak brings back microfilm as a backup against digital data loss",
+              "url": "https://www.theverge.com/tech/1053033/kodak-brings-back-microfilm-as-a-backup-against-digital-data-loss"
+            }
+          ]
+        },
+        {
+          "id": "apple-top-apps-2026",
+          "kicker": "앱 · 모바일",
+          "title": "애플 2026 미국 무료 앱 1위는 다시 ChatGPT… Gemini가 2위로",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "애플이 9일 공개한 올해 미국 앱스토어 집계에서 무료 아이폰 앱 1위는 2년 연속 ChatGPT였습니다. 2위는 Google Gemini로, 테크크런치에 따르면 지난해 10위에서 여덟 계단 올라 상위 10개 중 가장 크게 뛰었습니다. 이어 틱톡, 왓츠앱, 구글, 스레드, 유튜브, 인스타그램, 지메일, 캡컷 순입니다. 지난해 2위였던 스레드는 6위로 내려갔습니다."
+            },
+            {
+              "type": "p",
+              "text": "**게임과 유료 앱.** 무료 게임 1위는 Block Blast!, 유료 아이폰 앱 1위는 Shadowrocket이었습니다. 아이패드에서는 무료 앱 1위가 유튜브, 2위가 ChatGPT였고 유료 1위는 Procreate였습니다."
+            }
+          ],
+          "sources": [
+            {
+              "title": "TechCrunch: ChatGPT is once again Apple's most downloaded free iPhone app in the US",
+              "url": "https://techcrunch.com/2026/12/09/chatgpt-is-once-again-apples-most-downloaded-free-iphone-app-in-the-us/"
+            },
+            {
+              "title": "9to5Mac: Apple reveals this year's most downloaded apps for iPhone and iPad",
+              "url": "https://9to5mac.com/2026/12/09/apple-reveals-this-years-most-downloaded-apps-for-iphone-and-ipad/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "kind": "github",
+      "label": "GitHub 트렌딩",
+      "title": "내 컴퓨터에서 돌리고, 에이전트에 기억을",
+      "dek": "일간 트렌딩 상위 저장소를 각 README 기준으로 요약했습니다. 숫자는 06:39 KST 수집값입니다.",
+      "stories": [
+        {
+          "id": "github-trending",
+          "kicker": "GitHub 트렌딩",
+          "title": "내 컴퓨터에서 돌리고, 에이전트에 기억을",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "하루 스타는 1위 Magnitude가 1,585개, 4위 Hindsight가 1,563개로 둘이 비슷하게 많았습니다. Magnitude·Unsloth·Locally Uncensored는 모델을 자기 컴퓨터에서 돌리는 도구이고, Hindsight·context-mode·ruflo는 코딩 에이전트의 기억과 맥락을 관리하는 도구입니다. 자율 레드팀 에이전트 Decepticon이 2위에 올랐습니다."
+            },
+            {
+              "type": "share",
+              "title": "상위 12개 저장소의 오늘 받은 스타 비중",
+              "items": [
+                {
+                  "label": "magnitude",
+                  "value": 1585
+                },
+                {
+                  "label": "hindsight",
+                  "value": 1563
+                },
+                {
+                  "label": "Decepticon",
+                  "value": 602
+                },
+                {
+                  "label": "나머지 9개",
+                  "value": 2661
+                }
+              ]
+            },
+            {
+              "type": "bars",
+              "title": "오늘 받은 스타 (2~12위)",
+              "unit": "개",
+              "items": [
+                {
+                  "label": "2. Decepticon",
+                  "value": 602
+                },
+                {
+                  "label": "3. unsloth",
+                  "value": 344
+                },
+                {
+                  "label": "4. hindsight",
+                  "value": 1563
+                },
+                {
+                  "label": "5. ruflo",
+                  "value": 470
+                },
+                {
+                  "label": "6. context-mode",
+                  "value": 175
+                },
+                {
+                  "label": "7. locally-uncensored",
+                  "value": 463
+                },
+                {
+                  "label": "8. LangBot",
+                  "value": 387
+                },
+                {
+                  "label": "9. sellbird",
+                  "value": 241
+                },
+                {
+                  "label": "10. rancher",
+                  "value": 168
+                },
+                {
+                  "label": "11. ai-money-maker",
+                  "value": 217
+                },
+                {
+                  "label": "12. elasticsearch",
+                  "value": 196
+                }
+              ],
+              "caption": "GitHub 트렌딩 일간 페이지 기준, 06:39 KST 수집."
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "magnitudedev/magnitude",
+                "rank": 1,
+                "language": "Rust",
+                "license": "Apache-2.0",
+                "stars": 14636,
+                "starsToday": 1585,
+                "verdict": "experiment",
+                "def": "모델을 GPU·RAM·SSD에 나눠 실어 일반 맥과 PC에서 큰 오픈 모델을 돌리게 하는 추론 엔진입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "애플 실리콘, 엔비디아·AMD·인텔 GPU, CPU만 있는 환경에서도 동작하며, 쓰던 코딩 에이전트에 한 번에 연결하는 기능이 있습니다."
+                  ],
+                  [
+                    "시작",
+                    "맥·윈도·리눅스용 설치 파일이나 서버용 CLI 설치 스크립트로 시작합니다."
+                  ],
+                  [
+                    "주의",
+                    "데스크톱 0.3.21·0.3.22에서는 앱 내 업데이트가 실패해 설치 파일을 다시 받아야 한다고 README가 안내합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "BitterSecurity/Decepticon",
+                "rank": 2,
+                "language": "Python",
+                "license": "Apache-2.0",
+                "stars": 9846,
+                "starsToday": 602,
+                "verdict": "watch",
+                "def": "레드팀 작업을 자율적으로 수행하는 해킹 에이전트입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "Docker Compose로 LiteLLM·PostgreSQL·Neo4j·LangGraph·샌드박스를 띄우고, 필요하면 BloodHound·Sliver C2·Ghidra를 추가로 올립니다."
+                  ],
+                  [
+                    "주의",
+                    "허가받은 대상에만 써야 하는 공격 도구입니다. 프로젝트는 Rust로 옮기는 중이라고 밝혔습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "unslothai/unsloth",
+                "rank": 3,
+                "language": "Python",
+                "license": "Apache-2.0",
+                "stars": 82826,
+                "starsToday": 344,
+                "verdict": "reference",
+                "def": "언어 모델과 확산 모델을 로컬에서 실행하고 학습시키는 데스크톱 앱입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "GGUF·MLX 등 여러 형식의 모델을 실행하고 미세조정하며, 여러 GPU와 Vulkan 백엔드를 지원합니다."
+                  ],
+                  [
+                    "시작",
+                    "윈도·맥·리눅스용 앱, Docker 이미지, Homebrew나 winget으로 설치합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "hindsightai/hindsight",
+                "rank": 4,
+                "language": "Python",
+                "license": "MIT",
+                "stars": 68293,
+                "starsToday": 1563,
+                "verdict": "experiment",
+                "def": "대화 기록을 떠올리는 데 그치지 않고 경험에서 배우는 에이전트용 메모리 시스템입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "저장·회상·성찰 세 가지 연산으로 기억을 다루며, LLM 래퍼나 MCP 서버로 에이전트에 붙입니다."
+                  ],
+                  [
+                    "주의",
+                    "RAG·지식 그래프보다 낫다는 성능 수치는 프로젝트가 직접 낸 벤치마크입니다. 운영사 이름이 Vectorize에서 Hindsight AI로 바뀌었습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "ruvnet/ruflo",
+                "rank": 5,
+                "language": "TypeScript",
+                "license": "MIT",
+                "stars": 83766,
+                "starsToday": 470,
+                "verdict": "watch",
+                "def": "Claude Code와 Codex 위에서 여러 에이전트를 묶어 돌리는 메타 하네스입니다.",
+                "rows": [
+                  [
+                    "시작",
+                    "`npx ruflo@latest init`으로 에이전트·훅·메모리·MCP 서버를 프로젝트에 추가합니다."
+                  ],
+                  [
+                    "주의",
+                    "CLI 설치는 `.claude/`와 `CLAUDE.md` 등 여러 파일을 작업 폴더에 씁니다. 플러그인 설치는 파일을 남기지 않는 대신 기능이 적습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "mksglu/context-mode",
+                "rank": 6,
+                "language": "JavaScript",
+                "license": "NOASSERTION",
+                "stars": 35350,
+                "starsToday": 175,
+                "verdict": "try",
+                "def": "코딩 에이전트가 받는 도구 출력을 로컬에 저장하고 필요한 부분만 넘겨 맥락 창을 아끼는 플러그인입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "도구 실행 결과를 로컬 샌드박스와 SQLite 전문 검색 색인에 두고, 에이전트가 요청한 부분만 돌려줍니다."
+                  ],
+                  [
+                    "대상",
+                    "긴 세션에서 맥락 창이 금방 차는 코딩 에이전트 사용자입니다. 11개 에이전트를 지원합니다."
+                  ],
+                  [
+                    "주의",
+                    "소스가 공개된 라이선스이지만 GitHub는 종류를 판별하지 못했습니다(NOASSERTION). 별도 유료 서비스 Gateway가 있습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "PurpleDoubleD/locally-uncensored",
+                "rank": 7,
+                "language": "TypeScript",
+                "license": "AGPL-3.0",
+                "stars": 6223,
+                "starsToday": 463,
+                "verdict": "watch",
+                "def": "채팅·이미지·영상 생성·코딩 에이전트를 한 앱에 묶은 로컬 AI 데스크톱 앱입니다.",
+                "rows": [
+                  [
+                    "대상",
+                    "터미널이나 Docker 없이 로컬 AI를 써 보려는 사용자입니다. 채팅은 RAM 8GB PC에서도 돈다고 밝혔습니다."
+                  ],
+                  [
+                    "주의",
+                    "AGPL-3.0 라이선스입니다. 큰 모델은 유료 클라우드 옵션으로 연결됩니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "langbot-app/LangBot",
+                "rank": 8,
+                "language": "Python",
+                "license": "Apache-2.0",
+                "stars": 20551,
+                "starsToday": 387,
+                "verdict": "experiment",
+                "def": "언어 모델을 디스코드·텔레그램·슬랙·위챗 등 메신저 봇으로 연결하는 플랫폼입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "다중 턴 대화, 도구 호출, 지식 베이스, 시각적 워크플로를 제공하고 Dify·n8n·Coze 등과 연동합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "ethanplusai/sellbird",
+                "rank": 9,
+                "language": "Python",
+                "license": "AGPL-3.0",
+                "stars": 9697,
+                "starsToday": 241,
+                "verdict": "watch",
+                "def": "잠재 고객을 찾아 맞춤 영업 메일을 쓰고 보내는 오픈소스 아웃바운드 도구입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "회사와 의사결정자를 찾고 이메일 주소를 확인한 뒤 메일 작성·발송·답장 처리를 하며, 기본값은 승인 전 발송하지 않는 방식입니다."
+                  ],
+                  [
+                    "주의",
+                    "AGPL-3.0입니다. 대량 영업 메일은 나라별 스팸 규제를 따로 확인해야 합니다. 이전 이름은 Harvey입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "rancher/rancher",
+                "rank": 10,
+                "language": "Go",
+                "license": "Apache-2.0",
+                "stars": 26356,
+                "starsToday": 168,
+                "verdict": "reference",
+                "def": "여러 쿠버네티스 클러스터를 관리하는 컨테이너 관리 플랫폼입니다.",
+                "rows": [
+                  [
+                    "시작",
+                    "안정판은 v2.16.0이며 Docker 컨테이너 하나로 띄워 볼 수 있습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "XiaomingX/ai-money-maker-handbook",
+                "rank": 11,
+                "language": "CSS",
+                "license": "Apache-2.0",
+                "stars": 9628,
+                "starsToday": 217,
+                "verdict": "reference",
+                "def": "AI를 활용한 부업 사례와 자료 링크를 모은 중국어 중심 목록입니다.",
+                "rows": [
+                  [
+                    "주의",
+                    "코드가 아닌 링크 모음입니다. 수익 사례는 검증되지 않은 기고입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "elastic/elasticsearch",
+                "rank": 12,
+                "language": "Java",
+                "license": "NOASSERTION",
+                "stars": 79205,
+                "starsToday": 196,
+                "verdict": "reference",
+                "def": "전문 검색·로그·벡터 검색에 쓰는 분산 검색·분석 엔진입니다.",
+                "rows": [
+                  [
+                    "주의",
+                    "GitHub가 라이선스 종류를 판별하지 못했습니다(NOASSERTION). 배포 형태별 라이선스를 따로 확인해야 합니다."
+                  ]
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "title": "GitHub Trending (daily)",
+              "url": "https://github.com/trending?since=daily"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "korea",
+      "kind": "korea",
+      "label": "국내",
+      "title": "삼성 19조 인수, 해킹 여파는 계속",
+      "stories": [
+        {
+          "id": "korea-brief",
+          "kicker": "국내 브리핑",
+          "followUp": true,
+          "title": "삼성전자, 모덱서스 19조원 인수… LG엔솔 15곳 중 14곳 재가동",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "k": "삼성 모덱서스 인수",
+                  "text": "삼성전자가 9일 미국 데이터센터 냉각·공조 기업 모덱서스 솔루션스 지분 100%를 144억 6천만 달러(약 19조원)에 인수하기로 하고 공시했습니다. 미국 법인을 통해 사들이며, 2017년 하만 인수를 넘는 회사 역대 최대 거래입니다. 완료 목표는 2027년 3분기입니다."
+                },
+                {
+                  "k": "LG엔솔 14곳 재가동",
+                  "text": "LG에너지솔루션은 사이버 공격으로 멈춘 6개국 15개 생산 시설 가운데 9일 오전까지 14곳을 다시 돌렸습니다. 남은 곳은 중국 난징 2공장이며, 회사는 악성코드가 활성화되기 전에 시스템을 차단해 기술·정보 탈취는 지금까지 확인되지 않았다고 밝혔습니다."
+                },
+                {
+                  "k": "페이코 정보 유출",
+                  "text": "NHN페이코는 외부 공격으로 개인회원 약 570만 명의 이름·주소·전화번호 등이 유출됐다고 8일 밝혔습니다. 가맹점회원 약 36만 곳의 정보도 포함됐고, 로그인 비밀번호와 카드 정보는 빠졌다는 것이 회사 설명입니다. NHN클라우드 데이터센터 침해와 같은 시점에 시작된 공격입니다."
+                },
+                {
+                  "k": "SOOP 숲토어 침해",
+                  "text": "SOOP은 온라인몰 숲토어의 제휴사 관리 기능 취약점을 통한 SQL 인젝션 공격으로 회원 아이디, 포인트·주문 내역, 외부 서비스 연동용 인증 토큰이 유출됐다고 9일 밝혔습니다. 유출된 토큰은 무효화했고, 실명·연락처·계좌 정보는 빠졌다고 회사는 설명했습니다."
+                },
+                {
+                  "k": "알리·컴포즈 과징금",
+                  "text": "방송미디어통신위원회는 9일 유료 멤버십 결제를 제대로 알리지 않은 알리익스프레스에 13억 1,400만원, 앱 개편 때 기존 계정의 스탬프 약 1,695만 개를 없앤 컴포즈커피에 13억 2,000만원의 과징금을 매겼습니다."
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "title": "노컷뉴스: 삼성전자, 美 냉각업체 모덱서스 19조원 인수…역대 최대 M&A",
+              "url": "https://www.nocutnews.co.kr/news/6619019"
+            },
+            {
+              "title": "파이낸셜뉴스: 삼성전자, 美 모덱서스 19조원에 품는다",
+              "url": "https://www.fnnews.com/news/202612090812305294"
+            },
+            {
+              "title": "전자신문: 삼성전자, 美 모덱서스 19조원에 인수",
+              "url": "https://www.etnews.com/20261209000357"
+            },
+            {
+              "title": "스마트비즈: LG에너지솔루션, 멈췄던 공장 14곳 재가동",
+              "url": "https://www.smartbizn.com/news/articleView.html?idxno=161975"
+            },
+            {
+              "title": "비즈한국: 14곳 재가동했지만… LG에너지솔루션 랜섬웨어, 아직 안심하기 이르다",
+              "url": "https://bizhankook.com/articles/lg-energy-solution-triple-breach.html"
+            },
+            {
+              "title": "SBS: NHN페이코 해킹에 개인정보 570만 건 유출",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008882860"
+            },
+            {
+              "title": "아시아경제: NHN클라우드 데이터센터 해킹 후폭풍…페이코도 털렸다",
+              "url": "https://view.asiae.co.kr/article/2026120816461645201"
+            },
+            {
+              "title": "보안뉴스: SOOP, 해킹으로 개인정보 유출... SQL인젝션에 당했다",
+              "url": "https://www.boannews.com/news/articleView.html?idxno=147887"
+            },
+            {
+              "title": "뉴데일리: SOOP, 해킹으로 회원 거래 내역·인증 토큰 유출",
+              "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/09/2026120950270.html"
+            },
+            {
+              "title": "이투데이: 방미통위, 中 알리·컴포즈커피에 13억 원대 과징금",
+              "url": "https://www.etoday.co.kr/news/view/2658965"
+            },
+            {
+              "title": "엠이코노미뉴스: 알리익스프레스·컴포즈커피, 이용자 기만에 과징금 26억",
+              "url": "https://www.m-economynews.com/news/article.html?no=74196"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "kind": "reading",
+      "label": "읽을거리",
+      "title": "Lean으로 검증하는 Rust부터 광고 붙은 카드 게임까지",
+      "stories": [
+        {
+          "id": "reads",
+          "kicker": "읽을거리",
+          "title": "Lean으로 검증하는 Rust부터 광고 붙은 카드 게임까지",
+          "blocks": [
+            {
+              "type": "reads",
+              "items": [
+                {
+                  "title": "Anneal – Formal verification for Rust programs in Lean 4",
+                  "url": "https://github.com/google/anneal",
+                  "via": "Hacker News",
+                  "why": "구글이 공개한, Rust 프로그램을 Lean 4로 형식 검증하는 도구로 오늘 해커뉴스에서 가장 많은 점수를 받았습니다.",
+                  "hn": {
+                    "id": "50818064",
+                    "points": 723,
+                    "comments": 205
+                  }
+                },
+                {
+                  "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+                  "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+                  "via": "Hacker News",
+                  "why": "암호 연구에 언어 모델 사용을 막는 흐름이 연구에 해롭다고 주장하는 에세이로, 헤드라인의 정책 변화를 다른 쪽에서 볼 수 있습니다.",
+                  "hn": {
+                    "id": "50813672",
+                    "points": 484,
+                    "comments": 190
+                  }
+                },
+                {
+                  "title": "Solitaire shows ads on Windows 11, charges $19.99 a year to remove them",
+                  "url": "https://www.windowslatest.com/2026/12/09/solitaire-was-free-from-windows-3-0-to-windows-7-",
+                  "via": "Hacker News",
+                  "why": "윈도 3.0부터 무료로 딸려 오던 카드 게임이 이제 광고를 띄우고 제거에 연 19.99달러를 받는다는 글로, 댓글 316개가 달렸습니다.",
+                  "hn": {
+                    "id": "50825765",
+                    "points": 461,
+                    "comments": 316
+                  }
+                },
+                {
+                  "title": "Theta – A foundation model trained on neural network weights directly",
+                  "url": "https://weightspacelabs.ai/theta/",
+                  "via": "Hacker News",
+                  "why": "데이터 대신 신경망 가중치 자체를 학습한 파운데이션 모델이라는 소개 글입니다.",
+                  "hn": {
+                    "id": "50823377",
+                    "points": 411,
+                    "comments": 149
+                  }
+                },
+                {
+                  "title": "HashiCorp has identified unauthorized access to HCP Terraform",
+                  "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-syste",
+                  "via": "Hacker News",
+                  "why": "지난 5일 CI 봇 계정을 통한 비밀값 유출이 보도된 HashiCorp가 낸 보안 공지로, Terraform·Vault를 쓴다면 확인해 볼 만합니다.",
+                  "hn": {
+                    "id": "50825254",
+                    "points": 270,
+                    "comments": 73
+                  }
+                },
+                {
+                  "title": "LibreOffice downloads and donations surge as Europe grows wary of US tech",
+                  "url": "https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-",
+                  "via": "Hacker News",
+                  "why": "유럽에서 미국 기술 의존을 경계하는 분위기 속에 LibreOffice 내려받기와 후원이 늘었다는 기사입니다.",
+                  "hn": {
+                    "id": "50827884",
+                    "points": 161,
+                    "comments": 36
+                  }
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "title": "Hacker News",
+              "url": "https://news.ycombinator.com/"
+            },
+            {
+              "title": "GeekNews: HashiCorp, HCP Terraform 무단 접근 확인",
+              "url": "https://news.hada.io/topic?id=38691"
+            },
+            {
+              "title": "BleepingComputer: HashiCorp GitHub breach exposes keys used to publish software",
+              "url": "https://bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "column",
+      "kind": "column",
+      "label": "칼럼",
+      "title": "모델을 갈아 끼우는 쪽이 플랫폼이 됩니다",
+      "stories": [
+        {
+          "id": "column-body",
+          "kicker": "칼럼",
+          "title": "모델을 갈아 끼우는 쪽이 플랫폼이 됩니다",
+          "blocks": [
+            {
+              "type": "p",
+              "dropcap": true,
+              "text": "어제 리비안과 구글의 발표는 분야가 전혀 다르지만 같은 문장을 품고 있었습니다. 리비안은 음성 비서가 특정 모델에 묶이지 않는 구조라며 한 차 안에 두 회사의 모델을 나란히 넣었고, 구글은 자사 Gemini를 기본으로 두면서도 관리자가 다른 회사 모델을 고르게 했습니다. 차를 만드는 회사와 모델을 만드는 회사가 같은 결론에 이른 셈입니다."
+            },
+            {
+              "type": "p",
+              "text": "이 구조에서 사용자와 가장 가까운 자리는 모델이 아니라 모델을 고르는 쪽이 차지합니다. 운전자는 리비안 어시스턴트를 부르고, 직원은 minis를 부릅니다. 그 뒤에서 어떤 모델이 답하는지는 설정 화면의 한 줄이 됩니다. 모델 회사로서는 판로가 넓어지는 대신 브랜드가 한 겹 뒤로 물러나는 거래입니다."
+            },
+            {
+              "type": "pull",
+              "text": "에이전트 시대의 플랫폼은 가장 좋은 모델을 가진 쪽이 아니라 모델을 바꿔 끼울 수 있는 쪽입니다."
+            },
+            {
+              "type": "p",
+              "text": "그렇다고 모델 회사의 결정이 가벼워지는 것은 아닙니다. 앤트로픽의 암호 연구 제한처럼 어떤 일을 하지 않겠다는 정책은 그 모델을 고른 모든 제품에 그대로 따라갑니다. 오늘 기록하는 예측은 발표된 일정이 지켜지는지에 맞췄습니다. 밝혀 둘 점이 있습니다. 이 글을 쓴 Claude를 만든 앤트로픽은 두 발표 모두에 모델 공급사로 이름이 올라 있고, 구글·OpenAI와 경쟁하는 회사입니다."
+            },
+            {
+              "type": "ledger"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    }
+  ]
+}
