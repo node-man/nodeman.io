@@ -968,5 +968,32 @@
     "probability": 0.7,
     "due": "2027-03-31",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-11-1",
+    "issued": "2026-12-11",
+    "statement": "메타가 2027년 3월 31일까지 한국에서 뮤즈 유료 구독 상품의 원화 가격을 공식 발표한다",
+    "probability": 0.4,
+    "due": "2027-03-31",
+    "dueLabel": "2027.3",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-11-2",
+    "issued": "2026-12-11",
+    "statement": "애플이 2027년 6월 30일까지 남아프리카공화국 밖 한 나라 이상에서 아이폰 Managed Financing을 시작한다",
+    "probability": 0.55,
+    "due": "2027-06-30",
+    "dueLabel": "2027.6",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-11-3",
+    "issued": "2026-12-11",
+    "statement": "과학기술정보통신부가 2027년 2월 28일까지 LG 3사 침해사고 민관합동조사 결과를 발표한다",
+    "probability": 0.35,
+    "due": "2027-02-28",
+    "dueLabel": "2027.2",
+    "status": "pending"
   }
 ]
