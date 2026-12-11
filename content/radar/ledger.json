@@ -995,5 +995,31 @@
     "due": "2027-02-28",
     "dueLabel": "2027.2",
     "status": "pending"
+  },
+  {
+    "id": "2026-12-12-1",
+    "issued": "2026-12-12",
+    "statement": "네이버가 2026년 12월 31일까지 AI 에이전트 버드를 일반 이용자가 내려받을 수 있는 앱으로 출시한다",
+    "probability": 0.75,
+    "due": "2026-12-31",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-12-2",
+    "issued": "2026-12-12",
+    "statement": "OpenAI가 2027년 2월 28일까지 GPT-6.3 Astra보다 높은 번호의 Astra 모델(예: GPT-6.4 Astra)을 공개한다",
+    "probability": 0.4,
+    "due": "2027-02-28",
+    "dueLabel": "2027.2",
+    "status": "pending"
+  },
+  {
+    "id": "2026-12-12-3",
+    "issued": "2026-12-12",
+    "statement": "인스팅트가 2027년 3월 31일까지 iOS 앱을 얼리 액세스 없이 누구나 내려받을 수 있게 정식 출시한다",
+    "probability": 0.6,
+    "due": "2027-03-31",
+    "dueLabel": "2027.3",
+    "status": "pending"
   }
 ]

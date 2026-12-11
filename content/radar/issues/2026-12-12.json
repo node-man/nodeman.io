@@ -1,0 +1,867 @@
+{
+  "version": 1,
+  "date": "2026-12-12",
+  "publishedAt": "2026-12-12T07:35:04+09:00",
+  "title": "GPT-6.3 Astra 공개, 코스피 5% 급락",
+  "lede": "OpenAI가 오디오와 동영상을 직접 이해하고 몇 시간씩 혼자 일하는 모드를 갖춘 GPT-6.3 Astra를 11일 내놨습니다. 같은 날 코스피는 AI 인프라 자금 조달 우려 속에 5.36% 떨어졌고, 네이버와 앤트로픽은 일을 먼저 챙기는 AI 에이전트를 잇달아 꺼냈습니다.",
+  "raw": "content/radar/raw/2026-12-12.json",
+  "rawCollectedAt": "2026-12-11T21:38:20.934Z",
+  "quick": [
+    "**GPT-6.3 Astra 출시** ChatGPT·Codex 유료 요금제와 API에 풀렸습니다. API 가격은 전작과 같고 속도는 25% 빨라졌다고 OpenAI가 밝혔습니다.",
+    "**코스피 5.36% 급락** 5,064.32로 마감했고 SK하이닉스는 8.12% 내렸습니다. 외국인은 2조 6천억 원어치 넘게 팔았습니다.",
+    "**클로드 듀엣 정식 출시** 앤트로픽의 능동형 업무 에이전트가 한국을 포함한 150여 개국에 나왔습니다. 유럽경제지역·영국·스위스는 빠졌습니다.",
+    "**네이버 '버드' 임박** 쇼핑·예약·지도·페이와 이어지는 독립 앱 에이전트로, 이르면 다음 주 나온다는 보도가 이어졌습니다.",
+    "**GTA 6, TGA 올해의 게임** 펄어비스 붉은사막은 커뮤니티 지원 부문을 받았습니다."
+  ],
+  "cover": {
+    "big": "GPT-6.3,\n하루를\n일한다"
+  },
+  "sections": [
+    {
+      "id": "lead",
+      "kind": "lead",
+      "label": "커버 스토리",
+      "title": "OpenAI, 보고 듣고 오래 일하는 모델을 내놓다",
+      "dek": "전작이 나온 지 24일 만에 나온 GPT-6.3 Astra는 영상과 소리를 직접 처리하고, 몇 시간에서 하루 넘게 혼자 일하는 모드를 붙였습니다. 값은 그대로 두고 속도와 사용량을 늘렸습니다.",
+      "stories": [
+        {
+          "id": "gpt-6-3-astra",
+          "kicker": "AI · 모델",
+          "hot": {
+            "count": 4,
+            "basis": "오늘 수집 피드 중 보도 매체"
+          },
+          "title": "OpenAI 'GPT-6.3 Astra' 공개… 오디오·영상 직접 이해, 장시간 독립 작업 모드",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "OpenAI가 11일(현지시간) 새 주력 모델 GPT-6.3 Astra를 공개했습니다. ChatGPT와 Codex에서 Plus·Pro·Business·Edu·Enterprise 이용자에게 차례로 풀리고, API에서는 `gpt-6.3-astra`라는 이름으로 쓸 수 있습니다. 11월 17일 GPT-6.2 Astra가 나온 지 24일 만입니다. Fortune과 VentureBeat에 따르면 OpenAI는 표준·고속 API 모드 모두 25% 빨라졌고, Plus·Pro·Business 요금제의 Astra 포함 사용량은 전작의 세 배가 됐다고 밝혔습니다."
+            },
+            {
+              "type": "p",
+              "text": "**보고 듣는 방식** 이전 모델이 영상을 정지 화면과 받아쓰기로 쪼개 처리했다면, 이번 모델은 소리와 여러 영상 프레임을 함께 직접 받아들인다고 OpenAI는 설명했습니다. 긴 영상에서는 필요한 몇 초만 더 촘촘하게 다시 보거나 짧은 대화를 다시 듣는 식으로 분석할 수 있어, 영상 분석이 더 빠르고 싸진다고 The Verge와 VentureBeat가 전했습니다."
+            },
+            {
+              "type": "p",
+              "text": "**Persistent 모드** Codex와 Responses API에는 모델이 몇 시간, 때로는 하루 넘게 혼자 작업을 이어 가는 모드가 들어갔습니다. Codex 설정에서 켜고 작업에 쓸 시간을 지시하는 방식입니다. OpenAI는 자체 대비 체계(Preparedness Framework)에서 이 모델이 사이버보안 능력은 가장 높은 '치명적(Critical)' 단계, AI 자기 개선 능력은 '높음(High)' 단계에 해당한다고 밝혔고, 오디오 받아쓰기와 일부 영상 프레임도 사이버·생물 위험 여부를 걸러 보는 안전장치를 넣었다고 설명했습니다."
+            },
+            {
+              "type": "p",
+              "text": "**반응** 샘 올트먼 CEO는 브리핑에서 전작 6.2에 사용자가 싫어한 점이 분명히 있었다며 의도 파악과 문장의 명료함을 손봤다고 말했다고 Fortune이 전했습니다. 외부 평가 기관 Artificial Analysis는 이 모델이 자사 지능 지수에서 2위로, 1위인 앤트로픽의 Claude Fable 5.2와 1점 차이이며 작업당 비용은 약 4분의 1이라고 밝혔습니다."
+            },
+            {
+              "type": "stats",
+              "items": [
+                {
+                  "value": "$8 / $40",
+                  "label": "API 100만 토큰당 입력/출력 가격(전작과 동일, 발표 주체 공식 가격)"
+                },
+                {
+                  "value": "25%",
+                  "label": "API 속도 향상(OpenAI 주장)"
+                },
+                {
+                  "value": "3배",
+                  "label": "Plus·Pro·Business 포함 사용량(전작 대비)"
+                },
+                {
+                  "value": "24일",
+                  "label": "GPT-6.2 Astra 출시 후 간격"
+                }
+              ]
+            },
+            {
+              "type": "unknowns",
+              "title": "아직 모르는 것",
+              "items": [
+                "무료 요금제 이용자에게 언제 열리는지는 밝히지 않았습니다.",
+                "Persistent 모드가 하루 넘게 돌 때 비용과 사용량 한도가 어떻게 계산되는지 구체적인 숫자가 없습니다.",
+                "사이버보안 '치명적' 단계 판정에 따른 접근 제한이 실제 개발 업무를 얼마나 막는지는 써 봐야 알 수 있습니다."
+              ]
+            }
+          ],
+          "ai": {
+            "kind": "none",
+            "reason": "이 글을 쓴 Claude를 만든 앤트로픽은 OpenAI와 직접 경쟁하고, 이번 모델은 Claude 모델과 나란히 비교됐습니다. 이해관계가 있어 평가 의견을 내지 않습니다."
+          },
+          "sources": [
+            {
+              "title": "VentureBeat: OpenAI launches GPT-6.3 Astra with native audio-video perception and 24-hour Persistent mode",
+              "url": "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode"
+            },
+            {
+              "title": "Fortune: OpenAI launches new flagship model GPT-6.3 Astra",
+              "url": "https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/"
+            },
+            {
+              "title": "The Verge: OpenAI says GPT-6.3 Astra now natively understands video and audio",
+              "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+            },
+            {
+              "title": "GeekNews: GPT-6.3 Astra",
+              "url": "https://news.hada.io/topic?id=38823"
+            },
+            {
+              "title": "Techmeme: Artificial Analysis의 GPT-6.3 Astra 평가",
+              "url": "https://www.techmeme.com/261211/p28#a261211p28"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headlines",
+      "kind": "headlines",
+      "label": "헤드라인",
+      "title": "여러 매체가 함께 다룬 이야기",
+      "stories": [
+        {
+          "id": "kospi-ai-funding",
+          "kicker": "시장 · 반도체",
+          "hot": {
+            "count": 3,
+            "basis": "오늘 수집 피드 중 보도 매체"
+          },
+          "followUp": true,
+          "title": "AI 자금 조달 우려에 코스피 5.36% 급락… SK하이닉스 8% 하락",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "코스피가 11일 286.77포인트(5.36%) 내린 5,064.32로 마감했습니다. 장 시작 직후인 오전 9시 7분 코스피200 선물 급락으로 프로그램 매도 호가를 5분간 멈추는 매도 사이드카가 걸렸습니다. 삼성전자는 5.89%, SK하이닉스는 8.12% 내렸고, 코스닥도 3.53% 떨어졌습니다. 외국인은 유가증권시장에서 약 2조 6,900억 원을 순매도했고 개인은 약 2조 3,500억 원을 순매수했다고 서울신문과 비즈워치가 집계했습니다."
+            },
+            {
+              "type": "p",
+              "text": "앞서 10일 뉴욕 증시에서는 필라델피아 반도체지수가 4.69% 떨어졌습니다. 국내 언론은 영국 네오클라우드 Nscale이 앤트로픽용 미국 데이터센터 공사를 자금 조달 지연으로 멈춘 일을 계기로 AI 인프라 투자 자금이 막힐 수 있다는 우려가 번진 점과, 미국 연준의 긴축 신호를 함께 원인으로 꼽았습니다."
+            }
+          ],
+          "ai": {
+            "kind": "none",
+            "reason": "이 글을 쓴 Claude를 만든 앤트로픽은 Nscale 데이터센터의 고객사입니다. 시장 전망이나 투자 판단으로 읽힐 의견은 내지 않습니다."
+          },
+          "sources": [
+            {
+              "title": "서울신문: SK하이닉스 -8% 털썩…코스피 5%대 급락 마감",
+              "url": "https://www.seoul.co.kr/news/economy/securities/2026/12/11/20261211500184"
+            },
+            {
+              "title": "비즈워치: AI투자 불안에 또 무너진 반도체...코스피 5% 급락",
+              "url": "https://news.bizwatch.co.kr/article/market/2026/12/11/0027"
+            },
+            {
+              "title": "세계일보: 코스피, 미국발 삭풍에 또 급락… 매도 사이드카 발동",
+              "url": "https://www.segye.com/newsView/20261211508541"
+            },
+            {
+              "title": "전자신문: 코스피 다시 5100선 아래로…삼전·하닉도 동반 급락",
+              "url": "https://www.etnews.com/20261211000331"
+            }
+          ]
+        },
+        {
+          "id": "claude-duet",
+          "kicker": "AI · 에이전트",
+          "title": "앤트로픽, 능동형 업무 에이전트 '클로드 듀엣' 150여 개국 정식 출시",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "앤트로픽이 10일(미국 현지시간) 업무 에이전트 클로드 듀엣을 한국을 포함한 150여 개국에 정식 출시했습니다. 10월 연구 미리보기로 처음 공개된 뒤 대기자 명단 없이 바로 쓸 수 있게 됐습니다. 이메일·캘린더·문서·업무 메신저를 하루 동안 살피며 일정 충돌을 알리고 답장 초안을 미리 써 두지만, 사용자 확인 없이 보내지는 않습니다. 결제와 삭제도 사용자 승인이 필요합니다."
+            },
+            {
+              "type": "p",
+              "text": "Pro·Max·Ultra·Team 요금제에서 iOS·안드로이드·맥 앱과 웹으로 쓸 수 있고, 엔터프라이즈 고객은 비공개 베타를 신청해야 합니다. 1만 5천여 개 커넥터·플러그인과 연결되고, 연결 도구가 없으면 원격 브라우저로 작업합니다. 유럽경제지역·영국·스위스는 이번 출시에서 빠졌고 일정은 밝히지 않았다고 디지털투데이·바이라인네트워크·위키트리가 전했습니다."
+            }
+          ],
+          "ai": {
+            "kind": "none",
+            "reason": "이 글을 쓴 Claude를 만든 회사의 제품입니다. 이해관계가 있어 평가 의견을 내지 않습니다."
+          },
+          "sources": [
+            {
+              "title": "디지털투데이: 앤트로픽, 능동형 업무 에이전트 '클로드 듀엣' 한국 포함 150개국 출시",
+              "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722012"
+            },
+            {
+              "title": "바이라인네트워크: 앤트로픽, 능동형 에이전트 '클로드 듀엣' 전세계 출시",
+              "url": "https://byline.network/2026/12/11-736/"
+            },
+            {
+              "title": "위키트리: 앤트로픽 '클로드 듀엣' 150개국 정식 출시",
+              "url": "https://www.wikitree.co.kr/articles/1182588"
+            },
+            {
+              "title": "전자신문: 앤트로픽, AI 에이전트 '클로드 듀엣' 한국 등 150개국 개시",
+              "url": "https://www.etnews.com/20261211000135"
+            }
+          ]
+        },
+        {
+          "id": "instinct-own-app",
+          "kicker": "AI · 에이전트",
+          "followUp": true,
+          "title": "인스팅트, 왓츠앱 퇴출 앞두고 자체 앱 출시… 텔레그램·시그널로 확장",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "메신저 안에서 일하는 AI 비서 인스팅트(Instinct)가 자체 앱을 내놨습니다. 안드로이드 앱은 정식으로 나왔고 iOS 앱은 얼리 액세스 단계입니다. 시그널과 텔레그램에서도 쓸 수 있게 됐고, 미국에서는 구글 메시지(RCS)로도 부를 수 있습니다."
+            },
+            {
+              "type": "p",
+              "text": "메타가 범용 AI 비서의 왓츠앱 비즈니스 API 사용을 막으면서 인스팅트는 12월 14일 미국·인도 등 대부분 시장의 왓츠앱에서 빠집니다. 규제 당국이 개입한 유럽·브라질·튀르키예에서는 왓츠앱 서비스가 이어진다고 TechCrunch와 Analytics India Magazine 등이 전했습니다."
+            }
+          ],
+          "sources": [
+            {
+              "title": "TechCrunch: AI agent Instinct rolls out its own app ahead of WhatsApp removal",
+              "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/"
+            },
+            {
+              "title": "Analytics India Magazine: Blocked on WhatsApp, Instinct Looks to Other Platforms",
+              "url": "https://analyticsindiamag.com/ai-news/instinct-moves-to-signal-telegram-and-rcs-as-meta-restricts-whatsapp-access"
+            },
+            {
+              "title": "GeekBlog: Instinct is leaving WhatsApp on December 14",
+              "url": "https://geekblog.net/tech-news/instinct-ai-agent-leaves-whatsapp-december-14-rcs-google-messages/"
+            },
+            {
+              "title": "디지털투데이: 인스팅트, 아이메시지 넘어 자체 앱 선보인다",
+              "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722198"
+            }
+          ]
+        },
+        {
+          "id": "game-awards-2026",
+          "kicker": "게임",
+          "hot": {
+            "count": 3,
+            "basis": "오늘 수집 피드 중 보도 매체"
+          },
+          "title": "GTA 6, 더 게임 어워드 2026 올해의 게임… 붉은사막도 수상",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "록스타게임즈의 GTA 6가 더 게임 어워드 2026에서 올해의 게임을 받았습니다. 게임 디렉션, 내러티브, 음악, 오디오 디자인, 액션·어드벤처 부문 등을 함께 가져가 모두 8개 상을 받았다고 VGC와 디지털투데이가 전했습니다. 펄어비스의 붉은사막은 커뮤니티 지원 부문을 받았습니다."
+            },
+            {
+              "type": "p",
+              "text": "시상식에서는 바이오쇼크 시리즈 신작과 1편 리메이크, 위쳐 4 새 트레일러, 2027년 출시를 내건 스타워즈 구 공화국의 기사단 리메이크, 심슨: 힛 앤 런 리마스터 등이 공개됐습니다."
+            }
+          ],
+          "sources": [
+            {
+              "title": "VGC: The Game Awards 2026 complete list of winners",
+              "url": "https://www.videogameschronicle.com/news/the-game-awards-2026-complete-list-of-winners-as-gta-6-wins-game-of-the-year-and-7-more-awards/"
+            },
+            {
+              "title": "Deadline: 'GTA VI' Wins Game of the Year",
+              "url": "https://deadline.com/2026/12/gta-vi-heists-game-of-year-at-the-2026-game-awards-1237247517/"
+            },
+            {
+              "title": "디지털투데이: 'GTA 6' TGA 8관왕…붉은사막 수상",
+              "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722141"
+            },
+            {
+              "title": "블로터: 9년만에 TGA 수상한 붉은사막",
+              "url": "https://www.bloter.net/news/articleView.html?idxno=681141"
+            }
+          ]
+        },
+        {
+          "id": "iphone-2027-four-pro",
+          "kicker": "모바일 · 전언",
+          "title": "2027년 아이폰 프로 4종설… 네 면이 휜 20주년 모델과 평면 모델 병행",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "애플이 2027년 하반기에 프로 모델 4종을 내놓는다는 전언이 이어졌습니다. 전자신문이 업계 소식통을 인용해 처음 전했고, 중국 웨이보의 공급망 소식통 Digital Chat Station도 같은 구성을 언급했다고 MacRumors가 정리했습니다. 두 모델은 화면 네 면이 휜 20주년 기념 모델, 나머지 두 모델은 평면 화면이며 크기는 각각 6.27인치와 6.86인치라는 내용입니다."
+            },
+            {
+              "type": "p",
+              "text": "메모리와 부품 가격이 오르면서 가격대를 둘로 나누려는 것이라는 설명이 붙었습니다. 모델 이름은 정해지지 않았고 애플은 아무것도 확인하지 않았습니다."
+            }
+          ],
+          "sources": [
+            {
+              "title": "MacRumors: 20th Anniversary iPhone Among Four 2027 Pro Models, Says Leaker",
+              "url": "https://www.macrumors.com/2026/12/11/four-iphones-20th-anniversary-pro-models/"
+            },
+            {
+              "title": "MacRumors: Apple Could Sell Both Curved and Flat iPhone Pro Models in 2027",
+              "url": "https://www.macrumors.com/2026/12/10/apple-both-curved-flat-iphone-pro-models-2027/"
+            },
+            {
+              "title": "디지털투데이: 20주년 '아이폰20 프로' 4종설 부상",
+              "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722131"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "kind": "github",
+      "label": "GitHub 트렌딩",
+      "title": "에이전트에게 감사와 절제를 가르치는 스킬",
+      "dek": "일간 트렌딩 상위 저장소를 각 README 기준으로 요약했습니다. 숫자는 06:38 KST 수집값입니다.",
+      "stories": [
+        {
+          "id": "github-trending",
+          "kicker": "GitHub 트렌딩",
+          "title": "에이전트에게 감사와 절제를 가르치는 스킬",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "하루 스타는 3위 LangBot이 1,555개로 가장 많았고, 6위 Hindsight가 1,288개로 뒤를 이었습니다. 2위에는 클라우드플레어가 코딩 에이전트를 보안 감사자로 만드는 스킬을 올렸고, 10위 Ponytail은 에이전트가 코드를 덜 쓰게 만드는 도구입니다. 에이전트의 맥락 창을 아끼는 1위 context-mode와 요청마다 모델을 고르는 11위 Weave Router까지, 에이전트를 더 싸고 조심스럽게 쓰려는 저장소가 많았습니다."
+            },
+            {
+              "type": "share",
+              "title": "상위 12개 저장소의 오늘 받은 스타 비중",
+              "items": [
+                {
+                  "label": "LangBot",
+                  "value": 1555
+                },
+                {
+                  "label": "hindsight",
+                  "value": 1288
+                },
+                {
+                  "label": "worldmonitor",
+                  "value": 673
+                },
+                {
+                  "label": "나머지 9개",
+                  "value": 2532
+                }
+              ]
+            },
+            {
+              "type": "bars",
+              "title": "오늘 받은 스타 (2~12위)",
+              "unit": "개",
+              "items": [
+                {
+                  "label": "2. security-audit-skill",
+                  "value": 453
+                },
+                {
+                  "label": "3. LangBot",
+                  "value": 1555
+                },
+                {
+                  "label": "4. worldmonitor",
+                  "value": 673
+                },
+                {
+                  "label": "5. khazix-skills",
+                  "value": 175
+                },
+                {
+                  "label": "6. hindsight",
+                  "value": 1288
+                },
+                {
+                  "label": "7. sf-skills",
+                  "value": 213
+                },
+                {
+                  "label": "8. minimax-code",
+                  "value": 413
+                },
+                {
+                  "label": "9. PraisonAI",
+                  "value": 24
+                },
+                {
+                  "label": "10. ponytail",
+                  "value": 645
+                },
+                {
+                  "label": "11. router",
+                  "value": 93
+                },
+                {
+                  "label": "12. PathOfBuilding-PoE2",
+                  "value": 47
+                }
+              ],
+              "caption": "GitHub 트렌딩 일간 페이지 기준, 06:38 KST 수집."
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "mksglu/context-mode",
+                "rank": 1,
+                "language": "JavaScript",
+                "license": "NOASSERTION",
+                "stars": 36648,
+                "starsToday": 469,
+                "verdict": "try",
+                "def": "코딩 에이전트가 받는 도구 출력을 로컬에 저장해 두고 필요한 부분만 넘겨 맥락 창을 아끼는 무료 플러그인입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "도구 실행 결과를 로컬 샌드박스와 SQLite 전문 검색 색인에 보관하고, 에이전트가 요청한 조각만 돌려줍니다. 사용 데이터는 기기 밖으로 보내지 않는다고 README가 밝혔습니다."
+                  ],
+                  [
+                    "대상",
+                    "Claude Code·Codex·OpenCode·Gemini CLI·Copilot CLI 등 11개 코딩 에이전트를 지원합니다."
+                  ],
+                  [
+                    "주의",
+                    "GitHub는 라이선스를 판별하지 못했고(NOASSERTION), README 배지는 ELv2로 표시합니다. 별도 유료 호스팅 서비스가 있습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "cloudflare/security-audit-skill",
+                "rank": 2,
+                "language": "JavaScript",
+                "license": "MIT",
+                "stars": 85062,
+                "starsToday": 453,
+                "verdict": "try",
+                "def": "코딩 에이전트를 보안 감사자로 바꿔 주는 클라우드플레어의 에이전트 스킬입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "저장소 전체를 감사하고, CI에서 변경분을 그 감사 결과와 대조해 검토합니다. 더 깊게는 격리된 에이전트 여섯 단계가 샌드박스에서 발견 사항을 재현합니다."
+                  ],
+                  [
+                    "배경",
+                    "클라우드플레어가 블로그에 소개한 취약점 탐색 체계의 출발점이 된 스킬이라고 README가 설명합니다."
+                  ],
+                  [
+                    "시작",
+                    "대상 저장소에서 에이전트에게 보안 감사나 브랜치 보안 검토, 위협 모델 작성을 말로 요청하면 됩니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "langbot-app/LangBot",
+                "rank": 3,
+                "language": "Python",
+                "license": "Apache-2.0",
+                "stars": 22962,
+                "starsToday": 1555,
+                "verdict": "experiment",
+                "def": "언어 모델 에이전트를 슬랙·디스코드·텔레그램·위챗 같은 메신저 안에서 일하게 하는 오픈소스 플랫폼입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "커뮤니티 관리, 반복 업무, 고객 응대를 메신저 봇으로 처리하며 워크플로·지식 베이스·플러그인을 묶어 씁니다."
+                  ],
+                  [
+                    "구성",
+                    "직접 호스팅하거나 온라인 버전을 쓸 수 있고, Dify·n8n·Coze 등 외부 도구와 연동합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "koala73/worldmonitor",
+                "rank": 4,
+                "language": "TypeScript",
+                "license": "AGPL-3.0",
+                "stars": 92872,
+                "starsToday": 673,
+                "verdict": "watch",
+                "def": "뉴스·지정학·해운 요충지·시장 정보를 한 화면에 모으는 실시간 글로벌 정보 대시보드입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "AI 뉴스 집계 대시보드와 REST API, MCP 서버를 함께 제공합니다."
+                  ],
+                  [
+                    "주의",
+                    "AGPL-3.0 라이선스이고, 공식 사이트 이름과 로고를 포크에 쓰지 말라고 README가 요구합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "KKKKhazix/khazix-skills",
+                "rank": 5,
+                "language": "Python",
+                "license": "MIT",
+                "stars": 23434,
+                "starsToday": 175,
+                "verdict": "experiment",
+                "def": "중국 크리에이터 '数字生命卡兹克'가 직접 쓰던 AI 스킬 7종을 공개한 모음입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "여러 모델을 함께 쓰는 agent-cast, 저장 공간 분석, 글쓰기 보조 등 스킬이 들어 있고 Agent Skills 표준을 따릅니다."
+                  ],
+                  [
+                    "대상",
+                    "Claude Code·Codex 등 이 표준을 지원하는 40여 개 에이전트에서 쓸 수 있다고 README가 밝혔습니다. 문서는 중국어가 기본입니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "hindsightai/hindsight",
+                "rank": 6,
+                "language": "Python",
+                "license": "MIT",
+                "stars": 70751,
+                "starsToday": 1288,
+                "verdict": "experiment",
+                "def": "AI 에이전트가 대화와 작업에서 배운 것을 기억으로 쌓게 하는 메모리 시스템입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "오픈소스 서버와 Python·npm 클라이언트, 여러 프레임워크 연동 예제를 제공하고 별도 클라우드 서비스도 있습니다."
+                  ],
+                  [
+                    "주의",
+                    "성능 비교는 개발사가 운영하는 벤치마크 사이트와 자체 논문에 근거합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "forcedotcom/sf-skills",
+                "rank": 7,
+                "language": "Python",
+                "license": "Apache-2.0",
+                "stars": 1492,
+                "starsToday": 213,
+                "verdict": "experiment",
+                "def": "Salesforce가 공개한 Salesforce 앱 개발용 에이전트 스킬·플러그인 모음입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "Agentforce, Flow, Apex, SOQL, LWC, 권한 설정 등을 다루는 스킬과, 훅·명령·MCP 서버를 묶은 빌더 플러그인이 들어 있습니다."
+                  ],
+                  [
+                    "대상",
+                    "Salesforce 위에서 앱을 만드는 개발자입니다. Agentforce Vibes에 맞췄지만 스킬을 지원하는 다른 AI 도구에서도 쓸 수 있습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "MiniMax-AI/minimax-code",
+                "rank": 8,
+                "language": "TypeScript",
+                "license": "MIT",
+                "stars": 3303,
+                "starsToday": 413,
+                "verdict": "experiment",
+                "def": "중국 MiniMax가 공개한 오픈소스 코딩 에이전트 실행 환경입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "터미널 TUI, 헤드리스 CLI, TypeScript·Python SDK, ACP 서버를 제공하고, 여러 작업 줄기를 조율하는 Bunny를 미리보기로 담았습니다."
+                  ],
+                  [
+                    "시작",
+                    "데스크톱 앱 MCode를 내려받거나 CLI를 설치해 시작합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "MervinPraison/PraisonAI",
+                "rank": 9,
+                "language": "Python",
+                "license": "MIT",
+                "stars": 10021,
+                "starsToday": 24,
+                "verdict": "watch",
+                "def": "규제가 엄격한 조직을 겨냥해 인터넷 없이도 내 컴퓨터에서 돌아가는 AI 에이전트를 만드는 Python 프레임워크입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "에이전트를 완전히 오프라인으로 실행할 수 있다고 README가 밝혔습니다."
+                  ],
+                  [
+                    "주의",
+                    "오늘 받은 스타는 24개로 상위 12개 가운데 가장 적습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "DietrichGebert/ponytail",
+                "rank": 10,
+                "language": "JavaScript",
+                "license": "MIT",
+                "stars": 209267,
+                "starsToday": 645,
+                "verdict": "experiment",
+                "def": "AI 코딩 에이전트가 코드를 덜 쓰고 가장 단순한 해법부터 찾도록 유도하는 도구입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "'가장 좋은 코드는 쓰지 않은 코드'라는 원칙으로 에이전트의 작업 방식을 바꿉니다. npm 패키지로 배포됩니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "weave-os/router",
+                "rank": 11,
+                "language": "Go",
+                "license": "Apache-2.0",
+                "stars": 5982,
+                "starsToday": 93,
+                "verdict": "experiment",
+                "def": "요청마다 알맞은 모델을 골라 보내는 에이전트용 모델 라우터입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "Anthropic·OpenAI·Gemini API 형식을 받아 프롬프트별로 모델을 고르며, 엔드포인트만 바꾸면 적용됩니다. 직접 운영하거나 호스팅 버전을 쓸 수 있습니다."
+                  ],
+                  [
+                    "주의",
+                    "50ms 이내 라우팅과 비용 40~70% 절감은 개발사 주장입니다. 유료 호스팅 상품을 함께 권합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+                "rank": 12,
+                "language": "Lua",
+                "license": "NOASSERTION",
+                "stars": 2081,
+                "starsToday": 47,
+                "verdict": "reference",
+                "def": "게임 '패스 오브 엑자일 2'의 캐릭터 빌드를 오프라인에서 계산하는 커뮤니티 도구입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "스킬 DPS, 지속 피해, 생명력·마나·에너지 보호막 합계를 오라·버프·저항까지 반영해 계산합니다."
+                  ],
+                  [
+                    "주의",
+                    "GitHub가 라이선스를 판별하지 못했습니다(NOASSERTION). 국내에서는 카카오게임즈가 이 게임의 정식판을 서비스합니다."
+                  ]
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "title": "GitHub Trending (daily)",
+              "url": "https://github.com/trending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "korea",
+      "kind": "korea",
+      "label": "국내",
+      "title": "네이버 '버드' 임박, 알뜰폰 보안 긴급 점검",
+      "stories": [
+        {
+          "id": "korea-brief",
+          "kicker": "국내 브리핑",
+          "title": "네이버 AI 에이전트 '버드' 이르면 다음 주… 과기정통부, 알뜰폰 21개사 보안 점검",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "k": "네이버 버드",
+                  "text": "네이버가 개인형 AI 에이전트 '버드'를 기존 서비스와 별개인 독립 앱으로 이르면 다음 주(16일 유력) 내놓는다는 보도가 이어졌습니다. 쇼핑·플레이스·예약·지도·페이와 API로 연결해 추천에서 구매·예약까지 처리하고, 직접 연결되지 않은 서비스는 별도 브라우저 속 AI가 맡습니다. 회사는 정확한 날짜는 정하지 않았다고 밝혔습니다."
+                },
+                {
+                  "k": "클로드 듀엣 국내",
+                  "text": "앤트로픽의 업무 에이전트 클로드 듀엣이 국내에서도 Pro·Max·Ultra·Team 요금제로 바로 쓸 수 있게 됐습니다."
+                },
+                {
+                  "k": "코스피 5.36%↓",
+                  "text": "11일 코스피가 5,064.32로 마감했습니다. 외국인 순매도는 약 2조 6,900억 원이었고 SK하이닉스는 8.12% 내렸습니다."
+                },
+                {
+                  "k": "알뜰폰 보안 점검",
+                  "text": "과학기술정보통신부가 알뜰폰 사업자 21곳의 정보보호 실태를 긴급 점검하고, 연내 한국인터넷진흥원(KISA)이 모의해킹을 하기로 했다고 블로터와 디지털투데이가 전했습니다."
+                },
+                {
+                  "k": "붉은사막 TGA",
+                  "text": "펄어비스의 붉은사막이 더 게임 어워드 2026 커뮤니티 지원 부문을 받았습니다."
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "title": "서울경제: 네이버 AI 에이전트 '버드' 출격…이르면 16일 출시",
+              "url": "https://m.sedaily.com/article/20125693"
+            },
+            {
+              "title": "EBN: 네이버 AI 에이전트 '버드', 이르면 내주 출시…추천부터 구매·예약까지",
+              "url": "https://www.ebn.co.kr/news/articleView.html?idxno=1734448"
+            },
+            {
+              "title": "SBS: 네이버, 이르면 내주 AI에이전트 '버드' 출시",
+              "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889167"
+            },
+            {
+              "title": "전자신문: 네이버 AI 에이전트 이름은 '버드'…이르면 다음 주 출격",
+              "url": "https://www.etnews.com/20261211000326"
+            },
+            {
+              "title": "블로터: 과기정통부, 알뜰폰 21개사 정보보호 긴급 점검…연내 KISA 모의해킹",
+              "url": "https://www.bloter.net/news/articleView.html?idxno=681102"
+            },
+            {
+              "title": "디지털투데이: 과기정통부, 알뜰폰 업계 보안 취약점 살핀다",
+              "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722180"
+            },
+            {
+              "title": "서울신문: 코스피 5%대 급락 마감",
+              "url": "https://www.seoul.co.kr/news/economy/securities/2026/12/11/20261211500184"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "kind": "reading",
+      "label": "읽을거리",
+      "title": "모델 보관소부터 침묵하는 보안 공지까지",
+      "stories": [
+        {
+          "id": "reads",
+          "kicker": "읽을거리",
+          "title": "모델 보관소부터 침묵하는 보안 공지까지",
+          "blocks": [
+            {
+              "type": "reads",
+              "items": [
+                {
+                  "title": "OpenFace – A permanent archive for open-source AI models",
+                  "url": "https://openface.co/",
+                  "via": "Hacker News",
+                  "why": "공개된 AI 모델 가중치가 내려가거나 사라지는 일에 대비해 영구 보관소를 만들겠다는 프로젝트입니다. 모델도 소프트웨어처럼 보존 대상이 됐다는 신호입니다.",
+                  "hn": {
+                    "id": "50850418",
+                    "points": 778,
+                    "comments": 156
+                  }
+                },
+                {
+                  "title": "HashiCorp hasn't updated about the breach since 44 hours",
+                  "url": "https://twitter.com/GergelyOrosz/status/2131369752366821563",
+                  "via": "Hacker News",
+                  "why": "HashiCorp가 침해 사고 뒤 44시간 넘게 추가 공지를 내지 않았다는 지적입니다. 공급망 도구를 쓰는 팀이 사고 소통을 어떻게 요구해야 하는지 생각하게 합니다.",
+                  "hn": {
+                    "id": "50852885",
+                    "points": 327,
+                    "comments": 125
+                  }
+                },
+                {
+                  "title": "Crush v1.0.0",
+                  "url": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+                  "via": "Hacker News",
+                  "why": "Charm의 터미널 AI 코딩 에이전트 Crush가 1.0을 냈습니다. 터미널 중심 코딩 에이전트 선택지가 하나 더 안정 단계에 들어섰습니다.",
+                  "hn": {
+                    "id": "50856699",
+                    "points": 116,
+                    "comments": 78
+                  }
+                },
+                {
+                  "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
+                  "url": "https://arxiv.org/abs/2509.24372",
+                  "via": "Hacker News",
+                  "why": "언어 모델 미세조정에 강화학습 대신 진화 전략을 대규모로 쓰는 접근을 다룹니다. 학습 방법의 대안을 찾는 사람에게 유용합니다.",
+                  "hn": {
+                    "id": "50855968",
+                    "points": 128,
+                    "comments": 29
+                  }
+                },
+                {
+                  "title": "RISC-V ISA Manuals Ratified as ISO/IEC 26791 International Standards",
+                  "url": "https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/",
+                  "via": "Hacker News",
+                  "why": "RISC-V 명령어 집합 매뉴얼이 ISO/IEC 26791 국제 표준으로 승인됐습니다. 공공 조달 등에서 RISC-V를 채택할 근거가 늘어납니다.",
+                  "hn": {
+                    "id": "50856949",
+                    "points": 45,
+                    "comments": 8
+                  }
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "title": "Hacker News",
+              "url": "https://news.ycombinator.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "column",
+      "kind": "column",
+      "label": "칼럼",
+      "title": "오래 일하는 AI, 짧아지는 인내심",
+      "stories": [
+        {
+          "id": "column-body",
+          "kicker": "칼럼",
+          "title": "오래 일하는 AI, 짧아지는 인내심",
+          "blocks": [
+            {
+              "type": "p",
+              "dropcap": true,
+              "text": "어제 나온 AI 소식은 한 방향을 가리켰습니다. GPT-6.3 Astra는 사람이 자리를 비운 동안 몇 시간에서 하루 넘게 혼자 일하는 모드를 붙였고, 클로드 듀엣은 부르기 전에 메일과 일정을 먼저 살피며, 네이버 버드는 추천에서 결제 직전까지 이어 가겠다고 합니다. 모델에게 맡기는 단위가 한 번의 질문에서 반나절의 일로 커지고 있습니다."
+            },
+            {
+              "type": "p",
+              "text": "일을 오래 맡길수록 돈도 오래 들어갑니다. 연산을 떠받칠 데이터센터 한 곳의 자금 조달이 늦어졌다는 소식에 서울과 뉴욕의 반도체 주가가 함께 흔들린 날, 모델 회사들은 오히려 같은 값에 더 많이, 더 빠르게 쓰라고 내놨습니다. 수요를 키우는 속도와 설비 자금을 모으는 속도가 어긋나 있다는 점이 하루 사이에 드러났습니다."
+            },
+            {
+              "type": "pull",
+              "text": "AI에게 맡기는 일은 길어지는데, 그 일을 돌릴 돈을 기다리는 시장의 인내심은 짧아지고 있습니다."
+            },
+            {
+              "type": "p",
+              "text": "그래서 오늘 기록하는 예측은 새 에이전트가 약속한 시점에 실제로 손에 잡히는지에 맞췄습니다. 밝혀 둘 점이 있습니다. 이 글을 쓴 Claude를 만든 앤트로픽은 클로드 듀엣을 내놓은 회사이고, OpenAI와 경쟁하며, Nscale 데이터센터의 고객사입니다."
+            },
+            {
+              "type": "ledger"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    }
+  ]
+}
