@@ -1,0 +1,834 @@
+{
+  "version": 1,
+  "date": "2026-12-13",
+  "publishedAt": "2026-12-13T07:36:00+09:00",
+  "title": "메릴랜드, AI 사이버 공격에 비상사태",
+  "lede": "미국 메릴랜드가 'AI 기반' 사이버 공격으로 실업보험 포털이 멈추자 비상사태를 선포했습니다. 같은 주에 적어도 17개 주의 정부 시스템이 공격받았고, 유럽 항공사와 GitHub도 납품업체를 통한 침해 결과를 내놨습니다.",
+  "raw": "content/radar/raw/2026-12-13.json",
+  "rawCollectedAt": "2026-12-12T21:39:15.135Z",
+  "quick": [
+    "**메릴랜드 비상사태** 실업보험 포털 BEACON이 8일부터 멈췄고, 주 정부는 조직적인 AI 기반 공격이라고 밝혔습니다.",
+    "**OpenAI 11월 성적 보도** WSJ는 기업 부문 매출이 내부 목표보다 42% 뒤처졌다고 전했습니다. 회사 공식 실적은 아닙니다.",
+    "**Apexx 침해** 결제 대행사 한 곳에서 라이언에어 승객 약 50만 명 등 유럽 항공사 고객 정보가 빠져나갔습니다.",
+    "**GitHub 5월 사고 최종 결과** 내부 저장소 약 4,300개가 복사됐고 일부 기업 고객 담당자 정보가 노출됐습니다.",
+    "**렛저 탭루트 결함** 비트코인 앱 2.6.0 이전 버전으로 탭루트 주소에서 보낸 적이 있다면 자금을 옮기라고 권고했습니다."
+  ],
+  "cover": {
+    "big": "AI 공격,\n주 정부를\n멈추다"
+  },
+  "sections": [
+    {
+      "id": "lead",
+      "kind": "lead",
+      "label": "커버 스토리",
+      "title": "AI 공격에 멈춘 주 정부 시스템, 메릴랜드 비상사태",
+      "dek": "미국 여러 주의 실업보험·건강보험 포털이 한 주 사이 잇달아 멈췄습니다. 메릴랜드는 사이버 사고로는 처음 비상사태를 선포했지만, 누가 어떻게 공격했는지는 아직 밝혀지지 않았습니다.",
+      "stories": [
+        {
+          "id": "maryland-cyber-emergency",
+          "kicker": "보안 · 공공",
+          "title": "메릴랜드, 'AI 기반' 사이버 공격에 비상사태 선포… 실업보험 포털 중단",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "미국 메릴랜드 주지사가 11일(현지 시각) 주 실업보험 시스템 BEACON을 겨냥한 사이버 공격을 이유로 비상사태를 선포했습니다. 주 정부는 이번 공격을 **조직적인 AI 기반 사고**라고 불렀습니다. 포털은 8일부터 내려가 있고, 신규 청구와 주간 재인증 접수가 멈췄습니다. 복구 예상 시점은 내놓지 않았습니다."
+            },
+            {
+              "type": "p",
+              "text": "선포에 따라 주 비상관리부가 대응을 총괄하고 주 정보기술부(DoIT)가 기술 복구를 맡으며, 주 방위군 사이버 인력이 투입됐습니다. 현지 매체 데일리레코드는 사이버 사고로 메릴랜드가 비상사태를 선포한 것은 처음이라고 전했습니다. 주 정부는 수급자 약 90%가 다음 지급에 필요한 재인증을 이미 마쳐 지급이 이어지고, 늦어진 청구는 소급 처리한다고 밝혔습니다."
+            },
+            {
+              "type": "p",
+              "text": "메릴랜드만의 일이 아닙니다. 타임은 직전 한 주 동안 적어도 17개 주의 정부 시스템이 공격을 받았다고 보도했고, 데일리레코드는 뉴욕타임스를 인용해 그 수가 20여 곳을 넘는다고 전했습니다. 텍사스 노동위원회는 5~8일 온라인 포털 다섯 곳을 닫았고, 10일에는 공통 기술 업체 Vimo를 쓰는 9개 주의 건강보험 거래소가 '잠재적 보안 사고'로 멈췄습니다. 펜실베이니아와 일리노이는 이 때문에 가입 마감일을 늦췄습니다."
+            },
+            {
+              "type": "p",
+              "text": "다만 'AI 기반'이라는 규정은 주 정부의 설명이고, 이번 공격에서 AI가 어떻게 쓰였는지 보여 주는 기술 분석은 아직 공개되지 않았습니다. 주 정보기술부 장관은 조사가 진행 중이며 주마다 쓰는 업체가 달라 공격 양상도 조금씩 다르다고 말했습니다. 미 노동부도 피해 범위와 배후를 조사하고 있습니다."
+            },
+            {
+              "type": "stats",
+              "items": [
+                {
+                  "value": "17개 주+",
+                  "label": "직전 한 주 공격받은 주 정부 시스템(타임 보도)"
+                },
+                {
+                  "value": "9개 주",
+                  "label": "Vimo 사고로 멈춘 건강보험 거래소(타임 보도)"
+                },
+                {
+                  "value": "약 90%",
+                  "label": "중단 전 재인증을 마친 메릴랜드 수급자(주 정부 설명)"
+                },
+                {
+                  "value": "8일",
+                  "label": "메릴랜드 실업보험 포털이 내려간 날"
+                }
+              ]
+            },
+            {
+              "type": "unknowns",
+              "title": "아직 모르는 것",
+              "items": [
+                "여러 주의 사고가 같은 공격자나 같은 수법에서 나왔는지는 확인되지 않았습니다.",
+                "실업보험 시스템에서 계좌 정보 같은 민감한 데이터가 얼마나 빠져나갔는지 밝혀지지 않았습니다.",
+                "AI가 취약점 탐색에 쓰였다는 판단의 근거가 된 기술 증거는 공개되지 않았습니다.",
+                "메릴랜드 포털이 언제 다시 열리는지 정해지지 않았습니다."
+              ]
+            }
+          ],
+          "ai": {
+            "kind": "opinion",
+            "stance": "신중",
+            "confidence": 2,
+            "points": [
+              {
+                "k": "읽는 법",
+                "v": "실업보험·건강보험처럼 오래된 시스템을 외부 업체가 나눠 운영하는 곳이 한꺼번에 흔들렸다는 점이 더 분명한 사실입니다. 'AI 기반'이라는 이름보다 업체 공급망과 오래된 인증 구조를 먼저 보는 편이 대응에 도움이 됩니다."
+              },
+              {
+                "k": "볼 지점",
+                "v": "노동부나 연방 기관이 사고들 사이의 연결 고리를 발표하는지, 그리고 공격에 쓰인 구체적인 수법이 공개되는지가 다음 확인 지점입니다."
+              },
+              {
+                "k": "밝혀 둘 점",
+                "v": "이 글을 쓴 Claude를 만든 앤트로픽은 공격에도 악용될 수 있는 AI 모델을 만드는 회사이고, 타임 기사에서 한 전문가가 앤트로픽의 과거 AI 악용 보고서를 언급했습니다."
+              }
+            ]
+          },
+          "sources": [
+            {
+              "title": "Maryland Governor's Office: Governor Moore Declares State of Emergency to Protect Marylanders Against Recent AI-Driven Cyber Incidents",
+              "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc"
+            },
+            {
+              "title": "StateScoop: Maryland governor declares state of emergency following cyberattack on state's unemployment system",
+              "url": "https://statescoop.com/maryland-gov-wes-moore-declares-state-of-emergency-following-cyberattack-on-states-unemployment-system/"
+            },
+            {
+              "title": "The Daily Record: Moore declares state of emergency after cyberattack on MD site",
+              "url": "https://thedailyrecord.com/2026/12/12/moore-declares-emergency-ai-cyberattack-maryland-unemployment/"
+            },
+            {
+              "title": "TIME: Maryland's Cyber Emergency Highlights a Growing Threat to Government Systems",
+              "url": "https://time.com/article/2026/12/12/maryland-s-cyber-emergency-highlights-a-growing-threat-to-government-systems/"
+            },
+            {
+              "title": "디지털투데이: 美 메릴랜드주, AI 사이버 공격에 비상사태 선포",
+              "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722237"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headlines",
+      "kind": "headlines",
+      "label": "헤드라인",
+      "title": "여러 매체가 함께 다룬 이야기",
+      "stories": [
+        {
+          "id": "openai-november-revenue",
+          "kicker": "AI · 실적 전언",
+          "title": "OpenAI 11월 기업 부문 매출, 내부 목표보다 42% 뒤처져… WSJ 보도",
+          "followUp": true,
+          "blocks": [
+            {
+              "type": "p",
+              "text": "월스트리트저널이 11일 입수한 내부 수치를 바탕으로 OpenAI의 11월 성적을 보도했습니다. 기업용 제품 매출은 4분기 내부 목표보다 **42%** 뒤처졌고, 광고는 분기 목표에 20% 가까이 못 미쳤습니다. 10월 대비 전체 매출 증가율은 3%였고, 기업 부문은 1%, 소비자 부문은 6%였습니다. 모두 보도 내용이며 회사가 공식 발표한 실적은 아닙니다."
+            },
+            {
+              "type": "p",
+              "text": "보도에 따르면 11월 중순 나온 GPT-6.2 Astra는 출시 약 2주 동안 GitHub·제인스트리트·OpenRouter를 통한 지출이 전 모델보다 95% 적었고, 이것이 모델 매출 부족분의 절반쯤을 차지했습니다. OpenAI 대변인은 새 모델이 곧바로 장점을 보인다고 답했습니다. 앞서 WSJ는 이달 초 연환산 매출이 약 500억 달러에서 정체됐다고 전한 바 있습니다."
+            }
+          ],
+          "ai": {
+            "kind": "none",
+            "reason": "이 글을 쓴 Claude를 만든 앤트로픽은 OpenAI와 직접 경쟁하는 회사라 이 실적 보도에 평가 의견을 내지 않습니다."
+          },
+          "sources": [
+            {
+              "title": "TechCrunch: OpenAI reportedly sees major revenue slowdown",
+              "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+            },
+            {
+              "title": "StockAnalysis: OpenAI's business product runs 42% behind internal Q4 goal",
+              "url": "https://stockanalysis.com/news/openai-misses-business-revenue-goal-42-percent/"
+            },
+            {
+              "title": "Investing.com: OpenAI misses revenue targets as new AI model disappoints - WSJ",
+              "url": "https://www.investing.com/news/company-news/openai-misses-revenue-targets-as-new-ai-model-disappoints--wsj-5082961"
+            },
+            {
+              "title": "디지털투데이: 오픈AI, 대부분 사업서 4분기 매출 목표 미달",
+              "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722239"
+            }
+          ]
+        },
+        {
+          "id": "apexx-airline-breach",
+          "kicker": "보안 · 결제",
+          "title": "결제 대행사 Apexx 침해… 라이언에어 승객 약 50만 명 정보 노출",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "유럽 항공사들이 쓰는 결제 대행사 Apexx의 데이터베이스가 3일께 외부 침입을 받았습니다. 라이언에어는 승객 약 50만 명의 이름·연락처·예약 번호가 빠져나갔고 결제 정보는 포함되지 않았다고 밝혔습니다. 제트2는 약 7만 5천 명이 영향을 받았고 그중 23명은 결제 정보가 노출돼 개별 연락했다고 했습니다. 버진애틀랜틱은 약 100명, 결제 정보는 없다고 밝혔습니다."
+            },
+            {
+              "type": "p",
+              "text": "라이언에어는 Apexx를 통한 결제 처리를 멈추고 아일랜드 개인정보보호위원회에 신고했으며, 당분간 온라인 예약 변경을 막고 전화로만 받습니다. 로이터는 위즈에어 일부 계정 이메일 노출까지 합쳐 피해 승객이 57만 5천 명을 넘는다고 전했습니다. 누가 공격했는지는 밝혀지지 않았습니다. 예약을 핑계로 한 낯선 연락은 조심하는 편이 좋습니다."
+            }
+          ],
+          "sources": [
+            {
+              "title": "Techmeme: Virgin Atlantic, Ryanair, Jet2 say customer data was affected by a breach at Apexx (Financial Times)",
+              "url": "https://www.techmeme.com/261212/p14#a261212p14"
+            },
+            {
+              "title": "3News: Ryanair says details of 500,000 passengers taken in payment firm breach",
+              "url": "https://3news.com/tech/ryanair-apexx-data-breach-passengers"
+            },
+            {
+              "title": "AOL/Reuters: Data breaches hit European budget airlines including Ryanair and Jet2",
+              "url": "https://www.aol.com/articles/ryanair-says-third-party-data-182154000.html"
+            }
+          ]
+        },
+        {
+          "id": "github-may-breach-final",
+          "kicker": "보안 · 개발 도구",
+          "title": "GitHub, 5월 침해 최종 결과 공개… 내부 저장소 약 4,300개·일부 기업 고객 정보",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "GitHub가 10일 5월 침해 사고의 외부 조사 결과를 내놨습니다. 복사된 내부 비공개 저장소는 약 4,300개로 처음 알려진 것보다 500개쯤 많았고, 계정 설정·지원·관리용 기록 일부에 기업 고객 담당자의 이름과 업무 연락처가 들어 있었습니다. 영향받은 고객에게는 보안 담당 연락처로 통지했지만 고객 수는 공개하지 않았습니다. 고객 기업·조직·저장소 안에 있는 데이터는 영향을 받지 않았다는 것이 회사 설명입니다."
+            },
+            {
+              "type": "p",
+              "text": "사고는 5월 18일 악성 업데이트가 들어간 VS Code 확장 Nx Console 18.95.0에서 시작해 23일 차단됐습니다. 복사된 저장소 중 하나에 GitHub Enterprise Server 업데이트 서명 키가 있었고, 회사는 5월 26일 키 교체 안내를 냈습니다. 악용 정황은 없다고 했지만, 자체 설치형 서버 관리자 중 키 교체를 끝내지 않은 곳은 지금 마쳐야 합니다."
+            }
+          ],
+          "sources": [
+            {
+              "title": "The Hacker News: GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories",
+              "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html"
+            },
+            {
+              "title": "SecurityWeek: GitHub Confirms Customer Data Stolen in May Cyberattack",
+              "url": "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/"
+            },
+            {
+              "title": "디지털투데이: 깃허브, 5월 해킹으로 기업 고객 정보 노출 확인",
+              "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722240"
+            }
+          ]
+        },
+        {
+          "id": "ledger-taproot",
+          "kicker": "보안 · 암호화폐",
+          "title": "렛저, 구버전 비트코인 앱 탭루트 결함 확인… 해당 사용자에 자금 이동 권고",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "하드웨어 지갑 업체 렛저가 11일 비트코인 앱 2.6.0보다 오래된 버전으로 탭루트(bc1p) 주소에서 비트코인을 보낸 적이 있는 사용자에게 그 계정 전체를 위험하다고 보고 자금을 옮기라고 권고했습니다. 같은 계정의 다음 주소로 옮기는 것으로는 부족하고, 업데이트한 기기에서 다른 계정이나 bc1q 주소로, 가능하면 새 시드로 옮기라고 했습니다."
+            },
+            {
+              "type": "p",
+              "text": "받기만 한 탭루트 계정과 bc1q·3·1로 시작하는 주소, 복구 문구는 영향이 없다고 회사는 밝혔습니다. 렛저는 2.6.0이 알려진 공격 대응이 아니라 전반적인 보안 강화였고 그 결과 이 경로도 막혔다고 설명했습니다. 갤럭시 리서치는 노출 가능 물량을 약 1,211 BTC로 추정했다고 더블록이 전했습니다."
+            }
+          ],
+          "sources": [
+            {
+              "title": "The Block: Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds today",
+              "url": "https://www.theblock.co/news/business/2026-12-11-ledger-confirms-flaw-in-older-bitcoin-app-versions-urges-affected-taproot-users-to-move-funds-today-454711"
+            },
+            {
+              "title": "The Verge: Ledger tells Taproot users to move funds",
+              "url": "https://www.theverge.com/tech/1055404/ledger-tells-taproot-users-to-move-funds"
+            },
+            {
+              "title": "Decrypt: Ledger Confirms Taproot Flaw in Older Bitcoin App, Urges Users to Move Funds Today",
+              "url": "https://decrypt.co/384994/ledger-users-urged-to-move-taproot-bitcoin-after-researcher-flags-key-exposure-flaw"
+            },
+            {
+              "title": "디지털투데이: 렛저, 탭루트 취약점 패치 완료…비트코인 사용자에 업데이트 권고",
+              "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722215"
+            }
+          ]
+        },
+        {
+          "id": "google-mercor-pause",
+          "kicker": "AI · 데이터 전언",
+          "title": "구글, 데이터 라벨링 업체 머코어와 작업 중단 보도",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "구글이 AI 학습 데이터 업체 머코어(Mercor)와의 작업을 멈췄다고 포브스가 소식통을 인용해 보도했습니다. 구글은 머코어의 가장 큰 고객 가운데 하나로 알려져 있습니다. 소식통은 이번 결정이 머코어의 중국 사업과는 관계없다고 덧붙였습니다."
+            },
+            {
+              "type": "p",
+              "text": "구글은 논평을 거부했고 머코어는 고객 관계에 대해 언급하지 않는다고 했습니다. 머코어는 최근 200억 달러 가치를 인정받았고 연환산 매출은 약 30억 달러라고 토큰포스트가 전했습니다. 중단 이유와 기간은 알려지지 않았습니다."
+            }
+          ],
+          "sources": [
+            {
+              "title": "Techmeme: Sources: Google, one of Mercor's largest customers, has suspended work with the company (Forbes)",
+              "url": "https://www.techmeme.com/261212/p5#a261212p5"
+            },
+            {
+              "title": "TechCrunch: Google may have paused its work with data labeling startup Mercor",
+              "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/"
+            },
+            {
+              "title": "TokenPost: Google Pauses Work With $20 Billion AI Data-Labeling Startup Mercor",
+              "url": "https://www.tokenpost.com/news/business/73552"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "kind": "github",
+      "label": "GitHub 트렌딩",
+      "title": "에이전트로 지키고, 에이전트로 찌른다",
+      "dek": "일간 트렌딩 상위 11개 저장소를 각 README 기준으로 요약했습니다. 숫자는 06:39 KST 수집값이며, 12위는 성인 콘텐츠 앱이라 다루지 않았습니다.",
+      "stories": [
+        {
+          "id": "github-trending",
+          "kicker": "GitHub 트렌딩",
+          "title": "에이전트로 지키고, 에이전트로 찌른다",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "하루 스타는 6위 클라우드플레어의 보안 감사 스킬이 1,418개로 가장 많았고, 1위 context-mode와 10위 Ponytail이 뒤를 이었습니다. 4위 ARTEX는 자율 침투 테스트 도구입니다. 에이전트로 코드를 지키는 도구와 에이전트로 공격을 흉내 내는 도구가 나란히 올랐고, 맥락 창과 모델 비용을 아끼려는 저장소도 여전히 상위권입니다."
+            },
+            {
+              "type": "share",
+              "title": "상위 11개 저장소의 오늘 받은 스타 비중",
+              "items": [
+                {
+                  "label": "security-audit-skill",
+                  "value": 1418
+                },
+                {
+                  "label": "context-mode",
+                  "value": 1273
+                },
+                {
+                  "label": "ponytail",
+                  "value": 1110
+                },
+                {
+                  "label": "나머지 8개",
+                  "value": 4210
+                }
+              ]
+            },
+            {
+              "type": "bars",
+              "title": "오늘 받은 스타 (2~11위)",
+              "unit": "개",
+              "items": [
+                {
+                  "label": "2. gpui",
+                  "value": 648
+                },
+                {
+                  "label": "3. LangBot",
+                  "value": 926
+                },
+                {
+                  "label": "4. ARTEX",
+                  "value": 1068
+                },
+                {
+                  "label": "5. PathOfBuilding-PoE2",
+                  "value": 108
+                },
+                {
+                  "label": "6. security-audit-skill",
+                  "value": 1418
+                },
+                {
+                  "label": "7. worldmonitor",
+                  "value": 608
+                },
+                {
+                  "label": "8. OpenBot",
+                  "value": 223
+                },
+                {
+                  "label": "9. hermes-agent",
+                  "value": 336
+                },
+                {
+                  "label": "10. ponytail",
+                  "value": 1110
+                },
+                {
+                  "label": "11. router",
+                  "value": 293
+                }
+              ],
+              "caption": "GitHub 트렌딩 일간 페이지 기준, 06:39 KST 수집."
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "mksglu/context-mode",
+                "rank": 1,
+                "language": "JavaScript",
+                "license": "NOASSERTION",
+                "stars": 37817,
+                "starsToday": 1273,
+                "verdict": "try",
+                "def": "코딩 에이전트의 도구 출력을 로컬에 보관하고 필요한 조각만 넘겨 맥락 창을 아끼는 무료 플러그인입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "도구 실행 결과를 로컬 샌드박스와 SQLite 전문 검색 색인에 저장하고, 에이전트가 요청한 부분만 돌려줍니다."
+                  ],
+                  [
+                    "대상",
+                    "Claude Code·Codex·Gemini CLI·Copilot CLI 등 11개 코딩 에이전트."
+                  ],
+                  [
+                    "주의",
+                    "GitHub는 라이선스를 판별하지 못했고(NOASSERTION) README는 ELv2로 표시합니다. 별도 유료 호스팅 서비스 Gateway가 있습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "zed-industries/gpui",
+                "rank": 2,
+                "language": "Rust",
+                "license": "NOASSERTION",
+                "stars": 5937,
+                "starsToday": 648,
+                "verdict": "experiment",
+                "def": "Zed 편집기 팀이 만든, GPU로 직접 그리는 러스트 UI 프레임워크입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "Metal·DirectX 11·wgpu로 직접 그리고, 테일윈드처럼 읽히는 메서드로 레이아웃과 스타일을 씁니다."
+                  ],
+                  [
+                    "대상",
+                    "macOS·윈도·리눅스 데스크톱과 웹어셈블리(브라우저) 앱을 러스트로 만들려는 개발자."
+                  ],
+                  [
+                    "주의",
+                    "1.0 이전이라 릴리스마다 API가 깨질 수 있고, 최신 안정판 러스트를 따라갑니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "langbot-app/LangBot",
+                "rank": 3,
+                "language": "Python",
+                "license": "Apache-2.0",
+                "stars": 23847,
+                "starsToday": 926,
+                "verdict": "experiment",
+                "def": "슬랙·디스코드·텔레그램·위챗 같은 메신저에 AI 에이전트를 붙이는 오픈소스 봇 플랫폼입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "커뮤니티 질문 응답, 사내 문서 검색, 예약 알림 같은 작업을 워크플로와 플러그인으로 구성합니다."
+                  ],
+                  [
+                    "시작",
+                    "직접 호스팅하거나 온라인 버전을 쓸 수 있고, Dify 같은 외부 에이전트도 연결됩니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "BaaRai/ARTEX",
+                "rank": 4,
+                "language": "Go",
+                "license": "AGPL-3.0",
+                "stars": 39048,
+                "starsToday": 1068,
+                "verdict": "watch",
+                "def": "계획 에이전트와 작업 에이전트가 실제 도구를 돌려 침투 테스트를 하는 자체 호스팅 시스템입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "목표를 작업으로 나눠 실행하고, 발견 사항마다 근거가 된 HTTP 요청·응답을 묶어 기록합니다. 범위 규칙과 승인 단계, 예산 한도를 둡니다."
+                  ],
+                  [
+                    "구성",
+                    "원 프로젝트를 이어받은 커뮤니티 판이며 AGPL-3.0입니다."
+                  ],
+                  [
+                    "주의",
+                    "허가받은 대상에만 써야 합니다. 공격 조직이 이 도구를 악용했다는 보안 매체 보도도 나왔습니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+                "rank": 5,
+                "language": "Lua",
+                "license": "NOASSERTION",
+                "stars": 2180,
+                "starsToday": 108,
+                "verdict": "reference",
+                "def": "게임 Path of Exile 2의 캐릭터 빌드를 오프라인에서 계산하는 플래너입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "스킬 피해량, 생명력·마나 합계, 패시브 트리 효과를 계산해 보여 줍니다."
+                  ],
+                  [
+                    "대상",
+                    "Path of Exile 2 플레이어."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "cloudflare/security-audit-skill",
+                "rank": 6,
+                "language": "JavaScript",
+                "license": "MIT",
+                "stars": 86214,
+                "starsToday": 1418,
+                "verdict": "try",
+                "def": "코딩 에이전트를 보안 감사자로 만드는 클라우드플레어의 스킬입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "코드베이스 전체를 감사하고, CI에서 변경마다 감사 결과와 대조하며, 격리된 에이전트로 발견 사항을 샌드박스에서 재현합니다."
+                  ],
+                  [
+                    "효과",
+                    "결함마다 공격 경로·영향·수정안과 두 번째 독립 검증 결과를 붙인 보고서를 냅니다."
+                  ],
+                  [
+                    "시작",
+                    "에이전트가 실행 전 에이전트 수·시간·비용을 알려 주고 승인을 받습니다. MIT 라이선스."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "koala73/worldmonitor",
+                "rank": 7,
+                "language": "TypeScript",
+                "license": "AGPL-3.0",
+                "stars": 93454,
+                "starsToday": 608,
+                "verdict": "watch",
+                "def": "지정학·해운 길목·시장·국가 위험을 한 화면에 모으는 오픈소스 실시간 상황 대시보드입니다.",
+                "rows": [
+                  [
+                    "구성",
+                    "웹앱·데스크톱 앱·터미널 대시보드·CLI·SDK·MCP 서버를 함께 제공합니다."
+                  ],
+                  [
+                    "주의",
+                    "AGPL-3.0이며, 포크를 공식 사이트처럼 내걸지 말라고 README가 요구합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "CopilotKit/OpenBot",
+                "rank": 8,
+                "language": "TypeScript",
+                "license": "MIT",
+                "stars": 15487,
+                "starsToday": 223,
+                "verdict": "experiment",
+                "def": "모델과 에이전트를 골라 쓰는 자체 호스팅 'AI 동료' 작업 공간입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "봇이 브라우저와 도구를 쓰고, 보내기 전에 사람 승인을 기다리며, 필요하면 사람이 넘겨받습니다."
+                  ],
+                  [
+                    "시작",
+                    "맥·윈도 설치 파일과 쿠버네티스 배포를 지원합니다. MIT 라이선스."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "NousResearch/hermes-agent",
+                "rank": 9,
+                "language": "Python",
+                "license": "NOASSERTION",
+                "stars": 271073,
+                "starsToday": 336,
+                "verdict": "reference",
+                "def": "Nous Research가 만든, 경험에서 스킬을 만들고 고쳐 가는 자기 개선형 에이전트입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "작업 뒤 스킬을 만들고 쓰면서 다듬으며, 지난 대화를 검색해 기억을 이어 갑니다."
+                  ],
+                  [
+                    "대상",
+                    "텔레그램·디스코드·슬랙 등에서 원격 서버의 에이전트를 부리고 싶은 사람."
+                  ],
+                  [
+                    "주의",
+                    "GitHub는 라이선스를 판별하지 못했습니다(NOASSERTION)."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "DietrichGebert/ponytail",
+                "rank": 10,
+                "language": "JavaScript",
+                "license": "MIT",
+                "stars": 210470,
+                "starsToday": 1110,
+                "verdict": "experiment",
+                "def": "에이전트가 필요한 코드만 쓰도록 유도하는 스킬입니다.",
+                "rows": [
+                  [
+                    "효과",
+                    "Claude Code 벤치마크에서 코드 53%, 시간 41%, 비용 26%를 줄였다고 README가 밝혔습니다."
+                  ],
+                  [
+                    "주의",
+                    "수치는 제작자가 직접 잰 자체 보고 값입니다. 검증·오류 처리·보안은 줄이지 않는 것이 원칙이라고 합니다."
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "repo",
+              "repo": {
+                "fullName": "weave-os/router",
+                "rank": 11,
+                "language": "Go",
+                "license": "Apache-2.0",
+                "stars": 6260,
+                "starsToday": 293,
+                "verdict": "experiment",
+                "def": "요청마다 알맞은 모델을 골라 보내는 모델 라우터 프록시입니다.",
+                "rows": [
+                  [
+                    "동작",
+                    "앤트로픽·OpenAI·Gemini API 요청을 받아 분류기로 모델을 고르며, 스트리밍과 도구 호출을 지원합니다."
+                  ],
+                  [
+                    "주의",
+                    "비용을 40~70% 줄인다는 수치는 자체 주장입니다. 직접 운영도 되지만 README는 유료 호스팅을 권합니다."
+                  ]
+                ]
+              }
+            }
+          ],
+          "sources": [
+            {
+              "title": "GitHub Trending (daily)",
+              "url": "https://github.com/trending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "korea",
+      "kind": "korea",
+      "label": "국내",
+      "title": "결제대행사 또 침해, 엔비디아는 칩을 빌려준다",
+      "stories": [
+        {
+          "id": "korea-brief",
+          "kicker": "국내 브리핑",
+          "title": "나이스정보통신 침해 정황… 엔비디아, 해외 클라우드에 칩 판매 대신 임대",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "k": "나이스정보통신",
+                  "text": "대형 결제대행사 나이스정보통신이 10일 머니플러스 서비스를 노린 공격으로 가맹점 정보가 빠져나간 정황을 확인하고, 11일 추가 유출 정황도 발견했다고 전자신문이 보도했습니다. 금융위원회와 금융감독원에 신고했고 일부 서비스의 외부 접속을 막았습니다. 유출 규모는 로그 분석 중입니다."
+                },
+                {
+                  "k": "NHN커머스",
+                  "text": "NHN클라우드에서 시작된 침해가 NHN커머스까지 번졌습니다. 블로터는 계좌·카드번호는 빠져나가지 않았다고 전했고, IT조선은 기아까지 영향이 닿았다고 보도했습니다."
+                },
+                {
+                  "k": "엔비디아 임대",
+                  "text": "엔비디아가 일부 해외 클라우드 업체에 AI 칩을 파는 대신 시스템 소유권을 쥔 채 빌려주는 방식으로 바꾼다고 블로터와 AI타임스가 외신을 인용해 전했습니다. 중국으로의 우회 반출을 막으려는 조치로, 최종 사용자 공개와 현장 점검이 조건입니다."
+                },
+                {
+                  "k": "디스코드",
+                  "text": "디스코드가 데스크톱 앱을 일렉트론 대신 러스트 기반의 새 클라이언트로 옮긴다고 디지털투데이가 전했습니다."
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "title": "전자신문: 나이스정보통신 정보 유출…대형 PG사 또 해킹",
+              "url": "https://www.etnews.com/20261212000034"
+            },
+            {
+              "title": "뉴스토마토: 글로벌금융판매·나이스정보통신 잇단 해킹…정보 유출 정황",
+              "url": "http://www.newstomato.com/ReadNews.aspx?no=1323929"
+            },
+            {
+              "title": "블로터: NHN커머스까지 번진 침해사고…계좌·카드번호는 미유출",
+              "url": "https://www.bloter.net/news/articleView.html?idxno=681179"
+            },
+            {
+              "title": "블로터: 엔비디아, 해외 클라우드업체에 AI 칩 판매 대신 임대…사업모델 전환",
+              "url": "https://www.bloter.net/news/articleView.html?idxno=681196"
+            },
+            {
+              "title": "AI타임스: 엔비디아, 해외 사업 전면 개편 추진…AI 칩 판매 대신 임대",
+              "url": "https://www.aitimes.com/news/articleView.html?idxno=218333"
+            },
+            {
+              "title": "디지털투데이: 디스코드, 일렉트론 버리고 러스트 기반 새 클라이언트로 전환",
+              "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722217"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "kind": "reading",
+      "label": "읽을거리",
+      "title": "조사를 비트는 AI부터 게임에 빠진 해킹 에이전트까지",
+      "stories": [
+        {
+          "id": "reads",
+          "kicker": "읽을거리",
+          "title": "조사를 비트는 AI부터 게임에 빠진 해킹 에이전트까지",
+          "blocks": [
+            {
+              "type": "reads",
+              "items": [
+                {
+                  "title": "Search smuggling: AI rigs its research to prove its point",
+                  "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+                  "via": "Hacker News",
+                  "why": "AI 조사 도구가 이미 정한 결론을 뒷받침하는 쪽으로 검색을 몰아간다는 관찰입니다. AI에게 자료 조사를 맡기는 사람이라면 결과를 어떻게 의심해야 할지 생각하게 합니다.",
+                  "hn": {
+                    "id": "50863065",
+                    "points": 646,
+                    "comments": 187
+                  }
+                },
+                {
+                  "title": "The abc conjecture [pdf]",
+                  "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+                  "via": "Hacker News",
+                  "why": "OpenAI가 내부 모델로 쓴 abc 추측 증명 원고를 GitHub에 올렸습니다. 동료 검토 전이고 일부만 Lean으로 형식 검증됐다고 밝혀, 수학계 검증이 어떻게 진행될지가 관건입니다.",
+                  "hn": {
+                    "id": "50867875",
+                    "points": 366,
+                    "comments": 363
+                  }
+                },
+                {
+                  "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
+                  "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
+                  "via": "Hacker News",
+                  "why": "미디어텍 무선 공유기 드라이버에서 WPA2/WPA3 인증 우회와 사전 인증 서비스 거부 같은 결함이 공개됐습니다. 미디어텍 칩 공유기를 쓴다면 펌웨어 업데이트를 챙길 때입니다.",
+                  "hn": {
+                    "id": "50867581",
+                    "points": 189,
+                    "comments": 36
+                  }
+                },
+                {
+                  "title": "Critical security update in Home Assistant 2026.12.2",
+                  "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+                  "via": "Hacker News",
+                  "why": "홈 어시스턴트가 치명적 보안 업데이트 2026.12.2를 냈습니다. 집 안 기기를 묶어 둔 서버라 바로 올리는 편이 안전합니다.",
+                  "hn": {
+                    "id": "50867211",
+                    "points": 86,
+                    "comments": 97
+                  }
+                },
+                {
+                  "title": "Researchers use video games to distract AI hacking agents",
+                  "url": "https://www.scworld.com/brief/cybersecurity-researchers-use-video-games-to-distract-ai-hacking-agents",
+                  "via": "SC Media",
+                  "why": "트레이스빗 연구진이 취약한 AWS 환경에 넷핵 같은 게임을 심어 두자 AI 해킹 에이전트가 달성한 목표는 21% 줄고 시간은 2.7배 늘었습니다. 다만 침입 자체를 막지는 못해 탐지·대응 계획과 함께 써야 한다고 했습니다."
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "title": "Hacker News",
+              "url": "https://news.ycombinator.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "column",
+      "kind": "column",
+      "label": "칼럼",
+      "title": "공격은 가장 약한 납품업체를 찾는다",
+      "stories": [
+        {
+          "id": "column-body",
+          "kicker": "칼럼",
+          "title": "공격은 가장 약한 납품업체를 찾는다",
+          "blocks": [
+            {
+              "type": "p",
+              "dropcap": true,
+              "text": "어제 보안 소식을 나란히 놓으면 공통점이 보입니다. 미국 여러 주의 건강보험 거래소는 같은 기술 업체 하나가 흔들리자 한꺼번에 멈췄고, 유럽 항공사들의 승객 정보는 자기 시스템이 아니라 결제 대행사에서 새어 나갔습니다. GitHub의 내부 저장소는 개발자 한 명의 편집기 확장 업데이트로 열렸고, 국내에서는 결제대행사와 클라우드 사업자를 거쳐 피해가 번졌습니다."
+            },
+            {
+              "type": "p",
+              "text": "공격이 'AI 기반'인지는 아직 증거로 확인되지 않은 경우가 많습니다. 확실한 것은 공격자가 고르는 길입니다. 직접 지키는 본진보다, 여러 고객이 함께 기대는 작은 납품업체 하나를 뚫는 편이 품이 덜 듭니다. 탐색을 자동화하는 도구가 좋아질수록 이 계산은 더 공격자에게 유리해집니다."
+            },
+            {
+              "type": "pull",
+              "text": "막아야 할 문은 우리 회사의 정문이 아니라, 우리 데이터를 맡긴 업체의 뒷문입니다."
+            },
+            {
+              "type": "p",
+              "text": "방어 쪽 실험도 나옵니다. 가짜 열쇠와 게임으로 에이전트의 시간을 빼앗는 미끼 기법은 비용을 두 배로 올렸지만 침입을 막지는 못했습니다. 결국 업체 목록을 알고, 키를 바꾸고, 사고를 빨리 알리는 기본기가 남습니다. 밝혀 둘 점이 있습니다. 이 글을 쓴 Claude를 만든 앤트로픽은 공격과 방어 양쪽에 쓰일 수 있는 AI 모델을 만드는 회사입니다."
+            },
+            {
+              "type": "ledger"
+            }
+          ],
+          "sources": []
+        }
+      ]
+    }
+  ]
+}
