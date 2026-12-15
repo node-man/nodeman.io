@@ -1,0 +1,2708 @@
+{
+ "version": 1,
+ "date": "2026-12-16",
+ "collectedAt": "2026-12-15T21:40:08.360Z",
+ "collector": "scripts/radar/collect.mjs",
+ "summary": {
+  "github": "ok",
+  "hn": "ok",
+  "feeds": {
+   "techmeme": "ok",
+   "techcrunch": "ok",
+   "theverge": "ok",
+   "electrek": "ok",
+   "gnews-us": "ok",
+   "gnews-kr": "failed",
+   "geeknews": "ok",
+   "etnews": "ok",
+   "bloter": "ok",
+   "digitaltoday": "ok"
+  }
+ },
+ "github": {
+  "id": "github",
+  "name": "GitHub Trending (daily, all languages)",
+  "url": "https://github.com/trending?since=daily",
+  "status": "ok",
+  "checks": [],
+  "fetchedAt": "2026-12-15T21:40:08.360Z",
+  "httpDate": "Tue, 15 Dec 2026 21:39:07 GMT",
+  "cacheAge": null,
+  "count": 11,
+  "repos": [
+   {
+    "rank": 1,
+    "fullName": "BitterSecurity/Decepticon",
+    "url": "https://github.com/BitterSecurity/Decepticon",
+    "description": "Autonomous Hacking Agent for Red Team",
+    "language": "Python",
+    "stars": 15763,
+    "forks": 2823,
+    "starsToday": 1689,
+    "api": {
+     "error": "HTTP 500"
+    },
+    "readme": "[![English](https://img.shields.io/badge/Language-English-blue?style=for-the-badge)](README.md)\n[![한국어](https://img.shields.io/badge/Language-한국어-red?style=for-the-badge)](README_KO.md)\n\n<div align=\"center\">\n  <img src=\"assets/logo_banner.png\" alt=\"Decepticon Logo\">\n</div>\n\n<h1 align=\"center\">Decepticon — Autonomous Red Team Agent</h1>\n\n> **Project status:** We’re porting all of Decepticon to Rust. We’re also building a desktop app for Windows, Linux, and macOS.\n\n<p align=\"center\"><i>\"Another AI hacker? Let us guess — it runs nmap and writes a report.\"</i></p>\n\n<div align=\"center\">\n\n<a href=\"https://trendshift.io/repositories/15987?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15987\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/15987\" alt=\"BitterSecurity%2FDecepticon | Trendshift\" width=\"250\" height=\"55\"/></a>\n<a href=\"https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python\" alt=\"BitterSecurity%2FDecepticon | Trendshift\" width=\"250\" height=\"55\"/></a>\n\n<br/>\n\n<a href=\"https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE\">\n  <img src=\"https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&color=blue\" alt=\"License: Apache 2.0\">\n</a>\n<a href=\"https://github.com/BitterSecurity/Decepticon/stargazers\">\n  <img src=\"https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&color=yellow\" alt=\"Stargazers\">\n</a>\n<a href=\"https://github.com/BitterSecurity/Decepticon/graphs/contributors\">\n  <img src=\"https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&color=orange\" alt=\"Contributors\">\n</a>\n\n<br/>\n\n<a href=\"https://discord.gg/TZUYsZgrRG\">\n  <img src=\"https://img.shields.io/badge/Discord-Join%20Us-7289DA?logo=discord&logoColor=white&style=for-the-badge\" alt=\"Join us on Discord\">\n</a>\n<a href=\"https://decepticon.red\">\n  <img src=\"https://img.shields.io/badge/Website-decepticon.red-brightgreen?logo=vercel&logoColor=white&style=for-the-badge\" alt=\"Website\">\n</a>\n<a href=\"https://docs.decepticon.red\">\n  <img src=\"https://img.shields.io/badge/Docs-docs.decepticon.red-8B5CF6?logo=bookstack&logoColor=white&style=for-the-badge\" alt=\"Documentation\">\n</a>\n</div>\n\n<br/>\n\n<div align=\"center\">\n  <p><strong>Open-source CLI demo</strong></p>\n  <video src=\"https://github.com/user-attachments/assets/b3fd40d8-e859-4a39-97f4-bd825694ad96\" width=\"800\" controls></video>\n</div>\n\n---\n\n## Coming soon: Self-hosted web workspace\n\nThe desktop app is taking longer than I thought. In the meantime, I figured I’d release the web app we used to charge for as a free, self-hosted Docker image.\n\nThe web workspace brings the terminal, browser, Ghidra, and BloodHound together in one place. You can watch the agents use them live, right from your browser.\n\n**[Try the interactive preview](https://decepticon.red/#workspace-preview)**\n\n### WEB DEMO\n\n<div align=\"center\">\n  <video src=\"https://github.com/user-attachments/assets/f50fdac0-9b8e-41ba-ad38-93bcb51ad1d0\" width=\"800\" controls></video>\n</div>\n\n![Decepticon workspace replay](assets/web-preview/01-workspace.png)\n\n![Operation plan in the sample workspace](assets/web-preview/02-operation-plan.png)\n\n![Saved browser view in the sample workspace](assets/web-preview/03-browser-view.png)\n\n---\n\n## Install\n\nThese commands install the current OSS release. The launcher starts the\nservices on your machine with Docker Compose and opens the terminal CLI.\n\n**Prerequisites**: [Docker](https://docs.docker.com/get-docker/) and Docker Compose v2.\nSupported on macOS (Apple Silicon + Intel), Linux (amd64 + arm64), and Windows (amd64 + arm64) — native via PowerShell or via WSL2 (Ubuntu / Kali).\n\n**macOS / Linux / WSL2**\n```bash\ncurl -fsSL https://decepticon.red/install | bash\ndecepticon onboard   # Interactive setup wizard (provider, API key, model profile)\ndecepticon           # Start the core stack and drop into the terminal CLI\n```\n\nThe default start brings up the local core services (LiteLLM, PostgreSQL,\nNeo4j, Skillogy, LangGraph, and sandbox) and launches the terminal CLI.\nSpecialist workloads (BloodHound CE, Sliver C2, REA/Ghidra) start on demand.\n\n**Windows (PowerShell, native)**\n```powershell\nirm https://decepticon.red/install.ps1 | iex\ndecepticon onboard\ndecepticon\n```\n\n→ **[Quick start](docs/getting-started.md)** · **[Full setup walkthrough](docs/setup-guide.md)**\n\n### Inside the interactive CLI\n\nType `/` to browse commands, select with Up/Down, then press Enter. Tab completes\nthe selected command; aliases also appear in help and autocomplete.\n\n| Command | Use |\n|---------|-----|\n| `/help`, `/shortcuts` | Discover commands or keyboard shortcuts |\n| `/model`, `/status` | Choose a configured model or inspect session connections |\n| `/plan` | Enter optional Plan mode, then send your planning message |\n| `/mode red`, `/mode blue` | Return to Red or select Blue investigation |\n| `/new` | Start a fresh conversation in the same engagement and mode when idle |\n| `/sessions`, `/resume` | Browse saved conversations or continue paused work |\n| `/version` (`/about`), `/pwd` (`/cwd`) | Check the running version and workspace paths |\n| `/quit`, `/exit` | Leave the chat; services and server work keep running |\n\nEnter sends; Shift+Enter, Alt+Enter or Ctrl+J adds a line. Up/Down recalls input\nhistory at the first/last input row; Ctrl+R searches it. Esc closes focused UI\nfirst, then pauses active work; `/resume` continues it. Ctrl+A moves to the start\nof the current line. Use `/queue` to review waiting messages before `/new`.\n\n`/new` preserves saved conversations and terminal scrollback; it does not create\nanother engagement or change target authorization. `/plan` and `/new` take no\narguments.\n\nThe new shortcuts and slash con",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 2,
+    "fullName": "heygen-com/hyperframes",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+    "language": "TypeScript",
+    "stars": 106520,
+    "forks": 10077,
+    "starsToday": 3188,
+    "api": {
+     "stars": 106522,
+     "forks": 10077,
+     "license": "Apache-2.0",
+     "createdAt": "2026-03-10T01:51:06Z",
+     "pushedAt": "2026-12-15T21:39:50Z",
+     "topics": [
+      "agent-skills",
+      "ai",
+      "ai-agents",
+      "ai-video",
+      "ai-video-editor",
+      "animation",
+      "claude-code",
+      "ffmpeg",
+      "gsap",
+      "html",
+      "html-to-video",
+      "mcp",
+      "motion-graphics",
+      "puppeteer",
+      "remotion-alternative",
+      "rendering",
+      "typescript",
+      "video-editing",
+      "video-editor",
+      "video-generation"
+     ],
+     "homepage": "https://hyperframes.studio",
+     "openIssues": 316,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/logo/dark.svg\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"docs/logo/light.svg\">\n    <img alt=\"HyperFrames\" src=\"docs/logo/light.svg\" width=\"300\">\n  </picture>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://skills.sh/heygen-com/hyperframes\"><img src=\"https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fskills.sh%2Fapi%2Fbadge%2Fheygen-com%2Fhyperframes\" alt=\"Skills downloads\"></a>\n  <a href=\"https://www.star-history.com/heygen-com/hyperframes\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=heygen-com/hyperframes&type=rank&theme=dark\"><img alt=\"GitHub top repository global rank\" src=\"https://api.star-history.com/badge?repo=heygen-com/hyperframes&type=rank\" height=\"36\"></picture></a>\n  <a href=\"https://www.npmjs.com/package/hyperframes\"><img src=\"https://img.shields.io/npm/v/hyperframes.svg?style=flat\" alt=\"npm version\"></a>\n  <a href=\"https://www.npmjs.com/package/hyperframes\"><img src=\"https://img.shields.io/npm/dm/hyperframes.svg?style=flat\" alt=\"npm downloads\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-Apache%202.0-blue.svg\" alt=\"License\"></a>\n  <a href=\"https://nodejs.org\"><img src=\"https://img.shields.io/badge/node-%3E%3D22.19-brightgreen\" alt=\"Node.js\"></a>\n  <a href=\"https://discord.gg/fzbdWyjphr\"><img src=\"https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white\" alt=\"Discord\"></a>\n</p>\n\n<p align=\"center\"><b>The open-source AI video editor: create, edit, remake.</b></p>\n\n<p align=\"center\">Write HTML. Render video. Built for agents.</p>\n\n<p align=\"center\">\n  <a href=\"https://hyperframes.studio/agent?src=github-readme-top&utm_source=github&utm_medium=readme&utm_content=top\"><img src=\"docs/readme/try-in-browser.svg\" height=\"56\" alt=\"Try it free in your browser\"></a>&nbsp;&nbsp;\n  <a href=\"https://hyperframes.studio/studio/download?src=github-readme-download-top&utm_source=github&utm_medium=readme&utm_content=download-top\"><img src=\"docs/readme/download-app.svg\" height=\"56\" alt=\"Download for Mac, Windows and Linux\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://hyperframes.heygen.com/quickstart?utm_source=github&utm_medium=readme\">Quickstart</a> ·\n  <a href=\"https://hyperframes.heygen.com/examples?utm_source=github&utm_medium=readme\">Showcase</a> ·\n  <a href=\"https://hyperframes.heygen.com/catalog/blocks/data-chart?utm_source=github&utm_medium=readme\">Catalog</a> ·\n  <a href=\"https://hyperframes.heygen.com/introduction?utm_source=github&utm_medium=readme\">Docs</a> ·\n  <a href=\"https://discord.gg/fzbdWyjphr\">Discord</a> ·\n  <a href=\"https://x.com/HyperFrames_\">X</a> ·\n  <a href=\"https://www.youtube.com/@HyperFrames_Official\">YouTube</a>\n</p>\n\n<p align=\"center\"><a href=\"https://static.heygen.ai/hyperframes-oss/site/studio-launch-nib-sf-audio.mp4\"><picture><source type=\"image/avif\" srcset=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-26s-v3.avif\"><img src=\"https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-v1.webp\" width=\"800\" alt=\"HyperFrames Studio, the AI video editor: ask for a launch video, get an editable project, then mark one word and the agent changes just that\"></picture></a></p>\n\nHyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to the frame: ask for a bigger title, a faster cut or new captions, and it changes just that.\n\nUnderneath, HyperFrames is a free, open-source framework (Apache 2.0) for turning HTML, CSS, JavaScript, media and seekable animations into deterministic MP4 videos. Use it locally with the CLI, from AI coding agents like Claude Code, Codex and Cursor with skills, or as the rendering core behind hosted authoring workflows. No React required.\n\n## Four ways to use it\n\n|                                        | Best for                                                                                                                                                                  | Start                                                                                                                                                                                                      |\n| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **HyperFrames Studio in your browser** | Anyone, no code, nothing to install. Describe a video or drop in your footage, and the built-in HyperFrames agent makes and edits it. Sign in with a free HeyGen account. | [Try it free in your browser](https://hyperframes.studio/agent?src=github-readme-ways-web&utm_source=github&utm_medium=readme&utm_content=ways-web)                                                        |\n| **HyperFrames Studio app**             | The same editor as an app on your computer. Edit by typing or pointing, with the built-in agent or your own Claude Code or Codex.                                         | [Download for Mac, Windows or Linux](https://hyperframes.studio/studio/download?src=github-readme-ways-desktop&utm_source=github&utm_medium=readme&utm_content=ways-desktop) (free plan)                   |\n| **Your coding agent or the CLI**       | Claude Code, Codex, Cursor, Gemini CLI and other agents, or the `hyperframes` CLI by hand.                                                                                | `npx skills add heygen-com/hyperframes`                                                                                                            ",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 3,
+    "fullName": "NousResearch/hermes-agent",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "description": "The agent that grows with you",
+    "language": "Python",
+    "stars": 272946,
+    "forks": 62543,
+    "starsToday": 671,
+    "api": {
+     "stars": 272946,
+     "forks": 62543,
+     "license": "NOASSERTION",
+     "createdAt": "2025-07-22T22:22:28Z",
+     "pushedAt": "2026-12-15T21:39:28Z",
+     "topics": [
+      "ai",
+      "ai-agent",
+      "ai-agents",
+      "anthropic",
+      "chatgpt",
+      "claude",
+      "claude-code",
+      "codex",
+      "hermes",
+      "hermes-agent",
+      "llm",
+      "nous-research",
+      "openai"
+     ],
+     "homepage": "https://hermesagent.com",
+     "openIssues": 56395,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<p align=\"center\">\n  <img src=\"assets/banner.png\" alt=\"Hermes Agent\" width=\"100%\">\n</p>\n\n# Hermes Agent ☤\n<p align=\"center\">\n  <a href=\"https://hermes-agent.nousresearch.com/\">Hermes Agent</a> | <a href=\"https://hermes-agent.nousresearch.com/\">Hermes Desktop</a>\n</p>\n<p align=\"center\">\n  <a href=\"https://hermes-agent.nousresearch.com/docs/\"><img src=\"https://img.shields.io/badge/Docs-hermes--agent.nousresearch.com-FFD700?style=for-the-badge\" alt=\"Documentation\"></a>\n  <a href=\"https://discord.gg/NousResearch\"><img src=\"https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white\" alt=\"Discord\"></a>\n  <a href=\"https://github.com/NousResearch/hermes-agent/blob/main/LICENSE\"><img src=\"https://img.shields.io/badge/License-MIT-green?style=for-the-badge\" alt=\"License: MIT\"></a>\n  <a href=\"https://nousresearch.com\"><img src=\"https://img.shields.io/badge/Built%20by-Nous%20Research-blueviolet?style=for-the-badge\" alt=\"Built by Nous Research\"></a>\n  <a href=\"README.zh-CN.md\"><img src=\"https://img.shields.io/badge/Lang-中文-red?style=for-the-badge\" alt=\"中文\"></a>\n  <a href=\"README.ur-pk.md\"><img src=\"https://img.shields.io/badge/Lang-اردو-green?style=for-the-badge\" alt=\"اردو\"></a>\n  <a href=\"README.es.md\"><img src=\"https://img.shields.io/badge/Lang-Español-orange?style=for-the-badge\" alt=\"Español\"></a>\n</p>\n\n**The self-improving AI agent built by [Nous Research](https://nousresearch.com).** It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions. Run it on a $5 VPS, a GPU cluster, or serverless infrastructure that costs nearly nothing when idle. It's not tied to your laptop — talk to it from Telegram while it works on a cloud VM.\n\nUse any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://hermes-agent.nousresearch.com/docs/integrations/providers). Switch with `hermes model` — no code changes, no lock-in.\n\n<table>\n<tr><td><b>A real terminal interface</b></td><td>Full TUI with multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output.</td></tr>\n<tr><td><b>Lives where you do</b></td><td>Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process. Voice memo transcription, cross-platform conversation continuity.</td></tr>\n<tr><td><b>A closed learning loop</b></td><td>Agent-curated memory with periodic nudges. Autonomous skill creation after complex tasks. Skills self-improve during use. FTS5 session search with LLM summarization for cross-session recall. <a href=\"https://github.com/plastic-labs/honcho\">Honcho</a> dialectic user modeling. Compatible with the <a href=\"https://agentskills.io\">agentskills.io</a> open standard.</td></tr>\n<tr><td><b>Scheduled automations</b></td><td>Built-in cron scheduler with delivery to any platform. Daily reports, nightly backups, weekly audits — all in natural language, running unattended.</td></tr>\n<tr><td><b>Delegates and parallelizes</b></td><td>Spawn isolated subagents for parallel workstreams. In Desktop, choose their provider, model, and limits under Settings → Model → Subagents, then Apply the complete route. Write Python scripts that call tools via RPC, collapsing multi-step pipelines into zero-context-cost turns.</td></tr>\n<tr><td><b>Runs anywhere, not just your laptop</b></td><td>Six built-in terminal backends — local, Docker, SSH, Modal, Daytona, and Vercel Sandbox — plus plugin backends such as Singularity/Apptainer. Daytona and Modal offer serverless persistence — your agent's environment hibernates when idle and wakes on demand, costing nearly nothing between sessions. Run it on a $5 VPS or a GPU cluster.</td></tr>\n<tr><td><b>Research-ready</b></td><td>Batch trajectory generation, trajectory compression for training the next generation of tool-calling models.</td></tr>\n</table>\n\n---\n\n## Quick Install\n\n### Linux, macOS, WSL2\n\n```bash\ncurl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash\n```\n\n### Windows (native, PowerShell)\n\n> **Heads up:** Native Windows runs Hermes without WSL — CLI, gateway, TUI, and tools all work natively. If you'd rather use WSL2, the Linux/macOS one-liner above works there too. Found a bug? Please [file issues](https://github.com/NousResearch/hermes-agent/issues).\n\nRun this in PowerShell:\n\n```powershell\niex (irm https://hermes-agent.nousresearch.com/install.ps1)\n```\n\nThe source installer delegates Python 3.14, Node.js, npm, pnpm, ripgrep, FFmpeg,\nand Python dependencies to PM. If Git is absent, it stages the verified Git\nfor Windows archive in Hermes' tool store. It does not replace your system Git.\nSee [installation methods](https://hermes-agent.nousresearch.com/docs/getting-started/installation)\nfor the separate MSIX/App Installer package and its update ownership.\n\n> **Android / Termux:** A signed APT repository is available for aarch64 devices, with a `stable` channel (tagged releases) and a prerelease `canary` channel. The package includes Python, Node.js, and the TUI. Use the [Termux guide](https://hermes-agent.nousresearch.com/docs/getting-started/termux), not the desktop/server installer script.\n>\n> **Windows:** Native Windows is fully supported — the PowerShell one-liner above installs everything. If you'd rather use WSL2, the Linux command works there too. Native Windows install lives under `%LOCALAPPDATA%\\hermes`; WSL2 installs under `~/.hermes` as on Linux.\n\nAfter installation:\n\n```bash\nsource ~/.bashrc    # reload shell (or: source ~/.zshrc)\nhermes              # start chatting!\n```\n\n### Troubleshooting\n\n#### Windows Defender or antivirus flags `uv.exe` as malware\n\nIf your antivirus (Bitdefender, Windows Defender, etc.) quarantines `uv.exe` from the Hermes `bin` folder (`%LOCALAPPDATA%\\hermes\\bin\\uv.exe`), this is a **false posit",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 4,
+    "fullName": "horizon-rust/horizon",
+    "url": "https://github.com/horizon-rust/horizon",
+    "description": "Minecraft 26.3 rewritten in Rust.",
+    "language": "Rust",
+    "stars": 13882,
+    "forks": 2547,
+    "starsToday": 1215,
+    "api": {
+     "stars": 13882,
+     "forks": 2547,
+     "license": "NOASSERTION",
+     "createdAt": "2026-10-03T17:08:48Z",
+     "pushedAt": "2026-12-15T21:37:11Z",
+     "topics": [
+      "game-engine",
+      "gamedev",
+      "linux",
+      "minecraft",
+      "minecraft-java",
+      "reimplementation",
+      "rust",
+      "voxel",
+      "vulkan",
+      "wgpu"
+     ],
+     "homepage": "https://playhorizon.dev",
+     "openIssues": 1554,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/media/readme/title-dark.png\">\n    <img src=\"docs/media/readme/title-light.png\" alt=\"Horizon\" width=\"320\">\n  </picture>\n</p>\n\n<p align=\"center\">\n  <b>Minecraft 26.3, rewritten from scratch in Rust.</b><br>\n  Play on existing worlds and servers.\n</p>\n\n<p align=\"center\">\n  <a href=\"https://playhorizon.dev/download\"><img src=\"docs/media/readme/download-button.png\" alt=\"Download the Horizon launcher for Windows, macOS and Linux\" width=\"400\"></a><br>\n  <sub>You need your own copy of Minecraft: Java Edition. Download Horizon only from playhorizon.dev or this repository's <a href=\"https://github.com/horizon-rust/horizon/releases\">Releases</a>. Other sources are not Horizon. See <a href=\"docs/security.md#official-download-sources\">official download sources</a>.</sub>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://playhorizon.dev/docs/install\"><b>Install guide</b></a> ·\n  <a href=\"https://playhorizon.dev/docs/\"><b>Docs</b></a> ·\n  <a href=\"https://playhorizon.dev/mods\"><b>Mods</b></a> ·\n  <a href=\"https://discord.gg/playhorizon\"><b>Discord</b></a>\n</p>\n\n<p align=\"center\">\n  <img src=\"docs/media/readme/hero-lookout.webp\" alt=\"A player's view from a wooden lookout over a village: a friend in diamond armour sneaks at the edge while a creeper flashes white behind her, another friend rides a horse between the houses below, and forest, snowy peaks and the sea run to the horizon\" width=\"100%\">\n</p>\n\n<p align=\"center\">\n  <img src=\"docs/media/readme/signs.webp\" alt=\"Three wooden signs: 3.5x faster start than modded Java, 38 percent more FPS than Java with Sodium, and a mod API to port your mods to Rust\" width=\"100%\">\n</p>\n\n<p align=\"center\">\n  <sub>*Against Java Edition with Sodium, Lithium, FerriteCore and ImmediatelyFast on a Ryzen 7 9800X3D with an RTX 5080. More computers on the <a href=\"https://playhorizon.dev/benchmarks\">benchmarks page</a>.</sub>\n</p>\n\n<h2 align=\"center\">What you get</h2>\n\n- **Vanilla Minecraft:** survival, creative and hardcore in every dimension, with the same terrain, mobs, villagers and redstone. Your saves open as they are.\n- **Multiplayer:** play on vanilla and Horizon servers or over LAN, or share your world with friends by invite code. You can [host a server](https://playhorizon.dev/docs/hosting) too.\n- **Mods:** Horizon's own mod system, with mods like zoom and a minimap, and shader packs. Browse the [catalogue](https://playhorizon.dev/mods) or [make a mod](https://playhorizon.dev/docs/make-a-mod).\n- **Beyond vanilla:** terrain up to 1,024 chunks away, HDR, controller support, graphics presets and dynamic lights.\n- **Dedicated server:** Server software for high performance, low memory usage, and near instant startup. See [the server benchmark](docs/performance/server-benchmarks.md).\n\n<h2 align=\"center\">What you need</h2>\n\n- **Your own copy of Minecraft: Java Edition.** Horizon ships no Minecraft files. It builds them from the game you bought, so install version 26.3 and start it once.\n- **Windows, macOS or Linux:** Windows on x64 or ARM64, macOS 12 or later, Linux on x86-64.\n\n<h2 align=\"center\">Made by the Horizon Team</h2>\n\n<table align=\"center\">\n  <tr>\n    <td align=\"center\" width=\"140\"><a href=\"https://github.com/kacpherek\"><img src=\"https://github.com/kacpherek.png?size=160\" width=\"80\" alt=\"Kacper\"><br><b>Kacper</b></a></td>\n    <td align=\"center\" width=\"140\"><a href=\"https://github.com/Online5277\"><img src=\"https://github.com/Online5277.png?size=160\" width=\"80\" alt=\"Cosmic\"><br><b>Cosmic</b></a></td>\n    <td align=\"center\" width=\"140\"><a href=\"https://github.com/levzzz5154\"><img src=\"https://github.com/levzzz5154.png?size=160\" width=\"80\" alt=\"levzzz\"><br><b>levzzz</b></a></td>\n    <td align=\"center\" width=\"140\"><a href=\"https://github.com/rdbtCVS\"><img src=\"https://github.com/rdbtCVS.png?size=160\" width=\"80\" alt=\"rdbt\"><br><b>rdbt</b></a></td>\n    <td align=\"center\" width=\"140\"><a href=\"https://github.com/dezer-x\"><img src=\"https://github.com/dezer-x.png?size=160\" width=\"80\" alt=\"Anthony S\"><br><b>Anthony S</b></a></td>\n    <td align=\"center\" width=\"140\"><a href=\"https://github.com/NikitaMGrimm\"><img src=\"https://github.com/NikitaMGrimm.png?size=160\" width=\"80\" alt=\"Nikita\"><br><b>Nikita</b></a></td>\n    <td align=\"center\" width=\"140\"><a href=\"https://github.com/ludovic111\"><img src=\"https://github.com/ludovic111.png?size=160\" width=\"80\" alt=\"Ludovic Marie\"><br><b>Ludovic Marie</b></a><br><sub>Founder</sub></td>\n  </tr>\n</table>\n\n<p align=\"center\">\n  <sub>and everyone who has contributed</sub><br><br>\n  <a href=\"https://github.com/horizon-rust/horizon/graphs/contributors\">Everyone who has contributed to Horizon</a>\n</p>\n\n<p align=\"center\">\n  <sub>Sponsored by</sub><br><br>\n  <a href=\"https://blacksmith.sh\"><img src=\"docs/media/readme/blacksmith.png\" alt=\"CI powered by Blacksmith\" width=\"280\" align=\"middle\"></a>\n  &nbsp;&nbsp;&nbsp;&nbsp;\n  <a href=\"https://coderabbit.link/horizon\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/media/readme/coderabbit-dark.png\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"docs/media/readme/coderabbit-light.png\">\n      <img src=\"docs/media/readme/coderabbit-light.png\" alt=\"Code reviews by CodeRabbit\" width=\"260\" align=\"middle\">\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\">\n  <a href=\"docs/native-client.md#run-from-a-checkout\"><b>Build guide</b></a> ·\n  <a href=\"docs/README.md\"><b>Developer docs</b></a> ·\n  <a href=\"CONTRIBUTING.md\"><b>Contributing</b></a> ·\n  <a href=\"GOVERNANCE.md\"><b>Governance</b></a> ·\n  <a href=\"https://opencollective.com/horizonrust\"><b>Sponsor</b></a>\n</p>\n\n<sub>Horizon is released under the [GNU LGPL, version 3 or later](LICENSE), for the project's original work. Code merged before the move from MIT stays available under the [MIT licence](LICENSES/MIT.txt). Dependencies keep their own licences, see the [notices](THIRD_PARTY_NOTICES.md). Founded by [Ludovic Marie](https://lu4ov",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 5,
+    "fullName": "twobirdsfly/Hentai-Park",
+    "url": "https://github.com/twobirdsfly/Hentai-Park",
+    "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+    "language": "TypeScript",
+    "stars": 17235,
+    "forks": 2012,
+    "starsToday": 2655,
+    "api": {
+     "stars": 17235,
+     "forks": 2012,
+     "license": "AGPL-3.0",
+     "createdAt": "2026-10-11T04:00:54Z",
+     "pushedAt": "2026-12-15T05:46:03Z",
+     "topics": [],
+     "homepage": null,
+     "openIssues": 32,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "[简体中文](README.md) · [繁體中文](docs/i18n/zh-Hant/README.md) · [日本語](docs/i18n/ja/README.md) · [한국어](docs/i18n/ko/README.md) · [English](docs/i18n/en/README.md) · [Español](docs/i18n/es/README.md) · [Русский](docs/i18n/ru/README.md) · [العربية](docs/i18n/ar/README.md)\n\n<p align=\"center\"><img src=\"docs/images/banner.svg\" alt=\"HentaiPark · 18+\" width=\"100%\"></p>\n\n<p align=\"center\"><strong>成人内容聚合客户端。发现、阅读、观看与收藏，一站完成。</strong></p>\n\n<p align=\"center\">汇聚本子、里番、JAV、写真、视频、小说与游戏，跨站检索与内容管理贯穿阅读、观看和收藏。</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/twobirdsfly/Hentai-Park/releases/latest\"><img src=\"https://img.shields.io/github/v/release/twobirdsfly/Hentai-Park?label=Download&amp;color=C96442\" alt=\"Download\"></a>\n  <img src=\"https://img.shields.io/badge/18%2B-Adult_content-C96442\" alt=\"18+\">\n  <img src=\"https://img.shields.io/badge/Android_7.0%2B-333333\" alt=\"Android 7.0+\">\n</p>\n\n<p align=\"center\"><a href=\"https://github.com/twobirdsfly/Hentai-Park/releases/latest\">下载</a> · <a href=\"#screenshots\">产品演示</a> · <a href=\"#features\">功能</a> · <a href=\"#faq\">常见问题</a> · <a href=\"https://github.com/twobirdsfly/Hentai-Park/issues\">反馈</a></p>\n\n> **18+** 仅限成年人在当地法律允许的范围内使用。内容来自第三方站点；HentaiPark 不托管原站内容。\n\n## 下载与平台\n\n- **稳定版**：[v0.15.6](https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.15.6)\n- **体验版**：[v0.17.1](https://github.com/twobirdsfly/Hentai-Park/releases/tag/v0.17.1)\n\nHentaiPark 最初只为 Android 手机开发。**目前唯一推荐日常使用的是 Android 手机版。** 只有手机版的界面布局和操作体验经过真机实测与反复微调。Android 平板和其他各端都还处于原型验证阶段。\n\n- **Android 手机、Android 平板**：均可安装 Android 7.0+ APK，多数设备选 `arm64-v8a`。平板的大屏布局与交互仍在验证中。\n- **iPhone、iPad**：iOS 或 iPadOS 15 及以上可试用，IPA 需签名后安装。\n- **Windows**：按设备选择 x64 或 ARM64 安装程序或便携 ZIP。\n- **macOS**：原生客户端仍在开发，当前发布页暂无 macOS 安装包。\n- **Linux** 可在 Ubuntu 26.04 x86_64 上[本地构建和安装](docs/linux/DEVELOPMENT.md)原生预览版，发布页暂未提供安装包。\n- **Web**：可[自行部署](clients/web/DEPLOYMENT.md)供一人使用，远程访问需要实例凭据，建议使用 HTTPS，可信私网也可用 HTTP 直连。各端之间没有自动同步。\n\n[平台说明与安装方法](docs/PLATFORMS.md)\n\n<a id=\"screenshots\"></a>\n\n## 产品演示\n\nhttps://github.com/user-attachments/assets/165f1524-9084-4437-bebb-fa9e23ebd316\n\n## 快速上手\n\n1. 在「发现」选择内容分类，浏览站点，或搜索作品、标签、链接与番号。\n2. 打开作品阅读或播放；将作品加入「收藏」，需要离线时选择下载。\n3. 从主页「继续看 → 全部」接着看，在「收藏 → 更新」查看新章节。\n\n需要登录或代理的站点，可在「我的 → 站点」与「我的 → 网络」中设置。\n\n<a id=\"features\"></a>\n\n## 功能概览\n\n| 功能 | 使用体验 |\n| --- | --- |\n| 跨站检索 | 按二次元、三次元和媒体类型筛选，多站搜索；粘贴链接或番号直达作品。 |\n| 阅读与观看 | 吃瓜图文与视频；漫画滚动、翻页与双页阅读；视频选集、倍速和续播；小说书签、标注与朗读。 |\n| 收藏与追更 | 分组整理收藏，保留阅读进度，查看新章节，订阅作者、频道与关键词。 |\n| 在线游戏 | 免下载安装包游玩网页游戏，可切换全屏与虚拟按键。 |\n| 离线与导出 | 下载漫画、视频、音声、小说、帖子与文章附件和游戏资源；导入导出 CBZ，将已完成的图集章节导出 PDF。 |\n| 榜单与反搜 | 浏览本子、里番与 JAV 榜单，用图片查找作品线索。 |\n| 作品资料 | 浏览、搜索与筛选作品资料，查看榜单原站详情，选择详情与搜索站点。 |\n| 原站互动信息 | 查看支持站点的评论、回复与图片，在支持的直播间显示弹幕。 |\n| 翻译与过滤 | 翻译标题、章节名、简介、标签、评论、正文、文本字幕和弹幕；当前语言词包优先，按标签屏蔽内容。 |\n| 隐私与备份 | 应用锁、无痕浏览、封面模糊，以及支持平台上的防截屏；备份收藏、进度、订阅与设置。 |\n\n## 支持的站点与服务\n\n[查看完整站点清单、排行榜与图片反搜服务](docs/SITES.md)\n\n**第三方插件**由各自的作者独立发布和维护。README 中的仓库推荐仅供参考，安装插件或更新前，请自行判断其安全性。\n\n<a id=\"faq\"></a>\n\n## 必要限制与常见问题\n\n酒馆会把消息、对话历史、角色设定、用户人格及匹配的世界书内容发送给所选 AI 服务，可能产生费用。无痕对话不自动保存，生成回复时仍会发送这些内容。参见[酒馆与世界书](docs/SITES.md)。\n\n在线搜索联想默认关闭。开启后，站点可能在你提交搜索前收到输入内容。无痕模式会关闭在线联想，暂停自动检查订阅、书库、应用和插件更新。\n\n不同站点提供的阅读、播放、评论、订阅和下载能力各不相同，以应用内实际显示为准。站点更新可能要求先升级应用。\n\n图片反搜会将图片发送至所选服务；本机反搜历史未加密。手动登录时密码与 Cookie 可见，请留意屏幕分享。\n\n**站点打不开或内容不可用？**\n\n先检查网络，再按应用提示登录、完成年龄确认或站点验证。部分地区可能需要 VPN 或代理；内容与权限由原站决定。 可自动处理的生日验证只在本机已确认成年后填写固定日期 1999-12-31，不读取真实生日。\n\n**评论和弹幕可以发送吗？**\n\n评论、回复与直播弹幕仅供阅读。部分游戏资源站需要回复解锁时，会先显示回复内容，经你确认后才发送。\n\n**如何保留收藏和进度？**\n\n在「我的 → 备份」导出或恢复 .parkbak。恢复时会合并数据。备份不含下载文件，可选择携带 Cookie 等站点登录与确认状态，供其他设备复用，过期或绑定设备的会话可能需要重新验证。含站点账号或 Cookie 的备份必须加密。\n\n手动备份默认使用密码加密。仅在不含凭据时才可选择明文，备份仍可能包含角色和聊天记录。自动备份使用本机密钥加密。旧版明文文件不会随升级加密，请妥善保管。\n\nWeb 备份默认包含模型连接设置和参数。导出模型 API 密钥需明确勾选并加密。原生端的书库备份不包含模型密钥。\n\n在线游戏存档不包含在 .parkbak 中；游戏内单独导入导出仅覆盖 localStorage，不含 IndexedDB，导出文件未加密。\n\n**如何反馈问题？**\n\n通过 Issues 提供应用版本、站点名称和复现步骤。请隐藏账号、Cookie、Token、备份文件与完整签名链接。\n\n[日志说明](docs/DIAGNOSTICS.md)\n\n## Star History\n\n<a href=\"https://www.star-history.com/#twobirdsfly/Hentai-Park&amp;Date\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/svg?repos=twobirdsfly/Hentai-Park&amp;type=Date&amp;theme=dark\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://api.star-history.com/svg?repos=twobirdsfly/Hentai-Park&amp;type=Date\">\n    <img alt=\"Star 数量随日期变化\" src=\"https://api.star-history.com/svg?repos=twobirdsfly/Hentai-Park&amp;type=Date\">\n  </picture>\n</a>\n\n## 题外话\n\n本来只是朋友吐槽找资源太麻烦，想着写个小玩具给他用，没想到会有这么多人感兴趣。\n\n安卓版其实两周左右就写得差不多了，原本打算接着适配其他端，结果 Claude 封号、Gemini 隔三差五弹验证、GPT 随时降智，更新节奏拖慢了不少。目前推荐优先用安卓版。\n\n大家遇到问题欢迎提 [issue](https://github.com/twobirdsfly/Hentai-Park/issues)，也欢迎提 [PR](https://github.com/twobirdsfly/Hentai-Park/pulls) 帮助优化项目。\n\n---\n\n[AGPL-3.0 · 许可证](LICENSE) · [第三方声明](docs/licenses/README.md) · [平台说明](docs/PLATFORMS.md)\n",
+    "readmeTruncated": false
+   },
+   {
+    "rank": 6,
+    "fullName": "obra/superpowers",
+    "url": "https://github.com/obra/superpowers",
+    "description": "An agentic skills framework & software development methodology that works.",
+    "language": "Shell",
+    "stars": 338442,
+    "forks": 30202,
+    "starsToday": 589,
+    "api": {
+     "stars": 338443,
+     "forks": 30202,
+     "license": "MIT",
+     "createdAt": "2025-10-09T19:45:18Z",
+     "pushedAt": "2026-12-12T00:33:23Z",
+     "topics": [
+      "ai",
+      "brainstorming",
+      "coding",
+      "obra",
+      "sdlc",
+      "skills",
+      "subagent-driven-development",
+      "superpowers"
+     ],
+     "homepage": null,
+     "openIssues": 242,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "# Superpowers\n\nSuperpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.\n\n## Table of Contents\n\n- [How it works](#how-it-works)\n- [Commercial Services](#commercial-services)\n- [Getting Started](#installation)\n  - [Claude Code](#claude-code)\n  - [Antigravity](#antigravity)\n  - [Codex App](#codex-app)\n  - [Codex CLI](#codex-cli)\n  - [Cursor](#cursor)\n  - [Devin CLI](#devin-cli)\n  - [Factory Droid](#factory-droid)\n  - [Gemini CLI](#gemini-cli)\n  - [GitHub Copilot CLI](#github-copilot-cli)\n  - [Grok Build CLI](#grok-build-cli)\n  - [Kimi Code](#kimi-code)\n  - [OpenCode](#opencode)\n  - [Pi](#pi)\n  - [Qwen Code](#qwen-code)\n  - [Hermes Agent](#hermes-agent)\n  - [Muse](#muse)\n- [The Basic Workflow](#the-basic-workflow)\n- [When Something Goes Wrong](#when-something-goes-wrong)\n- [Community](#community)\n- [What's Inside](#whats-inside)\n- [Philosophy](#philosophy)\n- [Contributing](#contributing)\n- [Updating](#updating)\n- [License](#license)\n- [Visual companion telemetry](#visual-companion-telemetry)\n\n## How it works\n\nIt starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it *doesn't* just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do. \n\nOnce it's teased a spec out of the conversation, it shows it to you in chunks short enough to actually read and digest. \n\nAfter you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY. \n\nNext up, once you say \"go\", it launches a *subagent-driven-development* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.\n\nThere's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has Superpowers.\n\n## Commercial Services\n\nIf you're using Superpowers in enterprise and could benefit from commercial support, additional tooling, or managed spending, please don't hesitate to drop us a line at sales@primeradiant.com.\n\n## Installation\n\nInstallation differs by harness. If you use more than one, install Superpowers separately for each one.\n\n### Claude Code\n\nSuperpowers is available via the [official Claude plugin marketplace](https://claude.com/plugins/superpowers)\n\n#### Official Marketplace\n\n- Install the plugin from Anthropic's official marketplace:\n\n  ```bash\n  /plugin install superpowers@claude-plugins-official\n  ```\n\n#### Superpowers Marketplace\n\nThe Superpowers marketplace provides Superpowers and some other related plugins for Claude Code.\n\n- Register the marketplace:\n\n  ```bash\n  /plugin marketplace add obra/superpowers-marketplace\n  ```\n\n- Install the plugin from this marketplace:\n\n  ```bash\n  /plugin install superpowers@superpowers-marketplace\n  ```\n\n### Antigravity\n\nInstall Superpowers as a plugin from this repository:\n\n```bash\nagy plugin install https://github.com/obra/superpowers\n```\n\nAntigravity lists each installed skill's description, and the description of\nthe `using-superpowers` skill prompts the model to load that skill at the start\nof a conversation. Reinstall with the same command to update.\n\n### Codex App\n\nSuperpowers is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).\n\n- In the Codex app, click on Plugins in the sidebar.\n- You should see `Superpowers` in the Coding section.\n- Click the `+` next to Superpowers and follow the prompts.\n\n### Codex CLI\n\nSuperpowers is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).\n\n- Open the plugin search interface:\n\n  ```bash\n  /plugins\n  ```\n\n- Search for Superpowers:\n\n  ```bash\n  superpowers\n  ```\n\n- Select `Install Plugin`.\n\n### Cursor\n\n- In Cursor Agent chat, install from marketplace:\n\n  ```text\n  /add-plugin superpowers\n  ```\n\n- Or search for \"superpowers\" in the plugin marketplace.\n\n### Devin CLI\n\n- Install the plugin from this repository:\n\n  ```bash\n  devin plugins install obra/superpowers\n  ```\n\n- Update to the latest version with:\n\n  ```bash\n  devin plugins update superpowers\n  ```\n\n### Factory Droid\n\n- Register the marketplace:\n\n  ```bash\n  droid plugin marketplace add https://github.com/obra/superpowers\n  ```\n\n- Install the plugin:\n\n  ```bash\n  droid plugin install superpowers@superpowers\n  ```\n\n### Gemini CLI\n\n- Install the extension:\n\n  ```bash\n  gemini extensions install https://github.com/obra/superpowers\n  ```\n\n- Update later:\n\n  ```bash\n  gemini extensions update superpowers\n  ```\n\n### GitHub Copilot CLI\n\n- Register the marketplace:\n\n  ```bash\n  copilot plugin marketplace add obra/superpowers-marketplace\n  ```\n\n- Install the plugin:\n\n  ```bash\n  copilot plugin install superpowers@superpowers-marketplace\n  ```\n\n### Grok Build CLI\n\nSuperpowers is available via the [official Grok plugin marketplace](https://github.com/xai-org/plugin-marketplace).\n\n- Install the plugin from xAI's official marketplace:\n\n  ```bash\n  grok plugin install superpowers@xai-official --trust\n  ```\n\n- Or open the marketplace in the TUI, search for Superpowers, and install it:\n\n  ```text\n  /marketplace\n  ```\n\n### Kimi Code\n\nSuperpowers is available in Kimi Code's plugin marketplace.\n\n- Open Kimi Code's plugin manager:\n\n  ```text\n  /plugins\n  ```\n\n- Go to `Marketplace` > `Superpowers` and install it.\n\n- Or install directly from this repository:\n\n  ```text\n  /plugins install https://github.com/obra/superpowers\n  ```\n\n- Detailed docs: [docs/README.kimi.md](docs/README.kimi.md)\n\n### Op",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 7,
+    "fullName": "mksglu/context-mode",
+    "url": "https://github.com/mksglu/context-mode",
+    "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+    "language": "JavaScript",
+    "stars": 41094,
+    "forks": 2722,
+    "starsToday": 970,
+    "api": {
+     "stars": 41094,
+     "forks": 2722,
+     "license": "NOASSERTION",
+     "createdAt": "2026-02-23T05:56:28Z",
+     "pushedAt": "2026-12-15T21:17:09Z",
+     "topics": [
+      "antigravity",
+      "claude",
+      "claude-code",
+      "claude-code-hooks",
+      "claude-code-plugins",
+      "claude-code-skill",
+      "codex",
+      "codex-cli",
+      "context-mode",
+      "copilot",
+      "cursor-plugin",
+      "kiro",
+      "mcp",
+      "mcp-server",
+      "mcp-tools",
+      "openclaw",
+      "opencode",
+      "pi-agent",
+      "skills",
+      "zed-extension"
+     ],
+     "homepage": "https://contextmode.ai",
+     "openIssues": 51,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "# Context Mode\n\n**A free, local plugin for 11 coding agents. It keeps tool output out of your agent's context window and keeps all usage data on your machine. The plugin is free forever.**\n\n[![npm downloads](https://img.shields.io/npm/dt/context-mode?label=npm%20downloads)](https://www.npmjs.com/package/context-mode) [![GitHub stars](https://img.shields.io/github/stars/mksglu/context-mode?style=flat&color=yellow)](https://github.com/mksglu/context-mode) [![Discord](https://img.shields.io/discord/1478479412700909750?label=Discord&logo=discord&color=5865f2)](https://discord.gg/DCN9jUgN5v) [![License: ELv2](https://img.shields.io/badge/License-ELv2-blue.svg)](LICENSE)\n\n**40K GitHub stars · 1.2M npm downloads** (read 2026-12-15, [stats.json](stats.json)) · on the Hacker News front page and GitHub Trending: [charts and sources](#adoption-stars-and-npm-downloads)\n\n> The Context Mode plugin is free and local, with its source open on GitHub. **Context Mode Gateway** is a separate hosted service with its own account and subscription. It takes the same idea from tool output to the whole conversation: Gateway Recall keeps long sessions searchable, and Gateway Memory shares what your agents learn across sessions and tools. [See how the Gateway works](https://contextmode.ai/docs/how-saving-works?utm_source=github&utm_medium=readme&utm_content=quote)\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/readme/hero-dark.png\">\n  <img src=\"docs/assets/readme/hero-light.png\" alt=\"Context Mode plugin: free and local, zero telemetry, the plugin keeps your data on your machine. Bench of 2026-11-01: 99.4% of output bytes saved (median of 36 rows with 10 KB or more of raw output). A full debugging session (row g-session-total): 281,261 B raw to 3,266 B in context, about 70K to 817 tokens (an estimate at 4 B per token). Resume after compaction (row e-long-session): a 442,893 B transcript to a 2,019 B block, about 111K to 505 tokens (an estimate). Runs in 10 coding agents with 9 MCP tools.\">\n</picture>\n\n**Contents:** [Why](#why) · [Adoption](#adoption-stars-and-npm-downloads) · [Install](#install) · [Try it](#try-it) · [Use cases](#use-cases) · [Benchmarks](#benchmarks) · [How it works](#how-it-works) · [Tools](#tools) · [Security and privacy](#security-and-privacy) · [Context Mode Gateway](#context-mode-gateway) · [License](#license) · [Community](#community)\n\n## Why\n\nA coding agent reads files, runs commands and fetches pages, and every result goes into its context window.\nThe Context Mode plugin runs that work in a local sandbox, keeps the full output in a SQLite index on your machine, and gives the agent the part it asks for.\n\n- **The plugin is free forever.** Use it at home and at work, free of charge, under a source-available license.\n- **Runs on your machine.** The hooks, the sandbox and search run as local processes next to your agent.\n- **The plugin keeps your data on your machine.** Every index lives in `~/.context-mode`: one `context.db` per project.\n- **Zero telemetry.** The plugin keeps all usage data on your machine. [Security and privacy](#security-and-privacy) lists each network call it makes.\n- **Works offline after install.** Sandbox runs, file indexing and search use local SQLite and your own runtimes.\n- **Code Mode.** The agent writes a short script instead of reading the data, and only what the script prints reaches the context: see [How it works, step 5](#code-mode).\n- **Small replies.** On the 36 bench rows with 10 KB or more of raw output, the plugin's median reply is 99.4% smaller than the raw output.\n\n## Adoption: stars and npm downloads\n\n<table><tr>\n<td width=\"50%\"><a href=\"https://contextmode.ai/open-source/stats?utm_source=github&utm_medium=readme&utm_content=adoption#stars\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/readme/star-history-dark.png\"><img src=\"docs/assets/readme/star-history-light.png\" alt=\"Line chart of cumulative GitHub stars for mksglu/context-mode since 2026-02-23. A daily job redraws it.\"></picture></a></td>\n<td width=\"50%\"><a href=\"https://contextmode.ai/open-source/stats?utm_source=github&utm_medium=readme&utm_content=adoption#daily\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/readme/npm-downloads-dark.png\"><img src=\"docs/assets/readme/npm-downloads-light.png\" alt=\"Area chart of npm downloads per day for context-mode, the last 90 days. A daily job redraws it.\"></picture></a></td>\n</tr></table>\n\nOpen the [interactive chart](https://contextmode.ai/open-source/stats?utm_source=github&utm_medium=readme&utm_content=adoption#daily) and point at a bar to read its value. Tabs there show days, weeks, months and years. Stars come from the GitHub GraphQL API (`starredAt`); npm downloads come from `api.npmjs.org/downloads/range`. The total up to 2026-10-29 is 683K npm downloads (`stats.json` keeps a daily copy). A daily job redraws both charts.\n\n- **Hacker News.** \"MCP server that reduces Claude Code context consumption by 98%\" reached the front page with 570+ points and 107 comments on 2026-02-28 ([thread](https://news.ycombinator.com/item?id=47193064)).\n- **GitHub Trending.** A bot that watches GitHub Trending logged the repo there on 14 days from 2026-04-24 to 2026-10-17 ([uibm/trending-watcher](https://github.com/uibm/trending-watcher/issues?q=%22mksglu%2Fcontext-mode%22)).\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/assets/readme/stargazers-dark.png\">\n  <img src=\"docs/assets/readme/stargazers-light.png\" alt=\"Companies that stargazers of mksglu/context-mode name in their GitHub profile, Microsoft, Tencent, Alibaba, ByteDance, Google and more.\">\n</picture>\n\nStarred by engineers at these companies: each name is the company field of 2 or more stargazer profiles, read with the GitHub GraphQL API on 2026-11-01 ([data](docs/assets/readme/data/stargazer-companies.json)).\n\n## Install\n\nPick your agent: [Claude Code](#install-claude-code) · [Codex](#install-codex) · [Gem",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 8,
+    "fullName": "shiyu-coder/Kronos",
+    "url": "https://github.com/shiyu-coder/Kronos",
+    "description": "Kronos: A Foundation Model for the Language of Financial Markets",
+    "language": "Python",
+    "stars": 49420,
+    "forks": 8276,
+    "starsToday": 109,
+    "api": {
+     "stars": 49420,
+     "forks": 8276,
+     "license": "MIT",
+     "createdAt": "2025-07-01T02:54:32Z",
+     "pushedAt": "2026-04-13T12:38:49Z",
+     "topics": [],
+     "homepage": null,
+     "openIssues": 302,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<div align=\"center\">\r\n  <h2><b>Kronos: A Foundation Model for the Language of Financial Markets </b></h2>\r\n</div>\r\n\r\n\r\n<div align=\"center\">\r\n\r\n</a> \r\n<a href=\"https://huggingface.co/NeoQuasar\"> \r\n<img src=\"https://img.shields.io/badge/🤗-Hugging_Face-yellow\" alt=\"Hugging Face\"> \r\n</a> \r\n<a href=\"https://shiyu-coder.github.io/Kronos-demo/\"> <img src=\"https://img.shields.io/badge/🚀-Live_Demo-brightgreen\" alt=\"Live Demo\"> </a>\r\n<a href=\"https://github.com/shiyu-coder/Kronos/graphs/commit-activity\"> \r\n<img src=\"https://img.shields.io/github/last-commit/shiyu-coder/Kronos?color=blue\" alt=\"Last Commit\"> \r\n</a> \r\n<a href=\"https://github.com/shiyu-coder/Kronos/stargazers\"> \r\n<img src=\"https://img.shields.io/github/stars/shiyu-coder/Kronos?color=lightblue\" alt=\"GitHub Stars\"> \r\n</a> \r\n<a href=\"https://github.com/shiyu-coder/Kronos/network/members\"> \r\n<img src=\"https://img.shields.io/github/forks/shiyu-coder/Kronos?color=yellow\" alt=\"GitHub Forks\"> \r\n</a> \r\n<a href=\"./LICENSE\"> \r\n<img src=\"https://img.shields.io/github/license/shiyu-coder/Kronos?color=green\" alt=\"License\"> \r\n</a>\r\n\r\n</div>\r\n\r\n<div align=\"center\">\r\n  <!-- Keep these links. Translations will automatically update with the README. -->\r\n  <a href=\"https://zdoc.app/de/shiyu-coder/Kronos\">Deutsch</a> | \r\n  <a href=\"https://zdoc.app/es/shiyu-coder/Kronos\">Español</a> | \r\n  <a href=\"https://zdoc.app/fr/shiyu-coder/Kronos\">Français</a> | \r\n  <a href=\"https://zdoc.app/ja/shiyu-coder/Kronos\">日本語</a> | \r\n  <a href=\"https://zdoc.app/ko/shiyu-coder/Kronos\">한국어</a> | \r\n  <a href=\"https://zdoc.app/pt/shiyu-coder/Kronos\">Português</a> | \r\n  <a href=\"https://zdoc.app/ru/shiyu-coder/Kronos\">Русский</a> | \r\n  <a href=\"https://zdoc.app/zh/shiyu-coder/Kronos\">中文</a>\r\n</div>\r\n\r\n<p align=\"center\">\r\n\r\n<img src=\"./figures/logo.png\" width=\"100\">\r\n\r\n</p>\r\n\r\n> Kronos is the **first open-source foundation model** for financial candlesticks (K-lines), \r\n> trained on data from over **45 global exchanges**.\r\n\r\n\r\n</div>\r\n\r\n## 📰 News\r\n*   🚩 **[2025.11.10]** Kronos has been accpeted by AAAI 2026.\r\n*   🚩 **[2025.08.17]** We have released the scripts for fine-tuning! Check them out to adapt Kronos to your own tasks.\r\n*   🚩 **[2025.08.02]** Our paper is now available on [arXiv](https://arxiv.org/abs/2508.02739)!\r\n\r\n<p align=\"center\">\r\n\r\n## 📜 Introduction\r\n\r\n**Kronos** is a family of decoder-only foundation models, pre-trained specifically for the \"language\" of financial markets—K-line sequences. Unlike general-purpose TSFMs, Kronos is designed to handle the unique, high-noise characteristics of financial data. It leverages a novel two-stage framework: \r\n1. A specialized tokenizer first quantizes continuous, multi-dimensional K-line data (OHLCV) into **hierarchical discrete tokens**. \r\n2. A large, autoregressive Transformer is then pre-trained on these tokens, enabling it to serve as a unified model for diverse quantitative tasks.\r\n\r\n<p align=\"center\">\r\n    <img src=\"figures/overview.png\" alt=\"\" align=\"center\" width=\"700px\" />\r\n</p>\r\n\r\n## ✨ Live Demo \r\nWe have set up a live demo to visualize Kronos's forecasting results. The webpage showcases a forecast for the **BTC/USDT** trading pair over the next 24 hours. \r\n\r\n**👉 [Access the Live Demo Here](https://shiyu-coder.github.io/Kronos-demo/)** \r\n\r\n## 📦 Model Zoo \r\nWe release a family of pre-trained models with varying capacities to suit different computational and application needs. All models are readily accessible from the Hugging Face Hub.\r\n\r\n| Model        | Tokenizer                                                                       | Context length | Params  | Open-source                                                               |\r\n|--------------|---------------------------------------------------------------------------------| -------------- | ------ |---------------------------------------------------------------------------|\r\n| Kronos-mini  | [Kronos-Tokenizer-2k](https://huggingface.co/NeoQuasar/Kronos-Tokenizer-2k)     | 2048           | 4.1M   | ✅ [NeoQuasar/Kronos-mini](https://huggingface.co/NeoQuasar/Kronos-mini)  |\r\n| Kronos-small | [Kronos-Tokenizer-base](https://huggingface.co/NeoQuasar/Kronos-Tokenizer-base) | 512            | 24.7M  | ✅ [NeoQuasar/Kronos-small](https://huggingface.co/NeoQuasar/Kronos-small) |\r\n| Kronos-base  | [Kronos-Tokenizer-base](https://huggingface.co/NeoQuasar/Kronos-Tokenizer-base) | 512            | 102.3M | ✅ [NeoQuasar/Kronos-base](https://huggingface.co/NeoQuasar/Kronos-base)   |\r\n| Kronos-large | [Kronos-Tokenizer-base](https://huggingface.co/NeoQuasar/Kronos-Tokenizer-base) | 512            | 499.2M | ❌                                                                         |\r\n\r\n\r\n## 🚀 Getting Started\r\n\r\n### Installation\r\n\r\n1. Install Python 3.10+, and then install the dependencies:\r\n\r\n```shell\r\npip install -r requirements.txt\r\n```\r\n\r\n### 📈 Making Forecasts\r\n\r\nForecasting with Kronos is straightforward using the `KronosPredictor` class. It handles data preprocessing, normalization, prediction, and inverse normalization, allowing you to get from raw data to forecasts in just a few lines of code.\r\n\r\n**Important Note**: The `max_context` for `Kronos-small` and `Kronos-base` is **512**. This is the maximum sequence length the model can process. For optimal performance, it is recommended that your input data length (i.e., `lookback`) does not exceed this limit. The `KronosPredictor` will automatically handle truncation for longer contexts.\r\n\r\nHere is a step-by-step guide to making your first forecast.\r\n\r\n#### 1. Load the Tokenizer and Model\r\n\r\nFirst, load a pre-trained Kronos model and its corresponding tokenizer from the Hugging Face Hub.\r\n\r\n```python\r\nfrom model import Kronos, KronosTokenizer, KronosPredictor\r\n\r\n# Load from Hugging Face Hub\r\ntokenizer = KronosTokenizer.from_pretrained(\"NeoQuasar/Kronos-Tokenizer-base\")\r\nmodel = Kronos.from_pretrained(\"NeoQuasar/Kronos-small\")\r\n```\r\n\r\n#### 2. Instantiate the Predictor\r\n\r\nCreate an instance of `KronosPredictor`,",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 9,
+    "fullName": "mattpocock/skills",
+    "url": "https://github.com/mattpocock/skills",
+    "description": "Skills for Real Engineers. Straight from my .agents directory.",
+    "language": "Shell",
+    "stars": 348160,
+    "forks": 29576,
+    "starsToday": 904,
+    "api": {
+     "stars": 348161,
+     "forks": 29576,
+     "license": "MIT",
+     "createdAt": "2026-02-03T11:15:53Z",
+     "pushedAt": "2026-12-15T13:20:28Z",
+     "topics": [],
+     "homepage": "https://aihero.dev/skills",
+     "openIssues": 228,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<p>\n  <a href=\"https://www.aihero.dev/s/skills-newsletter\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png\">\n      <img alt=\"Skills\" src=\"https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png\" width=\"369\">\n    </picture>\n  </a>\n</p>\n\n# Skills For Real Engineers\n\n[![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)\n\nMy agent skills that I use every day to do real engineering - not vibe coding.\n\nDeveloping real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve.\n\nThese skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.\n\nIf you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter:\n\n[Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter)\n\n## Installation (30-second setup)\n\nA plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.\n\n### 1. Get the skills\n\n<details>\n<summary><strong>Claude Code</strong></summary>\n\n```bash\nclaude plugin install mattpocock-skills@claude-plugins-official\n```\n\nUpdates itself by default.\n\n</details>\n\n<details>\n<summary><strong>Codex</strong></summary>\n\n```bash\ncodex plugin marketplace add mattpocock/skills\ncodex plugin add mattpocock-skills@mattpocock\n```\n\nUpdates itself at startup.\n\n</details>\n\n<details>\n<summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary>\n\n```bash\ncopilot plugin marketplace add mattpocock/skills\ncopilot plugin install mattpocock-skills@mattpocock\n```\n\nThen, once, add to `~/.copilot/settings.json`:\n\n```json\n{\n  \"extraKnownMarketplaces\": {\n    \"mattpocock\": { \"source\": { \"source\": \"github\", \"repo\": \"mattpocock/skills\" }, \"autoUpdate\": true }\n  }\n}\n```\n\nIn VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily.\n\n</details>\n\n<details>\n<summary><strong>Gemini CLI</strong> (manual updates)</summary>\n\n```bash\ngemini skills install https://github.com/mattpocock/skills.git --path skills/engineering\ngemini skills install https://github.com/mattpocock/skills.git --path skills/productivity\n```\n\nRe-run both commands to update.\n\n</details>\n\n<details>\n<summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>\n\n```bash\nnpx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose\n```\n\nWhen the installer asks which skills to take, include `setup-matt-pocock-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.\n\nTo install one skill exactly as it was at a commit, pin the installer and use the full SHA:\n\n```bash\nnpx skills@1.10.1 add https://github.com/mattpocock/skills/tree/<full-sha>/skills/engineering/domain-modeling --copy\n```\n\n`skills-lock.json` records the commit it came from.\n\n</details>\n\n### 2. Run `/setup-matt-pocock-skills`\n\nIn your agent, run it once per repo. It will:\n\n- Ask you which issue tracker you want to use (GitHub, GitLab, local files, or anything else you describe)\n- Ask you what labels you apply to tickets when you triage them (`/triage` uses labels)\n- Ask you where you want to save any docs we create\n\n### 3. Bam - you're ready to go.\n\n## Why These Skills Exist\n\nI built these skills as a way to fix common failure modes I see with Claude Code, Codex, and other coding agents.\n\n### #1: The Agent Didn't Do What I Want\n\n> \"No-one knows exactly what they want\"\n>\n> David Thomas & Andrew Hunt, [The Pragmatic Programmer](https://www.amazon.co.uk/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)\n\n**The Problem**. The most common failure mode in software development is misalignment. You think the dev knows what you want. Then you see what they've built - and you realize it didn't understand you at all.\n\nThis is just the same in the AI age. There is a communication gap between you and the agent. The fix for this is a **grilling session** - getting the agent to ask you detailed questions about what you're building.\n\n**The Fix** is to use:\n\n- [`/grill-me`](./skills/productivity/grill-me/SKILL.md) - for non-code uses\n- [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md) - same as [`/grill-me`](./skills/productivity/grill-me/SKILL.md), but adds more goodies (see below)\n\nThese are my most popular skills. They help you align with the agent before you get started, and think deeply about the change you're making. Use them _every_ time you want to make a change.\n\n### #2: The Agent Is Way Too Verbose\n\n> With a ubiquitous language, conversations among developers and expressions of the code are all derived from the same domain model.\n>\n> Eric Evans, [Domain-Driven-Design](https://www.amazon.co.uk/Domain-Driven-Design-Tackling-Complexity-Software/dp/0321125215)\n\n**The Problem**: At the start of a project, devs and the people they're building the software for (the domain experts) are usually speaking different languages.\n\nI felt the same tension with my agents. Agents are usually dropped into a project and asked to figure out the jargon as they go. So they use 20 words where 1 will do.\n\n**The Fix** for this is a shared language. It's a document that helps agents decode the jargon used in the project.\n\n<details>\n<summary>\nExample\n</summary>\n\nHere's an example [glossary](https://github.com",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 10,
+    "fullName": "danieldaeschle/rusty-teams",
+    "url": "https://github.com/danieldaeschle/rusty-teams",
+    "description": "A fast, native Microsoft Teams chat client.",
+    "language": "Rust",
+    "stars": 1773,
+    "forks": 212,
+    "starsToday": 616,
+    "api": {
+     "stars": 1773,
+     "forks": 212,
+     "license": "MIT",
+     "createdAt": "2026-10-07T16:00:48Z",
+     "pushedAt": "2026-12-15T21:36:45Z",
+     "topics": [
+      "artcraft",
+      "gpui",
+      "ms-teams",
+      "rust"
+     ],
+     "homepage": "https://danieldaeschle.github.io/rusty-teams/",
+     "openIssues": 187,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "<div align=\"center\">\n\n<img src=\"crates/app/assets/icon/teams-fast-256.png\" alt=\"Rusty Teams logo\" width=\"112\">\n\n# Rusty Teams\n\n**A native Microsoft Teams client, written in Rust. Runs on Windows, Linux and macOS. Just sign in.**\n\n[![Rust](https://img.shields.io/badge/Rust-2024-dea584?logo=rust&logoColor=white)](https://www.rust-lang.org/)\n[![GPUI](https://img.shields.io/badge/UI-GPUI-c4642d)](https://www.gpui.rs/)\n[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-3b3b3b)](#platforms)\n[![License: MIT](https://img.shields.io/badge/license-MIT-2ea043)](LICENSE)\n[![Discord](https://img.shields.io/badge/chat-Discord-5865f2?logo=discord&logoColor=white)](https://discord.gg/SPQQp3DCH)\n\n[Install](#install) · [Features](#features) · [How it works](#how-it-works) · [Roadmap](ROADMAP.md) · [Discord](https://discord.gg/SPQQp3DCH)\n\n<a href=\"https://youtu.be/TbThfI_MqEI\"><img src=\"site/assets/img/promo-youtube.jpg\" alt=\"Rusty Teams product tour on YouTube\" width=\"800\"></a>\n\n</div>\n\n> [!NOTE]\n> Unofficial, not affiliated with Microsoft. It uses the same web APIs as the Teams web app, which can change at any time.\n\n## Install\n\nDownload the build for your platform from [Releases](https://github.com/danieldaeschle/rusty-teams/releases) and sign in with your work account.\n\n- Works in company tenants: just sign in with your work account. Nothing to register, it uses the Teams web app your account may already use.\n- Starts from a local cache, then syncs live over the Teams realtime socket.\n- Never sees your password. The Microsoft session stays in the sign-in browser profile; Google Calendar refresh tokens go to the OS keyring.\n\nNightly builds of `main` are pre-releases tagged `v<next version>-nightly.<date>`. A nightly updates to newer nightlies and then to the next release.\n\n## Features\n\n**Chats and channels**\n\n- Pin order, chat folders, hidden teams, Muted and Meeting chats sections\n- Channel posts as in Teams: one card per post, latest replies, inline reply, posts with a subject\n- Channel tabs, Shared tab, per-channel notifications\n- Read receipts, typing indicator, presence, own status and status message\n- Activity feed for messages, @mentions and reactions\n- Offline full-text search, `Ctrl+K` switcher\n\n**Messages and composer**\n\n- Send, edit, delete, react, quote-reply, forward, save, pin, @mentions\n- Images, files, link previews, GIFs, stickers, Adaptive Cards\n- Rich text with Markdown shortcuts, emoji picker, `:thumbsup:`-style shortcodes\n- Scheduled send (`Ctrl+Shift+Enter`), drafts survive a restart\n- Teams keyboard shortcuts, `Ctrl+.` lists them all\n\n**Calls and meetings**\n\n- 1:1 and group calls, incoming call toast, missed calls in Activity\n- Join meetings from their chat: lobby, roster, speaking indicator\n- Video, screen sharing, background blur, live captions\n- Organizer controls: admit, mute, pin, spotlight, remove\n- Mini window while you read other chats\n\n**Calendar**\n\n- Outlook calendar, optionally merged with Google Calendar accounts\n\n**Agents (MCP)**\n\n- Local MCP server, off by default (Settings > MCP)\n- Agents read the chats you allow and propose replies or reactions. You send them, agents never do.\n- One-click setup for Claude Code, Codex CLI, Copilot CLI, VS Code and Cursor\n- Hand a message to a coding-agent CLI from the message toolbar\n\n**App**\n\n- Automatic updates on Windows, opt-in on Linux\n- Guest orgs: switch between your home and guest tenants, with unread counts\n- Single instance, tray icon\n\nAfter each call, a pseudonymized call report is saved to the app data folder `call-reports` (newest 30). Settings > Devices turns it off.\n\n## Platforms\n\n| | Windows | Linux | macOS |\n|---|---|---|---|\n| Download | `.exe` (x64, ARM64) | `.tar.gz`, AppImage, deb, rpm, Arch package, Flatpak | `.app` (Apple Silicon, macOS 14+) |\n| Sign-in | Embedded WebView2 | Your browser, headless | Your browser, headless |\n| Tray | Yes | StatusNotifierItem | Menu bar |\n| Updates | Download in the background, restart when idle | Asks, when installed under `~/.local`. Flatpak does not check | Opens the release page |\n\n<details>\n<summary><b>Sign-in on Linux and macOS</b></summary>\n\n- Uses your default browser if it is Chromium- or Firefox-based, else the first one installed: Chrome, Chromium, Edge, Brave, Helium, Vivaldi, Firefox, Zen, LibreWolf, Floorp.\n- Settings > General > Teams session browser picks another one.\n- The browser runs headless with its own profile and only shows a window when Teams asks you to sign in.\n- `--endpoint` connects to a Chrome you started yourself.\n\n</details>\n\n<details>\n<summary><b>Linux details</b></summary>\n\n- **Install:** on first start the app offers to install itself to `~/.local/share/rusty-teams/teams` and add a menu entry. Settings > General can install, replace or remove it. A deb, rpm, Flatpak, Nix or AppImage install brings its own menu entry, so the app neither offers nor shows the install there; a copy installed before can still be removed.\n- **Tray:** any StatusNotifierItem host, also from the Flatpak: KDE Plasma natively, GNOME with the AppIndicator extension, a Quickshell bar on Hyprland.\n- **Window id:** `rusty-teams`, for window manager rules.\n- **Screen sharing on Wayland:** uses the desktop ScreenCast portal (KDE, GNOME, Hyprland).\n- **Runtime:** calls need glib.\n\n</details>\n\n<details>\n<summary><b>Google Calendar</b></summary>\n\n1. Settings > Calendar accounts > Connect Google.\n2. Finish sign-in in the browser. If Google says the app is not verified, choose Advanced, then continue.\n3. Pick the home calendar and optional extra calendars to write new meetings to.\n\nRelease builds include an OAuth client. To use your own, paste its client ID and secret on the same page. Local builds without a built-in client read `TEAMS_GOOGLE_CLIENT_ID` and `TEAMS_GOOGLE_CLIENT_SECRET`.\n\n</details>\n\n## How it works\n\nRusty Teams signs you in through a hidden Teams web page and borrows that page's tokens for its API calls.\n\n```\n+---------------------",
+    "readmeTruncated": true
+   },
+   {
+    "rank": 11,
+    "fullName": "openai/plugins",
+    "url": "https://github.com/openai/plugins",
+    "description": "OpenAI Plugins",
+    "language": "JavaScript",
+    "stars": 9120,
+    "forks": 1191,
+    "starsToday": 232,
+    "api": {
+     "stars": 9120,
+     "forks": 1191,
+     "license": null,
+     "createdAt": "2026-03-04T21:52:32Z",
+     "pushedAt": "2026-12-14T22:05:03Z",
+     "topics": [],
+     "homepage": null,
+     "openIssues": 71,
+     "archived": false
+    },
+    "starDrift": 0,
+    "readme": "# Plugins\n\nThis repository contains a curated collection of Codex plugin examples.\n\nEach plugin lives under `plugins/<name>/` with a required\n`.codex-plugin/plugin.json` manifest and optional companion surfaces such as\n`skills/`, `.app.json`, `.mcp.json`, plugin-level `agents/`, `commands/`,\n`hooks.json`, `assets/`, and other supporting files.\n\nThe default marketplace lives at `.agents/plugins/marketplace.json` and points\nat the standard `plugins/` directory. API key login users have a separate\nmarketplace at `.agents/plugins/api_marketplace.json`.\n\nHighlighted richer examples in this repo include:\n\n- `plugins/figma` for `use_figma`, Code to Canvas, Code Connect, and design system rules\n- `plugins/notion` for planning, research, meetings, and knowledge capture\n- `plugins/build-ios-apps` for SwiftUI implementation, refactors, performance, and debugging\n- `plugins/build-macos-apps` for macOS SwiftUI/AppKit workflows, build/run/debug loops, and packaging guidance\n- `plugins/build-web-apps` for deployment, UI, payments, and database workflows\n- `plugins/expo` for Expo and React Native apps, SDK upgrades, EAS workflows, and Codex Run actions\n- `plugins/netlify`, `plugins/remotion`, and `plugins/google-slides` for additional public skill- and MCP-backed plugin bundles\n",
+    "readmeTruncated": false
+   }
+  ]
+ },
+ "hn": {
+  "id": "hn",
+  "name": "Hacker News front page",
+  "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=40",
+  "status": "ok",
+  "fetchedAt": "2026-12-15T21:40:08.360Z",
+  "newestItemAt": "2026-12-15T21:02:43Z",
+  "gapHours": 0.6,
+  "count": 30,
+  "items": [
+   {
+    "id": "50906571",
+    "title": "Researcher releases iOS zero-day after no response from Apple",
+    "link": "https://github.com/lostfnm/hotd0g",
+    "hnUrl": "https://news.ycombinator.com/item?id=50906571",
+    "points": 1364,
+    "comments": 656,
+    "publishedAt": "2026-12-15T16:03:32Z"
+   },
+   {
+    "id": "50903585",
+    "title": "Principles of Loop Engineering",
+    "link": "https://jonathannen.com/principles-of-loop-engineering/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50903585",
+    "points": 473,
+    "comments": 316,
+    "publishedAt": "2026-12-15T11:35:41Z"
+   },
+   {
+    "id": "50906074",
+    "title": "Ask HN: How do I stop getting dumber",
+    "link": "https://news.ycombinator.com/item?id=50906074",
+    "hnUrl": "https://news.ycombinator.com/item?id=50906074",
+    "points": 449,
+    "comments": 338,
+    "publishedAt": "2026-12-15T15:26:14Z"
+   },
+   {
+    "id": "50909348",
+    "title": "OpenPilot 1.0",
+    "link": "https://blog.comma.ai/openpilot1.0/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50909348",
+    "points": 305,
+    "comments": 100,
+    "publishedAt": "2026-12-15T19:14:36Z"
+   },
+   {
+    "id": "50905666",
+    "title": "Go Contributions in the LLM Era",
+    "link": "https://go.dev/blog/llm-era",
+    "hnUrl": "https://news.ycombinator.com/item?id=50905666",
+    "points": 234,
+    "comments": 63,
+    "publishedAt": "2026-12-15T14:53:47Z"
+   },
+   {
+    "id": "50870037",
+    "title": "Wisdom, believed to be the oldest wild bird, spotted on Hawaiian island",
+    "link": "https://apnews.com/article/albatross-oldest-bird-hawaiian-islands-646731ead82f0d3abb03ade0481284b4",
+    "hnUrl": "https://news.ycombinator.com/item?id=50870037",
+    "points": 159,
+    "comments": 58,
+    "publishedAt": "2026-12-12T21:46:23Z"
+   },
+   {
+    "id": "50906148",
+    "title": "ZRuby: A Ruby Implementation in Zig",
+    "link": "https://github.com/tenderlove/zruby",
+    "hnUrl": "https://news.ycombinator.com/item?id=50906148",
+    "points": 154,
+    "comments": 28,
+    "publishedAt": "2026-12-15T15:31:05Z"
+   },
+   {
+    "id": "50908326",
+    "title": "Ask HN: Are you using your co-workers vibecoded tools?",
+    "link": "https://news.ycombinator.com/item?id=50908326",
+    "hnUrl": "https://news.ycombinator.com/item?id=50908326",
+    "points": 141,
+    "comments": 141,
+    "publishedAt": "2026-12-15T18:02:09Z"
+   },
+   {
+    "id": "50906767",
+    "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
+    "link": "https://jo3-l.dev/posts/chonky-sdk/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50906767",
+    "points": 123,
+    "comments": 58,
+    "publishedAt": "2026-12-15T16:19:24Z"
+   },
+   {
+    "id": "50872035",
+    "title": "Owl attacks persist outside Boston, despite capture of top suspect",
+    "link": "https://www.nytimes.com/2026/12/10/us/owl-attacks-brookline-massachusetts.html",
+    "hnUrl": "https://news.ycombinator.com/item?id=50872035",
+    "points": 120,
+    "comments": 87,
+    "publishedAt": "2026-12-13T01:53:21Z"
+   },
+   {
+    "id": "50907779",
+    "title": "Fibmalloc, the new fastest general-purpose memory allocator",
+    "link": "https://github.com/rfgplk/fibmalloc",
+    "hnUrl": "https://news.ycombinator.com/item?id=50907779",
+    "points": 101,
+    "comments": 25,
+    "publishedAt": "2026-12-15T17:26:23Z"
+   },
+   {
+    "id": "50905672",
+    "title": "This Weight Does Not Spark Joy",
+    "link": "https://ianbarber.blog/2026/11/18/this-weight-does-not-spark-joy/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50905672",
+    "points": 92,
+    "comments": 15,
+    "publishedAt": "2026-12-15T14:54:02Z"
+   },
+   {
+    "id": "50906969",
+    "title": "Sprites 2",
+    "link": "https://docs.fly.io/sprites/sprites-2/overview",
+    "hnUrl": "https://news.ycombinator.com/item?id=50906969",
+    "points": 83,
+    "comments": 41,
+    "publishedAt": "2026-12-15T16:32:53Z"
+   },
+   {
+    "id": "50905922",
+    "title": "Browser in the Agent API",
+    "link": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
+    "hnUrl": "https://news.ycombinator.com/item?id=50905922",
+    "points": 77,
+    "comments": 49,
+    "publishedAt": "2026-12-15T15:13:59Z"
+   },
+   {
+    "id": "50905945",
+    "title": "Beal's Conjecture has been solved by OpenAI [pdf]",
+    "link": "https://raw.githubusercontent.com/openai/math/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+    "hnUrl": "https://news.ycombinator.com/item?id=50905945",
+    "points": 72,
+    "comments": 28,
+    "publishedAt": "2026-12-15T15:15:41Z"
+   },
+   {
+    "id": "50910525",
+    "title": "CVS's Mandatory Prescription App Trains AI/sells ads based on your health info",
+    "link": "https://www.health100.com/phr_privacy_policy",
+    "hnUrl": "https://news.ycombinator.com/item?id=50910525",
+    "points": 51,
+    "comments": 19,
+    "publishedAt": "2026-12-15T20:48:44Z"
+   },
+   {
+    "id": "50867706",
+    "title": "Show HN: QR Torture Lab – 112 simulated QR code stress tests",
+    "link": "https://threedollarqrcode.com/qr-print-lab/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50867706",
+    "points": 43,
+    "comments": 6,
+    "publishedAt": "2026-12-12T17:53:55Z"
+   },
+   {
+    "id": "50877143",
+    "title": "I found a bird in Gaussian primes",
+    "link": "https://garyrobinson.net/2026/12/09/gaussian-primes-and-the-moat-problem/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50877143",
+    "points": 42,
+    "comments": 5,
+    "publishedAt": "2026-12-13T14:57:56Z"
+   },
+   {
+    "id": "50906326",
+    "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+    "link": "https://arxiv.org/abs/2612.19018",
+    "hnUrl": "https://news.ycombinator.com/item?id=50906326",
+    "points": 42,
+    "comments": 3,
+    "publishedAt": "2026-12-15T15:44:26Z"
+   },
+   {
+    "id": "50907117",
+    "title": "Kyber – An OSS in-database reactivity engine for live queries in Postgres",
+    "link": "https://kybersql.com/whitepaper",
+    "hnUrl": "https://news.ycombinator.com/item?id=50907117",
+    "points": 39,
+    "comments": 12,
+    "publishedAt": "2026-12-15T16:42:00Z"
+   },
+   {
+    "id": "50901760",
+    "title": "Why scientists can't recreate the sound of Stradivarius violins",
+    "link": "https://www.openculture.com/2026/12/why-scientists-cant-recreate-the-sound-of-stradivarius-violins-the-mystery-of-their-inimitable-sound.html",
+    "hnUrl": "https://news.ycombinator.com/item?id=50901760",
+    "points": 38,
+    "comments": 64,
+    "publishedAt": "2026-12-15T06:54:54Z"
+   },
+   {
+    "id": "50907564",
+    "title": "Windows testing 2 new sub system NtBasic and TrustedApp",
+    "link": "https://blog.himanshuanand.com/2026/12/windows-basic-process-trustedapp/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50907564",
+    "points": 37,
+    "comments": 25,
+    "publishedAt": "2026-12-15T17:11:48Z"
+   },
+   {
+    "id": "50908817",
+    "title": "Lyria 4: Evolving music generation into co-production",
+    "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50908817",
+    "points": 34,
+    "comments": 21,
+    "publishedAt": "2026-12-15T18:36:08Z"
+   },
+   {
+    "id": "50865383",
+    "title": "The Five Boxing Wizards Jump Quickly (open source AI writing detection)",
+    "link": "https://www.argmin.net/p/the-five-boxing-wizards-jump-quickly",
+    "hnUrl": "https://news.ycombinator.com/item?id=50865383",
+    "points": 32,
+    "comments": 18,
+    "publishedAt": "2026-12-12T13:23:07Z"
+   },
+   {
+    "id": "50909809",
+    "title": "Pwned Rewind",
+    "link": "https://rewind.haveibeenpwned.com/",
+    "hnUrl": "https://news.ycombinator.com/item?id=50909809",
+    "points": 31,
+    "comments": 4,
+    "publishedAt": "2026-12-15T19:52:27Z"
+   },
+   {
+    "id": "50905886",
+    "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
+    "link": "https://news.ycombinator.com/item?id=50905886",
+    "hnUrl": "https://news.ycombinator.com/item?id=50905886",
+    "points": 30,
+    "comments": 9,
+    "publishedAt": "2026-12-15T15:10:39Z"
+   },
+   {
+    "id": "50910683",
+    "title": "Ask HN: Is Hacker News getting slower?",
+    "link": "https://news.ycombinator.com/item?id=50910683",
+    "hnUrl": "https://news.ycombinator.com/item?id=50910683",
+    "points": 18,
+    "comments": 11,
+    "publishedAt": "2026-12-15T21:02:43Z"
+   },
+   {
+    "id": "50910359",
+    "title": "Cornell-born detector that sees atoms now on the market",
+    "link": "https://news.cornell.edu/stories/2026/11/cornell-born-detector-sees-atoms-now-market",
+    "hnUrl": "https://news.ycombinator.com/item?id=50910359",
+    "points": 12,
+    "comments": 2,
+    "publishedAt": "2026-12-15T20:34:56Z"
+   },
+   {
+    "id": "50857466",
+    "title": "Why Devs Shouldn't Concatenate Translated Strings",
+    "link": "https://ivylocalization.com/articles/why-devs-shouldnt-concatenate-translated-strings",
+    "hnUrl": "https://news.ycombinator.com/item?id=50857466",
+    "points": 10,
+    "comments": 7,
+    "publishedAt": "2026-12-11T19:00:05Z"
+   },
+   {
+    "id": "50910147",
+    "title": "Show HN: Ocelot – Compiled programming language for modelling programs with FSP",
+    "link": "https://github.com/ocelotlang/ocelot",
+    "hnUrl": "https://news.ycombinator.com/item?id=50910147",
+    "points": 5,
+    "comments": 0,
+    "publishedAt": "2026-12-15T20:18:04Z"
+   }
+  ]
+ },
+ "feeds": [
+  {
+   "id": "techmeme",
+   "name": "Techmeme",
+   "url": "https://www.techmeme.com/feed.xml",
+   "maxGapH": 8,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-15T21:40:08.360Z",
+   "httpDate": "Tue, 15 Dec 2026 21:40:08 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-15T21:15:01.000Z",
+   "gapHours": 0.4,
+   "tzAdjusted": false,
+   "count": 15,
+   "items": [
+    {
+     "title": "Coinbase launches perpetual futures on 55 stocks, including Apple and Nvidia, and 2 ETFs for US customers, as it seeks to reduce its reliance on crypto trading (Tanaya Macheel/CNBC)",
+     "link": "https://www.techmeme.com/261215/p41#a261215p41",
+     "publishedAt": "2026-12-15T21:15:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Sources: a Microsoft exec told staff that Copilot now has 80M+ weekly commercial users across paid and free tiers, more than double the figure from a year ago (Brody Ford/Bloomberg)",
+     "link": "https://www.techmeme.com/261215/p40#a261215p40",
+     "publishedAt": "2026-12-15T20:50:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Google makes Gemini's computer use, previously paid-only, free for English users in the US, India, Japan, and South Korea, and adds Apple app integrations (Abner Li/9to5Google)",
+     "link": "https://www.techmeme.com/261215/p39#a261215p39",
+     "publishedAt": "2026-12-15T20:10:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "A researcher posts hotd0g, an iOS zero-day that lets malicious apps read and modify other apps' data, saying it works on 27.3 RC and Apple was notified in July (Bill Mann/CyberInsider)",
+     "link": "https://www.techmeme.com/261215/p38#a261215p38",
+     "publishedAt": "2026-12-15T19:20:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Aurascape, which offers enterprise security tools to mitigate AI agent risks, raised a $55M Series B, taking its total funding to $100M+ in under two years (Morgan Chittum/Fortune)",
+     "link": "https://www.techmeme.com/261215/p37#a261215p37",
+     "publishedAt": "2026-12-15T18:55:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Google debuts Lyria 4, a music generation model that maps a timestamped song outline before rendering 48kHz audio and lets users edit one section or instrument (Google)",
+     "link": "https://www.techmeme.com/261215/p36#a261215p36",
+     "publishedAt": "2026-12-15T18:20:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Anthropic, OpenAI, and Meta jointly detail a Russian recruitment drive that used AI tools to trick young men in Africa and elsewhere into fighting in Ukraine (New York Times)",
+     "link": "https://www.techmeme.com/261215/p35#a261215p35",
+     "publishedAt": "2026-12-15T17:50:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Nvidia releases Nemotron 3.5 Decision, an open ~8.5B-parameter decision model built on Mistral with a 128K-token context window and fast and accurate modes (Frederic Lardinois/The New Stack)",
+     "link": "https://www.techmeme.com/261215/p34#a261215p34",
+     "publishedAt": "2026-12-15T17:25:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AI interpretability startup Goodfire raised $200M led by NEA at a $2.1B post-money valuation and says it plans to spend $10M+ to reverse-engineer a Qwen model (Reed Albergotti/Semafor)",
+     "link": "https://www.techmeme.com/261215/p33#a261215p33",
+     "publishedAt": "2026-12-15T17:15:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "At the G20 summit, Trump says the US \"rejects any attempt to construct a globalist regime to restrict or overregulate SI\" and he will discuss guardrails with Xi (Reuters)",
+     "link": "https://www.techmeme.com/261215/p32#a261215p32",
+     "publishedAt": "2026-12-15T17:05:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "GPT-6.3 Astra users praise it for conversation, coding, 3D, music, and its persistent mode, but some report increased sycophancy and broader misalignment issues (Zvi Mowshowitz/Don't Worry About the Vase)",
+     "link": "https://www.techmeme.com/261215/p31#a261215p31",
+     "publishedAt": "2026-12-15T16:40:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "SentiLink, which helps 14 of the 15 largest US banks flag identity theft and other fraud, hit a $1B valuation in a $70M secondary sale, up from $430M in 2021 (Jeff Kauflin/Forbes)",
+     "link": "https://www.techmeme.com/261215/p30#a261215p30",
+     "publishedAt": "2026-12-15T16:05:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "The NYT strikes an AI licensing deal with Google; source: the multiyear deal lets Google train models on NYT text and show real-time summaries and excerpts (A.J. Katz/TheWrap)",
+     "link": "https://www.techmeme.com/261215/p29#a261215p29",
+     "publishedAt": "2026-12-15T15:40:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "A draft G20 communique refers to AI as \"Super Intelligence\" in the text; a footnote says it adopted the terminology \"out of respect for the US presidency\" (Alberto Nardelli/Bloomberg)",
+     "link": "https://www.techmeme.com/261215/p28#a261215p28",
+     "publishedAt": "2026-12-15T14:55:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tel Aviv-based AI testing startup Irregular raised $200M led by Greenoaks at a $1.5B valuation to grow its ~60-person team and improve its testing environments (Samantha Subin/CNBC)",
+     "link": "https://www.techmeme.com/261215/p27#a261215p27",
+     "publishedAt": "2026-12-15T14:25:09.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "techcrunch",
+   "name": "TechCrunch",
+   "url": "https://techcrunch.com/feed/",
+   "maxGapH": 8,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-15T21:40:08.360Z",
+   "httpDate": "Tue, 15 Dec 2026 21:40:08 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-15T21:34:10.000Z",
+   "gapHours": 0.1,
+   "tzAdjusted": false,
+   "count": 20,
+   "items": [
+    {
+     "title": "Nvidia is latest to challenge Jev with its first open weight decision model",
+     "link": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
+     "publishedAt": "2026-12-15T21:34:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "A new kind of cyberattack is targeting coding agents",
+     "link": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+     "publishedAt": "2026-12-15T20:49:47.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Will a cuter robot get physical AI into homes faster?",
+     "link": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
+     "publishedAt": "2026-12-15T20:28:45.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AI agents are running into a busywork problem",
+     "link": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/",
+     "publishedAt": "2026-12-15T19:48:51.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Spotify expands audiobook offerings with 30-hour add-on and unlimited listening catalog",
+     "link": "https://techcrunch.com/2026/12/15/spotify-expands-audiobook-offerings-with-30-hour-add-on-and-unlimited-listening-catalog/",
+     "publishedAt": "2026-12-15T18:55:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "As Stripe shows no signs of an IPO, Sequoia raises massive new Stripe-only fund",
+     "link": "https://techcrunch.com/2026/12/15/as-stripe-shows-no-signs-of-an-ipo-sequoia-raises-massive-new-stripe-only-fund/",
+     "publishedAt": "2026-12-15T18:44:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla gets green light to sell its assisted-driving software across the EU",
+     "link": "https://techcrunch.com/2026/12/15/tesla-gets-green-light-to-sell-its-assisted-driving-software-across-the-eu/",
+     "publishedAt": "2026-12-15T17:25:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "GM’s CEO succession plans are being shaped by AI, autonomy, and robotics",
+     "link": "https://techcrunch.com/2026/12/15/gms-ceo-succession-plans-are-being-shaped-by-ai-autonomy-and-robotics/",
+     "publishedAt": "2026-12-15T16:50:53.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Apple expands the App Store’s business model by letting devs offer group subscriptions",
+     "link": "https://techcrunch.com/2026/12/15/apple-expands-the-app-stores-business-model-by-letting-devs-offer-group-subscriptions/",
+     "publishedAt": "2026-12-15T16:07:47.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Nvidia reportedly pauses AI chip shipments to China",
+     "link": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+     "publishedAt": "2026-12-15T15:11:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Amazon expands 30-minute delivery to 300+ cities and towns ahead of the holidays",
+     "link": "https://techcrunch.com/2026/12/15/amazon-expands-30-minute-delivery-to-300-cities-and-towns-ahead-of-the-holidays/",
+     "publishedAt": "2026-12-15T15:02:42.000Z",
+     "outlet": null
+    },
+    {
+     "title": "MetLife confirms data breach after November cyberattack",
+     "link": "https://techcrunch.com/2026/12/15/metlife-confirms-data-breach-after-november-cyberattack/",
+     "publishedAt": "2026-12-15T14:28:43.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Freebuff raises $15M as it bets ads can pay for free AI tools",
+     "link": "https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools/",
+     "publishedAt": "2026-12-15T14:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
+     "link": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+     "publishedAt": "2026-12-15T12:41:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Claude now lets you create widgets on iOS and Android",
+     "link": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/",
+     "publishedAt": "2026-12-15T12:24:20.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Neuralwatt says it can double inference capacity without new power plants — here’s how",
+     "link": "https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/",
+     "publishedAt": "2026-12-15T12:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Shine Fusion raises over $300M for its unorthodox path to fusion power",
+     "link": "https://techcrunch.com/2026/12/15/shine-fusion-raises-over-300m-for-its-unorthodox-path-to-fusion-power/",
+     "publishedAt": "2026-12-15T11:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Oracle said it immediately sold Microsoft’s abandoned GPUs",
+     "link": "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/",
+     "publishedAt": "2026-12-15T01:06:42.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Oracle thumbs its nose at AI bears, says it’s ‘fully funded’ through 2030 for its AI build-out",
+     "link": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
+     "publishedAt": "2026-12-15T00:46:47.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Kodiak AI makes the leap to commercial driverless trucking on public highways",
+     "link": "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/",
+     "publishedAt": "2026-12-14T23:13:28.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "theverge",
+   "name": "The Verge",
+   "url": "https://www.theverge.com/rss/index.xml",
+   "maxGapH": 8,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-15T21:40:08.360Z",
+   "httpDate": "Tue, 15 Dec 2026 21:40:08 GMT",
+   "cacheAge": "103",
+   "newestItemAt": "2026-12-15T21:09:49.000Z",
+   "gapHours": 0.5,
+   "tzAdjusted": false,
+   "count": 10,
+   "items": [
+    {
+     "title": "The New York Times reaches AI licensing deal with Google",
+     "link": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
+     "publishedAt": "2026-12-15T21:09:49.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Skylight’s latest smart calendars have returned to their best price of the year",
+     "link": "https://www.theverge.com/gadgets/1056431/skylight-digital-calendar-15-inch-max-holiday-2026-sale-deal",
+     "publishedAt": "2026-12-15T20:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Grand Theft Auto VI on PS5 is discounted for the first time",
+     "link": "https://www.theverge.com/gadgets/1056874/grand-theft-auto-vi-6-gta-playstation-5-ps5-deal-sale",
+     "publishedAt": "2026-12-15T19:33:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Bluesky gets an edit button",
+     "link": "https://www.theverge.com/tech/1056900/bluesky-post-edit-button",
+     "publishedAt": "2026-12-15T19:15:36.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Soundcore’s excellent Liberty 5 Pro are matching their Black Friday low",
+     "link": "https://www.theverge.com/gadgets/1056533/anker-soundcore-liberty-5-pro-silent-hill-townfall-deal-sale",
+     "publishedAt": "2026-12-15T19:04:36.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Of course the Avengers sat down with Kai Cenat",
+     "link": "https://www.theverge.com/entertainment/1056025/avenders-doomsday-kai-cenat-content-creators-streamers",
+     "publishedAt": "2026-12-15T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AI is getting smarter — and better at hiding what it’s up to",
+     "link": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research",
+     "publishedAt": "2026-12-15T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Muse AI now has a Windows app",
+     "link": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
+     "publishedAt": "2026-12-15T18:46:25.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Google’s Lyria 4 lays out a song’s structure before generating it",
+     "link": "https://www.theverge.com/ai-artificial-intelligence/1056741/google-lyria-4-ai-music",
+     "publishedAt": "2026-12-15T18:12:17.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Nintendo’s Switch 2 Pro Controller is receiving a rare discount right now",
+     "link": "https://www.theverge.com/gadgets/1050034/nintendo-switch-2-pro-controller-deal-woot-holiday-sale-2026",
+     "publishedAt": "2026-12-15T17:36:09.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "electrek",
+   "name": "Electrek",
+   "url": "https://electrek.co/feed/",
+   "maxGapH": 12,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-15T21:40:08.360Z",
+   "httpDate": "Tue, 15 Dec 2026 21:40:08 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-15T21:25:56.000Z",
+   "gapHours": 0.2,
+   "tzAdjusted": false,
+   "count": 60,
+   "items": [
+    {
+     "title": "Rivian’s R2 just got $6,000 cheaper – and more range",
+     "link": "https://electrek.co/2026/12/15/rivians-r2-just-got-6000-cheaper-and-more-range/",
+     "publishedAt": "2026-12-15T21:25:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Mercedes-AMG’s new electric SUV is anything but your typical family hauler [Images]",
+     "link": "https://electrek.co/2026/12/15/mercedes-amgs-new-electric-suv-images/",
+     "publishedAt": "2026-12-15T21:02:40.000Z",
+     "outlet": null
+    },
+    {
+     "title": "This adorable new $16k electric mini pickup truck is actually street legal",
+     "link": "https://electrek.co/2026/12/15/this-adorable-new-16k-electric-mini-pickup-truck-is-actually-street-legal/",
+     "publishedAt": "2026-12-15T19:49:57.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BMW’s new i3 Touring leaks in a patent filing",
+     "link": "https://electrek.co/2026/12/15/bmws-new-i3-touring-leaks-patent-filing/",
+     "publishedAt": "2026-12-15T19:06:26.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Anker SOLIX Christmas Sale: 5kWh S5000 power station exclusive $940 off, Segway MUXI + MUXI Pro e-bike lows, more",
+     "link": "https://electrek.co/2026/12/15/anker-solix-christmas-sale-5kwh-s5000-power-station-segway-muxi-muxi-pro-e-bike-more/",
+     "publishedAt": "2026-12-15T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BYD’s electric GT nearly outsold luxury rivals’ 2026 sales targets in one day",
+     "link": "https://electrek.co/2026/12/15/byds-electric-gt-nearly-outsold-luxury-rivals-2026-sales-targets-in-one-day/",
+     "publishedAt": "2026-12-15T17:28:30.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Does your teenager want an e-moto? Get them this cool (and safer) e-bike instead",
+     "link": "https://electrek.co/2026/12/15/does-your-teenager-want-an-e-moto-get-them-this-cool-and-safer-e-bike-instead/",
+     "publishedAt": "2026-12-15T15:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Kia is using the EV3 to test some clever ideas for future electric cars",
+     "link": "https://electrek.co/2026/12/15/kia-using-ev3-to-test-clever-ideas-for-future-evs/",
+     "publishedAt": "2026-12-15T15:13:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla says Autopilot/FSD was engaged in crash that killed a 12-year-old",
+     "link": "https://electrek.co/2026/12/15/tesla-autopilot-fsd-crash-killed-12-year-old-de-leon-springs/",
+     "publishedAt": "2026-12-15T15:10:36.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Bosch just launched a super powerful e-bike charger for seriously fast top-ups",
+     "link": "https://electrek.co/2026/12/15/bosch-just-launched-a-super-powerful-e-bike-charger-for-seriously-fast-top-ups/",
+     "publishedAt": "2026-12-15T13:13:21.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Buick Electra is going global – but will this Chinese-built EV come to the US?",
+     "link": "https://electrek.co/2026/12/15/buick-electra-is-going-global-but-will-this-chinese-built-ev-come-to-the-us/",
+     "publishedAt": "2026-12-15T12:46:18.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla wins EU-wide approval vote for Assisted Driving, formerly ‘FSD’",
+     "link": "https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/",
+     "publishedAt": "2026-12-15T12:42:18.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla hit with Canada-wide class action over HW3 self-driving promise",
+     "link": "https://electrek.co/2026/12/15/tesla-hw3-canada-class-action-fsd-quebec/",
+     "publishedAt": "2026-12-15T12:36:36.000Z",
+     "outlet": null
+    },
+    {
+     "title": "San Pedro Bay Ports pony up $31 million to put more electric trucks to work",
+     "link": "https://electrek.co/2026/12/14/san-pedro-bay-ports-pony-up-31-million-to-put-more-electric-trucks-to-work/",
+     "publishedAt": "2026-12-15T01:38:13.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Baby, it’s cold outside – but it’s warm inside with Briggs & Stratton’s Sequoya Cross",
+     "link": "https://electrek.co/2026/12/14/baby-its-cold-outside-but-its-warm-inside-with-briggs-strattons-sequoya-cross/",
+     "publishedAt": "2026-12-15T00:35:44.000Z",
+     "outlet": null
+    },
+    {
+     "title": "As EV sales, oil costs and wildfires spike, UK gov’t considers.. fewer EVs? (update)",
+     "link": "https://electrek.co/2026/12/14/ev-sales-oil-costs-and-temperatures-are-spiking-so-uk-govt-pushes-more-gas/",
+     "publishedAt": "2026-12-15T00:35:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Lambretta’s just-launched electric scooter may be the best-looking e-moped yet",
+     "link": "https://electrek.co/2026/12/14/lambrettas-just-launched-electric-scooter-may-be-the-best-looking-e-moped-yet/",
+     "publishedAt": "2026-12-15T00:19:09.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BYD’s 5-minute EV chargers are coming to the UK",
+     "link": "https://electrek.co/2026/12/14/byd-5-minute-ev-chargers-are-coming-to-the-uk/",
+     "publishedAt": "2026-12-15T00:00:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "New York’s largest offshore wind farm is now online",
+     "link": "https://electrek.co/2026/12/14/new-yorks-largest-offshore-wind-farm-is-now-online/",
+     "publishedAt": "2026-12-14T22:39:27.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Kia’s first hydrogen-powered EV spotted, and it’s a Carnival [Images]",
+     "link": "https://electrek.co/2026/12/14/kias-first-hydrogen-powered-ev-carnival-images/",
+     "publishedAt": "2026-12-14T22:08:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "The next Lexus LFA may not be 100% electric after all",
+     "link": "https://electrek.co/2026/12/14/next-lexus-lfa-not-100-electric-after-all/",
+     "publishedAt": "2026-12-14T20:36:39.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Monarc e-bike lows $679 off, EcoFlow power station flash sale $1,183 off, Baseus 3K solar tracking cam $70 off, more",
+     "link": "https://electrek.co/2026/12/14/monarc-e-bikes-holidays-ecoflow-flash-sale-power-station-baseus-3k-solar-tracking-cam-more/",
+     "publishedAt": "2026-12-14T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Lucid (LCID) recalls nearly 28,000 Air EVs, and a software update won’t fix this one",
+     "link": "https://electrek.co/2026/12/14/lucid-lcid-recalls-nearly-28000-air-evs-software-update-wont-fix-this-one/",
+     "publishedAt": "2026-12-14T18:58:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Energy Dept has forced WA to pay $43m to keep a nonworking coal plant open",
+     "link": "https://electrek.co/2026/12/14/energy-dept-again-forces-was-last-coal-plant-open-costing-43m-for-nothing/",
+     "publishedAt": "2026-12-14T18:53:46.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Faraday Future calls it quits on EVs after $4 billion, tries to sell car business",
+     "link": "https://electrek.co/2026/12/14/faraday-future-exits-ev-manufacturing-sells-car-business/",
+     "publishedAt": "2026-12-14T17:52:26.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BMW’s smallest electric SUV looks like it’s getting rid of this one controversial feature",
+     "link": "https://electrek.co/2026/12/14/bmws-smallest-ev-suv-getting-rid-of-feature/",
+     "publishedAt": "2026-12-14T17:43:43.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla Model Y L now costs $64,000, and you’ll wait until spring for one",
+     "link": "https://electrek.co/2026/12/14/tesla-model-y-l-price-64000-wait-spring-2027/",
+     "publishedAt": "2026-12-14T16:20:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Hyundai and Kia offer bigger EV incentives as Tesla and BYD shake up their home turf",
+     "link": "https://electrek.co/2026/12/14/hyundai-kia-offer-bigger-ev-incentives-tesla-byd-shake-up-home-turf/",
+     "publishedAt": "2026-12-14T15:50:29.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Rivian takes $8,000 off the R1 Quad and throws in its Tesla FSD rival",
+     "link": "https://electrek.co/2026/12/14/rivian-r1-quad-8000-off-free-autonomy-plus/",
+     "publishedAt": "2026-12-14T15:42:43.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Elon Musk promised Tesla shareholders an AWS. He built it at SpaceX instead",
+     "link": "https://electrek.co/2026/12/14/elon-musk-tesla-aws-dojo-compute-spacex/",
+     "publishedAt": "2026-12-14T14:28:52.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Diesel’s dire days continue as Toyota electric workhorse heads down under",
+     "link": "https://electrek.co/2026/12/14/diesels-dire-days-continue-as-toyota-electric-workhorse-heads-down-under/",
+     "publishedAt": "2026-12-14T12:53:52.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Ferquiastur goes green with 30 new 1,142 hp IVECO electric semi trucks",
+     "link": "https://electrek.co/2026/12/12/ferquiastur-goes-green-with-30-new-1142-hp-iveco-electric-semi-trucks/",
+     "publishedAt": "2026-12-12T17:23:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Zeekr celebrates 1 MILLION deliveries as it plans South American expansion",
+     "link": "https://electrek.co/2026/12/12/zeekr-celebrates-1-million-deliveries-as-it-plans-south-american-expansion/",
+     "publishedAt": "2026-12-12T15:18:49.000Z",
+     "outlet": null
+    },
+    {
+     "title": "This Windrose electric semi drove 206,760 miles – and that’s just THIS YEAR",
+     "link": "https://electrek.co/2026/12/12/this-windrose-electric-semi-drove-206760-miles-and-thats-just-this-year/",
+     "publishedAt": "2026-12-12T13:47:24.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Fully electric cars just outsold ICE cars in China over 12 months",
+     "link": "https://electrek.co/2026/12/11/fully-electric-cars-just-outsold-ice-cars-in-china-over-12-months/",
+     "publishedAt": "2026-12-11T22:48:30.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Toyota’s bigger electric SUV gets up to $6,500 off in some places",
+     "link": "https://electrek.co/2026/12/11/toyotas-bigger-electric-suv-up-to-6500-off/",
+     "publishedAt": "2026-12-11T21:55:49.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Idaho turns to solar + storage to ease a looming power shortfall",
+     "link": "https://electrek.co/2026/12/11/idaho-turns-to-solar-storage-to-ease-a-looming-power-shortfall/",
+     "publishedAt": "2026-12-11T21:48:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Podcast: Rivian autonomy, Lucid Gravity GT-S, Tesla-SpaceX merger fails, and more",
+     "link": "https://electrek.co/2026/12/11/podcast-rivian-autonomy-lucid-gravity-gt-s-tesla-spacex-merger-fails-and-more/",
+     "publishedAt": "2026-12-11T20:41:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Kalmar electric straddle carriers get to work at New Zealand port",
+     "link": "https://electrek.co/2026/12/11/kalmar-electric-straddle-carriers-get-to-work-at-new-zealand-port/",
+     "publishedAt": "2026-12-11T19:37:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BYD’s new SUV looks like a Defender, but it’s cheaper with more power and EV range",
+     "link": "https://electrek.co/2026/12/11/byds-new-suv-looks-like-defender-cheaper-more-power-and-ev-range/",
+     "publishedAt": "2026-12-11T19:22:20.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Navee NT5 Ultra X scooter $850 low ($1,150 off), Anker security devices 61% off, Yozma IN 10 Pro e-dirt bike low ends soon, more",
+     "link": "https://electrek.co/2026/12/11/navee-nt5-ultra-x-scooter-anker-security-devices-yozma-in-10-pro-e-dirt-bike-more/",
+     "publishedAt": "2026-12-11T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla caught running janky Cybercab test with dolls on milk crates",
+     "link": "https://electrek.co/2026/12/11/tesla-cybercab-janky-test-dolls-milk-crates/",
+     "publishedAt": "2026-12-11T18:49:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BMW now offers some of the longest-range EVs, several with 400 miles or more",
+     "link": "https://electrek.co/2026/12/11/bmw-offers-longest-range-evs-400-miles/",
+     "publishedAt": "2026-12-11T18:47:53.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Hyundai wants its next EVs to be tougher, faster, and more capable",
+     "link": "https://electrek.co/2026/12/11/hyundai-next-evs-tougher-faster-more-capable/",
+     "publishedAt": "2026-12-11T16:26:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Wheel-E Podcast: StepRanger review, NYC bans Class 3 e-bikes, more",
+     "link": "https://electrek.co/2026/12/11/wheel-e-podcast-stepranger-review-nyc-bans-class-3-e-bikes-more/",
+     "publishedAt": "2026-12-11T13:50:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Nissan invests $1.4 billion in US factories — and not a single EV",
+     "link": "https://electrek.co/2026/12/11/nissan-1-4-billion-us-manufacturing-investment-no-evs/",
+     "publishedAt": "2026-12-11T13:43:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "CN takes delivery of its first-ever 2.7 MWh Wabtec electric switcher locomotive",
+     "link": "https://electrek.co/2026/12/11/cn-takes-delivery-of-its-first-ever-2-7-mwh-wabtec-electric-switcher-locomotive/",
+     "publishedAt": "2026-12-11T12:38:49.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Where no man has gone before: Sandvik underground drill has a robot captain",
+     "link": "https://electrek.co/2026/12/11/where-no-man-has-gone-before-sandvik-underground-drill-has-a-robot-captain/",
+     "publishedAt": "2026-12-11T12:11:08.000Z",
+     "outlet": null
+    },
+    {
+     "title": "US wind power jumped 9.4% – here’s what to expect in 2027",
+     "link": "https://electrek.co/2026/12/10/us-wind-power-jumped-9-4-percent-what-to-expect-in-2027/",
+     "publishedAt": "2026-12-10T22:42:52.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BYD is overhauling the Dolphin with ‘cutting-edge’ technology",
+     "link": "https://electrek.co/2026/12/10/byd-overhauling-dolphin-with-cutting-edge-technology/",
+     "publishedAt": "2026-12-10T22:02:18.000Z",
+     "outlet": null
+    },
+    {
+     "title": "This new no-defrost heat pump can heat down to −31F (−35C)",
+     "link": "https://electrek.co/2026/12/10/this-new-no-defrost-heat-pump-can-heat-down-to-%e2%88%9231f-%e2%88%9235c/",
+     "publishedAt": "2026-12-10T21:02:41.000Z",
+     "outlet": null
+    },
+    {
+     "title": "BMW’s new i3 is getting a wagon sibling — Here’s an early look",
+     "link": "https://electrek.co/2026/12/10/bmws-new-i3-getting-wagon-sibling-early-look/",
+     "publishedAt": "2026-12-10T19:33:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Banning Chinese EVs won’t save US auto, merely hasten its demise",
+     "link": "https://electrek.co/2026/12/10/house-passes-bill-to-make-cars-more-expensive-hasten-us-autos-demise/",
+     "publishedAt": "2026-12-10T19:28:37.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Heybike offers up to $858 Christmas e-bike savings + exclusive lows from $799, Anker SoloCam E42 4K solar camera/kits, more",
+     "link": "https://electrek.co/2026/12/10/heybike-christmas-sale-e-bike-anker-solocam-e42-4k-solar-camera-more/",
+     "publishedAt": "2026-12-10T19:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Tesla loses California robotaxi secrecy fight, but the rules don’t even apply to it yet",
+     "link": "https://electrek.co/2026/12/10/tesla-loses-california-robotaxi-secrecy-fight-cpuc/",
+     "publishedAt": "2026-12-10T17:24:38.000Z",
+     "outlet": null
+    },
+    {
+     "title": "This luxury brand isn’t giving up on its lower-priced models — they are just going electric",
+     "link": "https://electrek.co/2026/12/10/luxury-brand-isnt-giving-up-on-lower-priced-evs/",
+     "publishedAt": "2026-12-10T15:58:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Meet the Geely E5, the first affordable Chinese EV coming to Canada in 2027",
+     "link": "https://electrek.co/2026/12/10/geely-e5-canada-2027-affordable-chinese-ev/",
+     "publishedAt": "2026-12-10T15:06:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Even Elon Musk’s SpaceX wouldn’t pay up for Tesla (TSLA) stock",
+     "link": "https://electrek.co/2026/12/10/elon-musk-spacex-wouldnt-pay-up-tesla-tsla-stock/",
+     "publishedAt": "2026-12-10T14:43:33.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Renault to sell Geely, Zeekr, and Lynk & Co cars in Brazil, Korea, Argentina",
+     "link": "https://electrek.co/2026/12/10/renault-geely-zeekr-lynk-co-distribution-brazil-korea-argentina/",
+     "publishedAt": "2026-12-10T13:34:52.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Harley-Davidson’s electric motorcycle company LiveWire just filed for bankruptcy, but there’s more",
+     "link": "https://electrek.co/2026/12/10/harley-davidsons-electric-motorcycle-company-livewire-just-filed-for-bankruptcy-but-theres-more/",
+     "publishedAt": "2026-12-10T13:07:34.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "gnews-us",
+   "name": "Google News Technology (US)",
+   "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+   "maxGapH": 4,
+   "lang": "en",
+   "status": "ok",
+   "fetchedAt": "2026-12-15T21:40:08.360Z",
+   "httpDate": "Tue, 15 Dec 2026 21:39:27 GMT",
+   "cacheAge": "42",
+   "newestItemAt": "2026-12-15T20:16:00.000Z",
+   "gapHours": 1.4,
+   "tzAdjusted": false,
+   "count": 60,
+   "items": [
+    {
+     "title": "Iron Man memes and astonishment: The first reactions are in for Skydive, OpenAI’s ‘game-changer’ new release - Business Insider",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRUVoQ2l4eG5LRWgzMjNTOEo1NjNqLXFEUXprVUpsRndwTjlmclRZUHgyaGpIVTNHQmZhVHBVRkd1VV9qRE1Xako2bjBYUUFWOV94VVIyV0xJTFU3aV9FT1dCSmtkSkw1cHJLTzd3aWlhcWh1OFBDX0Y2WW5YME85NzVtY1F1MVBLOThQR3llcDRKd3dKbDFQZXBJbFkxUWktanQ1WTlB?oc=5",
+     "publishedAt": "2026-12-15T11:53:00.000Z",
+     "outlet": "Business Insider"
+    },
+    {
+     "title": "iOS 27.3 gives Siri AI these 30+ new app actions, as revealed by Apple - 9to5Mac",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdmFWXzFCRFBRSjhNckNoSXoxS3pNSS1NTTJYQ0ZQb1ptMjc3dGl1UkQxMXcwTmxuem51ZHhKOW9ra3BZckZ5RzFqbWlhVnRGMVlvTUh5d3J2bXhFTUhSckZWWk40SjAyUDJJNThFR053d2wxRE9nNzFDVVlYM3VBaWpyXzlYRExqeC1WNWllVkxsV1BrRlNuZHI0RjVBSzZMZVE?oc=5",
+     "publishedAt": "2026-12-15T15:09:00.000Z",
+     "outlet": "9to5Mac"
+    },
+    {
+     "title": "I tried Apple’s new indoor security camera - The Verge",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQRWM1U29JOTh5dDJ5REY4YmdJRjdwZTgzQjl1b0ViaGxLUkx3Ym5Fb0pjWUJEUVVKcllKY2JhQ3hkbV9pT1c4cHMzcnFzMXBUdmlKMFB5LTNpOFZjZ2pZSUtBUVNVMWxDNDBSOTNoQnhPd0h4X2xCd2ROVFZmT1lSdHVGckRQS0E4dUhPaTd3?oc=5",
+     "publishedAt": "2026-12-15T17:00:20.000Z",
+     "outlet": "The Verge"
+    },
+    {
+     "title": "Google announces Lyria 4 music AI with more \"creative control\" - Ars Technica",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONmZ0WGVNaFphQWpGZGpvY1A4aThyV0NmOW5WNGRrZ2JzeEczbTBPOEVGM3VJdmxDOUY2VjdIUVdNVnhYNnZrT1ByQkM5TEY3TFp1OHpTNnhwUDlxTUVjYkxkcHhEZURuWi1lQUY3SG5PNnlLa0M0cUgyZDB1R3NiYUNud1M2a0VuMHItZHlXb1p2NWdXSnhqeU5rRWZ4QU5RbVE?oc=5",
+     "publishedAt": "2026-12-15T18:00:31.000Z",
+     "outlet": "Ars Technica"
+    },
+    {
+     "title": "I think Qualcomm is about to make a big mistake with the Snapdragon 8 Elite Extreme Gen 7 - PhoneArena",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPLThRUWZHc0hsN1gzbWc2TjRuVmNIaG85eG1LZnpscVlQYjMxM3dmUlhhb2ZyMkE0eUxoTmN3akFxcEljTXBpOVFWMWJBWTBBcDFtSFk2bkdpUnZQTENPekRRUEs4UF9mMmpGWVoteldSQnlib0xiU1k3UXYtcTNadGlKVmtGanJlSlJZalpKNXdPNEdYZlZxYTNOUVJhUG9ORXNwcl94UkhsZmZRWjNyM2lGTE5JZWF1cXRlQUdaSQ?oc=5",
+     "publishedAt": "2026-12-14T09:33:59.000Z",
+     "outlet": "PhoneArena"
+    },
+    {
+     "title": "Fujifilm issues warning as vibe-coded firmware goes viral - The Verge",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWEIzZzlqb3FHSGF2by1qcTRwUFd2d20zaFRfcGJYRjFoeFZpRGhRVkxKVXNyVGdjcE9DY2FqMmVnOE45cng3czJFQWhwdWg1dnd0RzJNSzBZdzhxUWFxTFVfRXlSazJRdVRpS0xPYTlrRkpTWk9ZcHdzd1lobmpGeVBXWnhXLXRkbWZN?oc=5",
+     "publishedAt": "2026-12-15T11:30:59.000Z",
+     "outlet": "The Verge"
+    },
+    {
+     "title": "AI sniffs out hundreds of papers with ‘data’ cooked up by random number generators - Science | AAAS",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQeEwwUnZabHphdmFmSExVMGpISDNQaTdXT0Y4cXhoeDhrU2VKT1UwMURlNE1uWmMwUGhYSkNEeHNiVW1jOWFGcS1JbnRxMl9HVF9QRFI2MG9sOU5Odm5qS2VaaWR0Qjgzd3c5VTJVRDlEc1VsdzlQRTRBdW5VYTJYazA5blIyYXQxelVEenZ5eEZGMWppWGsxMWZ3ZW5TWDlaLTJUamNDb1ZGUQ?oc=5",
+     "publishedAt": "2026-12-15T16:05:00.000Z",
+     "outlet": "Science | AAAS"
+    },
+    {
+     "title": "Here's your first look at new inbox categories in Google Messages - Android Authority",
+     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQNXJUbjRpbl9SMWR4Q1RyYWwxSzFocVdCd3hEd3BEMmFXbUxnZU0weTRVWXdySFB6a2thYWFHbFdLWjlUYkJ3cDFIOTdfWkVaY3oyc3ZRdEV5Snp0V0tyYThBekVyUVVETkpMRHBicVB6dkx6Z2xjejBWSVlDUG5XM3FXVjNHMGVZb2k5bG5Qbm8?oc=5",
+     "publishedAt": "2026-12-15T03:58:00.000Z",
+     "outlet": "Android Authority"
+    },
+    {
+     "title": "Apple Delaying AI Listening Features on Apple Watch After Backlash - 404 Media",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbGF1QTlrWjlfS2FBTnZzb0tZMTBpbHVPcDltWkgzNTJzc3I3aVNiRFoyTVJyYkJyZmVqRk41b0VpVS1pWjFSaWpNUElLSndLRmRTR2pPT1YzZFFvV0hKSm12cUJOWmhWekc3dTRLSTVJRE5rajdEdjFlTXVTYlhwcg?oc=5",
+     "publishedAt": "2026-12-14T21:28:23.000Z",
+     "outlet": "404 Media"
+    },
+    {
+     "title": "Wordle today: The answer and hints for December 15, 2026 - Mashable",
+     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5HbTJ0SVgyN05sZHJGb2oxRnQ4eDJxaV81TTZySTA0VlVYMWtUVEVKWlBQeG5WcHUxS2s1eDV3UDE1ZEVPTk9yenJzQk1xZ21qLUMteVhGcmVRWWxpaFVwYVVnWmdPVkJMdFZjU24yZUJ0VDhLOE40WmxERQ?oc=5",
+     "publishedAt": "2026-12-15T12:04:17.000Z",
+     "outlet": "Mashable"
+    },
+    {
+     "title": "Former Microsoft exec Joe Belfiore is back with a new AI app - The Verge",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUzlXWGp4WnlDQmQ2TFhvQzJKVDUtdTBWa25fS0sxblFTZWdoWFJaaHRzakk5RUo3d1VldThPUHJycHROZ25yNDY0WGpaaElobWFCRlNGT2V4RXpjaWtvSXVtc01fV1ZMZHNROGllSFBjWTVrRlNQT2w4b2lsUmtVcmhteTRfd2hZVkpqWE9wWExwRXJodm1vZDVGdw?oc=5",
+     "publishedAt": "2026-12-15T16:30:00.000Z",
+     "outlet": "The Verge"
+    },
+    {
+     "title": "Verizon Now Supports iPhone Handoff for $10 a Month - MacRumors",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1aUlI2ZU1Ndko3ZU1TX0RuVmkxeFVuX3FYdnItYkJTUkNZTFd3S1dEbVJ1UW9FMHhkdnp5blduMmtKQWxzQVpqaXdrM3ZxVzNxNzZPZlNaRERTT0J4bHB6azFLUTFEa3dmMFJDOA?oc=5",
+     "publishedAt": "2026-12-14T17:42:47.000Z",
+     "outlet": "MacRumors"
+    },
+    {
+     "title": "Nintendo Officially Announces First Nintendo Direct of 2027 - Polygon.com",
+     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbHVINzNsYUgtVy1Yck1jQXp4cmEzanZ3NEl1Rzh1Zm56aC02elBqMk4wVGNMZEpXWG5Sa2xCTTl3Q2M5QURMdU9PVERKRGM0VDI2TkN5VVUtdm9hNFhBQU45dnk0cEtCSUlWcWU1dHpHS19ENk9oZkVGby1QWW5jVHdGYWpTT0U?oc=5",
+     "publishedAt": "2026-12-15T14:54:32.000Z",
+     "outlet": "Polygon.com"
+    },
+    {
+     "title": "Samsung Galaxy XCover8 and Galaxy A18 5G get FCC certified - GSMArena.com news - GSMArena.com",
+     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcnNSaVBQbjFPaVhYWW9XMDBucGNtWnZFcFQyeGdHRmtrblRDXzRIam53ZG8tbnJMTVlhazBrcU9vUXB1SkdUR1BqTFN6X0hrWnRTQkdIU0pybzFKZzNZeW1sUXoxb1dTRElZMzQ1TWYyekRCZzRhbHRONm9TUFR5VXlvV1hFRnRDSVlpV1duOHVIemZ5blloNVNsbzhGa3PSAZsBQVVfeXFMTXpWY1lwZEdxZ19CQU5rbTJpbDhZSVhrU1BJY1BwbnVoYVZJMUEyYk4yWGtYNHFWSmRxcjF5a0dkVWtlcjV0NjZQQlk1em52MFZHYXlPWk5wLTZPNnFOTGoyU0VmdmY4NTFDemcwS2JZWWs4MHhpN25LRnJxQ3VUeWcxM3ktblVWYU10NWFuT2szSmhDbloycXpsbUk?oc=5",
+     "publishedAt": "2026-12-14T04:33:02.000Z",
+     "outlet": "GSMArena.com"
+    },
+    {
+     "title": "Apple’s John Ternus has a warning for anyone waiting on iPhone 18 - TheStreet",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVG5zOW9US3F2c09pSUw3U2dMbVVYZ3ZwV1JvdmZXeFJ1enotaGVkWHloRWVaeUk1M0JLRFdyYkxoX092UlFqZHdSUkotVUpPOHhuMVl1a18zT2trWFYzRUIwT0p3dHMxUkRsa0pyeElPeGV4NkdPX2lyUDdwVDNtejU4MFFZeFF0VTVNcVRreHE3VjNaeWRhZTRKTFRxT2N4eTJ3?oc=5",
+     "publishedAt": "2026-12-14T21:45:06.000Z",
+     "outlet": "TheStreet"
+    },
+    {
+     "title": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks - BleepingComputer",
+     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQci15dFpkdTdsbVJTYjRaZnkweXM3ZHpfTURrWlEzMTVxVnpFZnNORVl0d3hlWDNKUjFHZHVJdTdFNkhISWQyOEt1WldKdnZRbmtVSFFDWXI4OVl6SVRCR1F1MWd5Qm4zYmRWQWdtcWt0WjE5Y0xFMzl1T2MyUHR2Rzl4OHlSZEF5VDJUZ2VjZ3RmcDhqOV8xM3JiM3BFV1U2M1ZTdk1PT3JZR1JWMWN3ZUNuV2Y4WGli?oc=5",
+     "publishedAt": "2026-12-15T16:18:25.000Z",
+     "outlet": "BleepingComputer"
+    },
+    {
+     "title": "Nintendo Today getting a refresh, 5.0 update revealed - Nintendo Everything",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPcW1OejRhdjZoVWxRZkhVNWdBMFRycHZJREI3UHRUQWdIWDdXdFpVRGFsRmtkdll3VXNNR3FqanBDdkZTTko2NmstX3lBUzVqUG9haUpBdTZJMVA5R2Vqc2FDMUlya0tBNWpXZDJsLTZEYUdtQU0wcm9sQkFnZGFVYUhKc0NUN2Z5WnB2OA?oc=5",
+     "publishedAt": "2026-12-15T14:41:35.000Z",
+     "outlet": "Nintendo Everything"
+    },
+    {
+     "title": "Even AI agents get distracted by video games, study finds - The Guardian",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQWGN6MGJmTk5WS0gxUFVzbF9nX0NSbExYQzJKMGtYbERTUWwycGEzYWpYQzRjaHAwN1gtYXJ3SkgtZ2kzcGhVdWpkZV9wV1g4eTZJSGlDdGlfamJfNFFKR0VjVDNqY2U5Z0pNd0RiT21zaFhXajVlRmE2a1VXcnRfTC1NWXJGUmdBRXowb2EyR0o4OVJEZEEwQzc0RGtwY2U3Y0I1dmxvQ0p3dFpsM1dNNjR0cFlIM3M?oc=5",
+     "publishedAt": "2026-12-15T10:00:00.000Z",
+     "outlet": "The Guardian"
+    },
+    {
+     "title": "Astartes II ready to make its debut on Warhammer TV - Warhammer Community",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONGhsWWhFZ2dzWks3ZEJUaV9nbWhfX1JHNnNCeXhEbmxJX1prRXpwWTVaaWZLcVRrWkFJMDg0WW43UWdicTRWLXQ2TUphWnRyeE4tOVZDNGhzV3dnLTFxOF90T3BkUzJvd0I2VTlMZ3l0Q3ZoY01iVFFrNHV2UEE3U2QtTC1VX1lvSmVCZmV0aUxvUHhkb3FpRGVxVWhNdjE0bkhhbEtHN1JkUkhaSjF4bVNB?oc=5",
+     "publishedAt": "2026-12-15T14:35:09.000Z",
+     "outlet": "Warhammer Community"
+    },
+    {
+     "title": "Busted: LG TV knows when it's being tested, only fixes stuttery motion for Rtings' test - Notebookcheck",
+     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOOG9Dbks3T0QtRmtCNUVac1ZQRXVnNjYtcGV5WFhMVk0xaWllN3lHc0VTVlpxeTQxd00tX200b1VfMWFzN2tfZW1hbGs4ejUtUVlmRjBlVUZ5Q1MtV0FzUjF3cUZ2emRaNGNEaE5fd2VLQ01JeU9jdExjLUlBTGI0ZHNIUTBRMjhJYjBUbklHcHZTWjJFbVJTaTRLY21fTWVqZThwTXFIQWpER2N3TTZPUnd3WlVybzdQd0pHdGZKVEc1azByV2hadg?oc=5",
+     "publishedAt": "2026-12-15T13:54:00.000Z",
+     "outlet": "Notebookcheck"
+    },
+    {
+     "title": "Tainted Grail: A King Foretold, the Final Game in the \"True RPG\" Series, Announced for PC - IGN",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQ2lCSXZnT0trOHBWdWh2MjBoMEpwVjVtYlF5Tk1YWDBTdDE3Zm9KWkRkSDQ5V1EwdXYtb2RCWVRXTUpzdlVLNmhRTG1GSzY1enlCdmtTQ1RINk9pQ0FyR1pFQ0pCcl8yZm1WWlhLVFVGejNxRzFQNnltQXBuN29HWHhPZ1NtaG1QMmRBa2ZtQ2p6UQ?oc=5",
+     "publishedAt": "2026-12-15T16:00:00.000Z",
+     "outlet": "IGN"
+    },
+    {
+     "title": "Epic Exec Says No ‘GTA 6’ Features Are ‘Out Of Reach Of AI’ - Forbes",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNWtkMEpvQVlKWWVlVUY1QnhJMEs2d2l0cWdIS3JabkUyQ015WU1ob3pJUlVxSlFtMUdKS2lWY25FbEZjbGFxMHdqaUdxNGJCbGM4TXAzNzJnc3lldFVHc2lMNncxcTVZanVfTW1oWTV4OHh5NlpHQ2l0cllCYzdjaXVZTFFPR1FXM1I5RUtpci1rU3R0cTNHRmllanlldWk0SG15cHN0MkgtUQ?oc=5",
+     "publishedAt": "2026-12-15T12:55:22.000Z",
+     "outlet": "Forbes"
+    },
+    {
+     "title": "Nintendo Expands Switch Online's SNES Library With Three More Titles - Nintendo Life",
+     "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOYUt5WXFYS1ZvVnVCM3JNaXpZcDdVSC1nYkRBZkNrX3M0Y1VkMm9FNDR1dGNjcHVZWjRHNWY2VHV6ZEhNZWlZX181clFnTXFYRUNoYjh6UktYUW9HLWl2RHREcjNRQzItbGZDZ2dOMF8zcnNKWjRHbHpDX041UUlvV0h0Q2JuejVScGRrODZTUlY5UTl0QjVtc01EOUJrSnVmaUs2VkIzNGN2dGFlMGc?oc=5",
+     "publishedAt": "2026-12-15T01:15:00.000Z",
+     "outlet": "Nintendo Life"
+    },
+    {
+     "title": "A new NVIDIA Shield TV could be coming soon - 9to5Google",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMVNJdmxwLTlJNF83YUVsYTZrZGNTczhpeDI3ZEhFc0k4R0piV291dW5vbkh1U01BZHRXdDZqUGRiNWJTclg0UlJjN3loSXFydWc5WFpwZjFsVmxiSEpTbUhRbEdsSFVremxtZnRnRFFITk81SmFvZzBDanhXdkk1a0hXMzg?oc=5",
+     "publishedAt": "2026-12-15T16:05:00.000Z",
+     "outlet": "9to5Google"
+    },
+    {
+     "title": "007 First Light Is Now Available on Amazon Luna — So Is Luna an Awesome Game Streaming Service Now? - IGN",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUmpkV0JkU2NvMU96aGFGU2t2c2gwNjB6OUtNOEFmeU1Sb1hVTEtLbEdyR21JVTdxMExfaGJtY0tfRk9FaHo5YTRhS25ObzZJWWlISEg1WlViSW1MMDVjTmV2cWxrajVfMTFwa3Y0Z2lkVGhJbVh4LXNDRVpuYlhHcTk5ODJLV1NSaG94TVVHd0sxMllMZ0N2Qy1XbFk?oc=5",
+     "publishedAt": "2026-12-15T15:33:35.000Z",
+     "outlet": "IGN"
+    },
+    {
+     "title": "Everything new in iOS 27.4 beta 1 so far - 9to5Mac",
+     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFAyWENkTUQ0TzI0THlXaXd1NDd5S3NfNThZT3RzNTJRb3lFeW83ZXQ3ZU9YcG43VXZRdWhTMmFvbFN2LWdVTkx2X2JNVV9fYVhINFBPb3pnVW0wWE9Sa1hfdVlLRlVxWU93U3JodFRLeFFBaW8zSks1VDExRjU?oc=5",
+     "publishedAt": "2026-12-15T20:16:00.000Z",
+     "outlet": "9to5Mac"
+    },
+    {
+     "title": "Major MTG Commander Update Unbans Two Cards And Introduces 8 More Game Changers - MTG Rocks",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9Qd3F5dVJZOVg1SWZzTHNLUGxSZlpfVGl3SXpfbVg3VHJJellfckl1NVBza0dCR2kyQkFqZDB2bHo5V3NpN3UtMlZJS2EzeWN4UGY2MXk0ZzVCbFFNMEZUZm9uUGxteHM?oc=5",
+     "publishedAt": "2026-12-14T17:26:35.000Z",
+     "outlet": "MTG Rocks"
+    },
+    {
+     "title": "Gmail Will Close the Door on Outside Mailboxes Next Month - ExtremeTech",
+     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSlRWdU1TVDM5eU42TnJkRUFKZllZQm9MdWRUMlBWYm93MThaQzVzdUUwcTUtLXVxV29yM3hGcGxPNWp5NjFqa3N0UVBNU3h0N2ExVlBLellUbUpadHFIWmlRVktlV0hhYks5aWxnYlhJM1JUc2E0b0tYMEp1N1gtUE1nVnpBeW54bXN6NWdvTnV6UHNmeUY2WWZR?oc=5",
+     "publishedAt": "2026-12-15T16:02:54.000Z",
+     "outlet": "ExtremeTech"
+    },
+    {
+     "title": "Apple Music’s latest feature in iOS 27.3 requires newer iPhone model - 9to5Mac",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPb24taWlqd3RWZnB5SnJuOU4zNFpkYWNjMzNmQzVGd212WFZ4Y0NIUDdXN1pfWFM4MnoxTzZzUjRFendRZU1hMmg3WnB1dXZPSFZwQlhqZk9RbXRNOXhER0dPQzJjMGVJblFEb1JuOThxeWxpcjlxT2xNU21Xa01xZDBwbDJacHM0ZVZQVks1TFRYRlg3dmNJd3VZZVZ0VVVv?oc=5",
+     "publishedAt": "2026-12-15T16:02:00.000Z",
+     "outlet": "9to5Mac"
+    },
+    {
+     "title": "ESO Director's 2026 End-of-Year Letter - elderscrollsonline.com",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HWEVZdFlwTzgteWV4M2lTTzNCMUxsbmtlaTZ6Z1JDaC1tRUZPZzZVNWd1WnhwdlpXMThPbldzby1YYy1kdlF6UlVLQ3g1SnlXVzNTX1Iwbi11cnh3a2daSHpuZ24tVnc?oc=5",
+     "publishedAt": "2026-12-15T15:09:36.000Z",
+     "outlet": "elderscrollsonline.com"
+    },
+    {
+     "title": "Microsoft is investigating a new outage affecting Microsoft 365 services, including Teams - TechCrunch",
+     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUWtRVWFGZ2pEM2xyelhVOGdYMlRRNER1ZmhpN0VRMzBYUFktX1lpMmJ6Rlh3dWNjVzFjS1NFQkpUTHhBblZTQ0Y1dzFaTGxmVHJSR1FyMmFHeklBVVRUYURiSkM5bzRkSjdrRUltajdURVAxMHBnTklkM24zYk5JYmM1TXhfaFpjMk5RRHJnQ0E3UVVwd1FkNUdzbS1rdVRVSnJMb3N3WmgyalNPVGlQU0hEMTZ5cHNIRTFHV0hvOTI?oc=5",
+     "publishedAt": "2026-12-14T17:49:03.000Z",
+     "outlet": "TechCrunch"
+    },
+    {
+     "title": "World of Warcraft just got a new executive producer, and his first major change is to kill the disastrous eight week patch cadence - Eurogamer.net",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOa0tKbU81b21aZGxQNlpSYWU3eFlOZXJiWGZGRDVrVjRFUTF2cEh0WHJCM0xibUUzWWV1RDZHeXJhaGtDakN3V2JTVmNfYVgwYmtFZzEtNVBnd0ViUFFUYUNJX0xkOENCbEZuWUtGU3FUMjFkZ1FWM1lRa2RwRnBLZU1BelJkUmZPaGF0NmU3ZWZkM00?oc=5",
+     "publishedAt": "2026-12-15T12:51:30.000Z",
+     "outlet": "Eurogamer.net"
+    },
+    {
+     "title": "GTA 6's Out of Control Mods Have Pirates Feeling Smug - Polygon.com",
+     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQYlRQdFllWUtrVGxqVXh5RGloUV94bEhYVHphbUxxUmI3VEl3NWdjMHZGT2U4Y1lnTWx5N1puMTFRZTNKYlJrX2ZEd1I2MzVfUVlWaVpjSWVyUjNBX0lxMl9lNHVuQVpVTFRQcFBCU3NGMGJ3ZldtY0JJTlFWbjFsd2NWTTFFWkRJQTBXdGFWcUU?oc=5",
+     "publishedAt": "2026-12-15T17:21:12.000Z",
+     "outlet": "Polygon.com"
+    },
+    {
+     "title": "Game of the Year 2026: CNET’s Top 10 Picks - CNET",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBZMFVfY0JOaUh3ZzBabzVjUm40SFhkUGhhRzJ4eWtsWXZNMEgzTmgtV3FnRklQcHRfc1NjUmNOTkRRZzN1b0paejM4TUlUVHN0Q3h1Ukdad1RfZ29qd29pYndhV3RzLUpVVUMwUA?oc=5",
+     "publishedAt": "2026-12-14T12:57:48.000Z",
+     "outlet": "CNET"
+    },
+    {
+     "title": "The No. 1 Best Fruits to Help Lower Your Risk of Heart Disease, Dementia and Cancer - TODAY.com",
+     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQSXZLT1BKby0yX2M4TnhNaVZEdGl5TlEyQjJ2VHNjNXhnU3c1RU1UWFBlR2h4cGFWVUlFWkxCWmRvTkg4b2Iyc2NEcy1xUWtON1J5bFlTOGl3S20weDhlYko3RTVRWHR0UUtpbkRGSGJxb1FtOTA0blVYT29QaWhva3Z1aUdzRUg2OGdITzk4ZHN3U2dXOVpvTEFJaHZYa2VMMUZfaV95c2xUUmZFVXVYZjc2UnFDRGx3YkdZdnFxam0?oc=5",
+     "publishedAt": "2026-12-15T17:39:36.000Z",
+     "outlet": "TODAY.com"
+    },
+    {
+     "title": "Insta360’s Toast is a pocket-sized color E Ink photo frame - The Verge",
+     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQQXRKMUtwRnRyWUJJdGJ1bFZLR0F2ZklFaXhSeWc3RWlQMU9vMmdSYS1fbHV5SkRmdFhrclF3bFd6a0FhZjFoQlJ6cEwxV0N1UW8xalNxLThwMm16Z0J2TW54QThjLURscC1GT1F2UW1qZ2ZodlRVcUxoRnlwbUtaemlRNnBlelE3T2dPYldRS2hGMTRqbFpnNEVB?oc=5",
+     "publishedAt": "2026-12-15T12:00:00.000Z",
+     "outlet": "The Verge"
+    },
+    {
+     "title": "A Third Type of Magnetism Switches 1,000 Times Faster Than Regular Magnets. Here's How. - ScienceAlert",
+     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVXk2UlhudThqM2VHbnlONXRVaHhYaF9YZXZmWEQzMktlVE1NRGxCMG5KaUJ1SnMzNlMweFlFX2w3Q0E1aXhQTlI0a0xpdUNPOC1ickpNbUVRSmtIb2d5eEJScWN3UHRSRGxyZHY1NktGckF5bEZqamJBbmxYR0hwRE1JbHNPT3JrcjNEOTJyZEluSU8yeFlqMVlBdjdLNXFvb1hBRUlNaGVvenhwQmdFeDdBemJ3VVI0d2tB?oc=5",
+     "publishedAt": "2026-12-14T06:03:17.000Z",
+     "outlet": "ScienceAlert"
+    },
+    {
+     "title": "ASUS Promises \"Next-Generation Graphics Cards\" for CES 2027 - TechPowerUp",
+     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSF9qUVdCYVhmMVdxbzNzejB4S3phVnpqMWpTUVVTZjlVZnlTYTBxeHJWMFdsYW1qRFdyUUFnRlBRRFRnQWdRaTNYTml3Y1pkSEI4TE1VcUNEbHZQOGszYU5tcW1CaVp3MHl5STZJVGJHY2Y1S2tGbHk4alVKM2J4Sk11TnI2VndwLWxOanpNY0VZdVNiWGZz0gGcAUFVX3lxTE1mS0ZYRlRxYjVDaDFNQWhFa0NYbWRXWVF5U0U1OEI5bkt4d2k1a25waG56eVB2akdVTmVyUUdRZjFkNjRCVnpycENTN0wwVVJCbHg0Vk1LbV94NDVJaHEtTzZBTEtSUlh1VjJONEM1RXAzS21fMUpEMVk0cUxWcUlSb0trTmViSUszc3EyY1ZWMTFFdzc1SWpzR2wzTw?oc=5",
+     "publishedAt": "2026-12-14T21:09:25.000Z",
+     "outlet": "TechPowerUp"
+    },
+    {
+     "title": "The rule change that broke day-night ODIs in India and Pakistan - Cricinfo",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPeTB1VGV2bld2SFlGTkplLWZHdzQ2TTVURG5LWlRkaEtVQU9YRTMwX0JlQVVOUmNaNVFjVG51TGNXNHNjZS1RZHZyN0NQcF9SN3U5U2pqNU4zeXNIdG5iQ3RnOFVPNE5fczJnYWQwOU5Nd0ZURDZGYzFuUXpDUkN0OExGZnR3OEpVY1V6dHUzemg4TV9JN0Z4ZzJPemZVQW5jcWxRRlhid3JuX1FiR3kwUTdWdDVtOWfSAcgBQVVfeXFMTUROYkpfVXpJUlJwUzg4U1ZwRmJ0NUd6Tk5YNklZM3RTdEY3b0h3QXU2UWdVOXBycnNFMDBtRVZBWFVRQl80NV9NdlhyMGRYSzdzOEtaWkJHTWlPWl95bGprcm1xX0lUSnpOT2RiUk9vcE5yUm9kaGNhelFQaWNmdU1JY1JaNHNyUGhyU3UwRFBVWGp0NG0yRmF2N3h0cGNEVjVNWFFaS0U0ekJkcFlCWUVFM2FXM3FuOTBEdF93OWhIeHpOQ1QzdnQ?oc=5",
+     "publishedAt": "2026-12-15T11:55:00.000Z",
+     "outlet": "Cricinfo"
+    },
+    {
+     "title": "‘GTA 6’ Players Are Hunting And Killing NPCs For Their Clothing - Forbes",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNbGxVUHBWa3dBaVprbjJEdjBqT1FZVXRmYlJUX09GWDJmTG15cWMyUmhGZVN5Sk9wTVJiX2VTVTk4aFpFSGVPTDdPNFBPR1doTmVOMmNPRU1rbFZOVGYwTElDWWcyMTIwT1B0VUJZNkY3ZjZXX0FzVEhyZF9UQXNnTWMwZ2UzN2JKbGJtaHNfcy1FbnNGSUFRTldHalVQN0trZ3lfOEJNZUdiV0cyMTFFbnB3?oc=5",
+     "publishedAt": "2026-12-14T14:05:31.000Z",
+     "outlet": "Forbes"
+    },
+    {
+     "title": "GTA VI now has a working PlayStation 2 emulator on PS5 - VideoCardz.com",
+     "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPb1JiVmNPN1Vtbm04ckR5c29FeWtWc3RzQm9QVHA0UmZsdjI2UGw1SnhSNUhkNHJsd2pUbklfUEY4R3BGa0VKd0lTVVBoZmtpb2V4Z0lJQ0xFVE5kRU14QXdoRGwwTHhpTFlTdGE0c1JmVURibF8zakhpemgySzhIVzdBeE1MS2lxTXc?oc=5",
+     "publishedAt": "2026-12-15T17:31:07.000Z",
+     "outlet": "VideoCardz.com"
+    },
+    {
+     "title": "Microsoft pushes emergency hotpatch for Windows startup issues - BleepingComputer",
+     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPSm54NkYtNkZaZUNhMTlrek84QkNJVXVLeHlDLVJjY3BwTjJnc0NSd0tQaEpPaFp0MV9LRXRNN3FZY09jMHBrNnhRcERwTklwZmtMejN0ZExHU0lRbkVYaUJFeW96Uy04eHVrZmpIUzBOZktFYXF6XzV1QjVsdm1QVDJhNXRtR2ZoSWtoZUNVOWN6SkZqMDhwWkVvVWdLVUIwTDY3cGRFZFk4cGtwLUZWLXIwT08ybGdTX3fSAb8BQVVfeXFMUFZCWU5GVThSWUNzWHhLd1l4ZXZrakVpaXZ3TTVDZFVJQXE2WnFJTldaVWlTUDhSVVZlRHppRDh6SzJwMnRseHpBV0h0aEljN1FNd2s5WUJQeV9TT2NsWVczUm10V1J0VmtRdkdieFRxeDJGSGpwN0FLdXhManB2YjhRdXNDeHlBVDVJbmZoYUNYQXcyc3J5bHJOTEJsOG5DT1pXQTVQdk9pZkNWOVRtZVJWVF9Ud1ZRbFlBVS15dkE?oc=5",
+     "publishedAt": "2026-12-15T08:47:51.000Z",
+     "outlet": "BleepingComputer"
+    },
+    {
+     "title": "Here's How to Get a Switch 2 Console + Nintendo Switch Sports Resort Bundle for as Little as $400 - IGN",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOM3JBV2RoNThCS1QwYWp3MGZFbmJYT250aTBoT19aSUZVbHZNcHg3RXlxdmwzNVJIcHJFTWNkWUswN2M4YUJKeG5iTDBBdlRyNFNkb21yb1N1TkxhTE1jZjc0OFRfWGdORWU2VkphMXJsMDJHcUNmM2VYLWt2cDNIUHN1amdaNnl4NVdIMVF4MHhsM05iWkh5SG9hMVpyVHRpZDJFM3ZCOA?oc=5",
+     "publishedAt": "2026-12-14T15:17:18.000Z",
+     "outlet": "IGN"
+    },
+    {
+     "title": "GTA 6 Just Got Its First Discount Before Christmas - Lifehacker",
+     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdG1feXo3a2ZQbTFGTWFtV04xNzNwSE9BMmd6cVlzWkw1al9XbWlJNlFNWkVfalQ0MFJwOGljeWgxTUpoZHZwUHEzSzhEeGVVd1JINGMwM0NLTDl5S1l5aE5CMHQtemtqMzlKRmhsaE9zejNjT3hYNHJEcTZIUGlQbV9MaEVDUVBIVEFFVDF4c2s?oc=5",
+     "publishedAt": "2026-12-14T19:30:00.000Z",
+     "outlet": "Lifehacker"
+    },
+    {
+     "title": "Seagate Recycled A Customer’s Limited-Edition FireCuda 520 Cyberpunk 2077 SSD Despite Weeks Of Emails Promising Its Return; Company Offering Zero Compensation - Wccftech",
+     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQdVA3V0lRQmh4RVZzUW5jbkVzLV9tWGQ5ZGVjbkZxMlZCZHAxeFF6c3pISXdZX0Y3S2tIbVpmU0EzTExxdGFkRDQzNTR4RU1oS09vMTFqQTRCcV9PdkNUdWdoVTBFVkxCMVZpVDZ1MWFWOVI0U3JwQ3BQWXdoM05xdGZmeG1weFg4YWkxQW1CVdIBlAFBVV95cUxPQzg0Mjl3ZlJMQlQ1YkJHNWdpYmo2QkNRdEhxbXQ3ME9fMmdmTUZUOUl3SUFETUhya3c2Q3puUHVsSm9vM3ZnNjN6WTdRNUlqb2VPZ1lYc1FfWldzSU0yUDJ2aDBRME5SQjVFaWtJell2WE1OWTRxS0RjUzgyWDBQZzNoZ1V2UldrNDAyUWl0RkZJUGk0?oc=5",
+     "publishedAt": "2026-12-15T09:25:49.000Z",
+     "outlet": "Wccftech"
+    },
+    {
+     "title": "Xbox's AI mod banned 'GTA 6' players who earned an achievement - Mashable",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9aZnphemN6R2VhalQyX1ZxYWswNTZKTW4wZGd1dVZFWF9ZeEZ5MV9KTG4wUXgtWVhkd05vNVBIQ3lnRHZUbDAxVENSUFpESXlxVnlweXpOQ3RWb3hxNmlzMUpnOW5rRHF6RmtnZDFB?oc=5",
+     "publishedAt": "2026-12-15T18:10:37.000Z",
+     "outlet": "Mashable"
+    },
+    {
+     "title": "Star Wars: Knights of the Old Republic — Jennifer Hale Returns to Voice Bastila Shan in Upcoming Remake - XBOX Wire",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPRGNaczQwYm9ORmRvSWQ2TUpOYWhEUlFWTlh0cHBRLVprMmhYM19tWnNuR0paYmk2bi04aUVPam8tQUt6T20xYno1N2I0Y3Bpd2EzQllqbDBydGJxNTNmZld3RXlEamxaRlY1QXR2N1F5UzZ2NjJKZ21kajZYazVHN1hIRWpKbTJITW1KNTlYY1JJbDQzVHprazNaZ2VDaXJh0gGmAUFVX3lxTE5kQlRCb25SVzdFWU94NHBhYkJaNHpEaVA4dkE2UEZFYnJKaFoydzZrckVtaWdrZjVXQVVPb0dBaHdNR0RDaUlSRGgwT1ZvM2RwR0xDTXMzbG80Yl8xNGxsazdaeGtFeHB3ZGVIMy1UNmRlcVRXcVhZZkRuaEUyUjdpY3ZWX250d050ZjY4SWV2Y3d1U0ZHUkppQldjcWUteHZCT1l3cWc?oc=5",
+     "publishedAt": "2026-12-14T16:00:36.000Z",
+     "outlet": "XBOX Wire"
+    },
+    {
+     "title": "'GTA 6' Fans Are Using Poop Sprays To Pull Off Perfect Robberies - Polygon.com",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQeHVFS19tNlJEdUNxZ0l3enlsWDh2NV84U3ZfNlhBaXVNUWRYN2JjNGg1ZW04eTk1dFRTVGdueTBKQWN2MERuRC1ubDlBdm13T3IyR21CYlhVY2pqMV8tbVVTdXlkSnJYWkxwLXMtdGdGTFJDWTlEMGxYWnl0MXUwRTdLUGkzVGItYlBnaDROWnh1OXNtMkE?oc=5",
+     "publishedAt": "2026-12-14T20:48:47.000Z",
+     "outlet": "Polygon.com"
+    },
+    {
+     "title": "Until Dawn 2 Is a 30fps-Only Game on Base PS5 and PS5 Pro - Push Square",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPMFExV1B2N1c5eXRvU3RsZHI1MU0tQjRYMTZoUnIzUHROdW1xQTlHbHdhbFF1alR4OE9SbXNrVXdUdWZUeG40aF91WG54SWl0VXp3QmRtZ1oteU1nbjlJdFQwUl9RalRBSno3XzJwWUdjbUh5MmhSbGJfc193TVBEV0tjSUlqVkNSRXl3M25xcTZjTEFnd2N5VDhKQkl2Zw?oc=5",
+     "publishedAt": "2026-12-15T12:30:00.000Z",
+     "outlet": "Push Square"
+    },
+    {
+     "title": "SpaceX is bringing 1,000 of its Starlink satellites back down to Earth - Space",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOamFWRUk1SVFjVmxFM3J5MzRubEtGZ3E1dGhaSDZfT1h5bWJhSmlVU2VrVk91a2lKN19Ud09jcHY1OF9TQXMzYS1mVExlMFVKVVZncVBiOUY2UzhUZU5KWlE5SjJOVWpCWVhYMVZpTmpxcGYtSDJuRklPelFDQWloZjlPTTBtTmJGSGhzVDNTMzhicEpjOE80WWZrY2ZiaDBqTlZBbHBWdl9fU0dsNFVOTGxkZVhiNHVkRXVOcVBB?oc=5",
+     "publishedAt": "2026-12-14T14:00:00.000Z",
+     "outlet": "Space"
+    },
+    {
+     "title": "Grab Your Fireteam – Firefight Is Back in Halo: Campaign Evolved on December 15 - XBOX Wire",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPY3VfZ2FscU1hcWdBSWdvSnlTZGNxUnF0ejZFRENrcHh6enRibGUwb2IzV0RlYjZqQkVJRFhSY20wemtMbGVYQlQweTlGMlZoSzFQYkZUNHpObFAxSnNUZWc4TWNfVURicVVOVFJ6eUxhd185aEZHaUZkamFfcWk5OGMxTzhJSWJtT25TX9IBkgFBVV95cUxPcUdYNW94dW1TcWJQQWhrM050emZ6dnVQTXNlTnROTkJzN2EyNC1vV3NPSFNuVk9QUU5ucllRSzd6eXVsOHpjZjBCcF9IUC1mckh6VWN3djdHM1lhRUNPWTFCLW13TnNWME1vT2RRTFg1NjlZczhhZEpFRHBRUHFPN1JsOE5nYnNBWEFoSXJHSXFldw?oc=5",
+     "publishedAt": "2026-12-14T14:00:36.000Z",
+     "outlet": "XBOX Wire"
+    },
+    {
+     "title": "The looming shortage of astronaut transportation is no longer theoretical - Ars Technica",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcEZpdV9GS1VJT1MwT0xoVUhjWk1yN0xZNDV3aTZHT0N5TUlUSUhScXdEMndNVU1VSmZzNmYzZllBaThKTTNveTZmLTN6M1BrYWlLTE8tWlprc3NLV29pZ19QQW53Q0ZqdXFFS0FDWk9kOWVfUGJxSk9hWVMyN2hHNHBIMUZoUW1TYjRVUlVmWUowbGpVV1p4NXp0ZFU4R3RON0VTaTA4MnFBQ3BWTHVjZg?oc=5",
+     "publishedAt": "2026-12-14T20:12:41.000Z",
+     "outlet": "Ars Technica"
+    },
+    {
+     "title": "Tales of the Abyss Reprise’s revamped story cuts swimsuit event as it “doesn’t seem to align with how we view things today,” producer explains - AUTOMATON",
+     "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNM1FWTWJ6b2VZOWcwVnpBVDg1amZlT1d1OWZLeUxXeWt3bkwxQmdtaGdGVFRPcHNUOUtiRm5iblZHQVp3UUtfcmtGSEJOS1hSX3lhcUY3Y2V4TVh3d0RDY0QyelFMZ1lkaF9oLXNjVHA5eGNqNVMzZ2xOVl95Z2NoMDR6c3pXV1J5NDBjTFAxV1doWGtfSG85RkJ0XzY1MzQ3eFBOWkI4Y0FYRzJKdmRZby1BeHdSdmZubktfc1pZdzhvZ2dXb1p2M2tNd3Fjd2YxVHJ1dGtwblQ4YkIzOUJCLTg3ODFXMmlncjBCbjRnVHgxdjgyNjFNS1c0M2U1RG5EN1VMTQ?oc=5",
+     "publishedAt": "2026-12-14T06:04:43.000Z",
+     "outlet": "AUTOMATON"
+    },
+    {
+     "title": "The Rumour Engine – 15th of December - Warhammer Community",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVi02b2E4NnhfTnVrQVNxTktsMnZjLThoYUVfaHF4SVNlUENMZ2lYZDlqTE1RdHBLR3kwNTY5ZVVXRmdsWE9qTmRqbUZOUWdSY20zeHZvWEVaT1FpTGdDeExDS1gxQ1NLV2IyNkE2VFFQS3BEX1pobDc5WW1lMEdCXzEzX0V6SW5fLURBNmVQVGJGQ2ExRmx4S0RsMA?oc=5",
+     "publishedAt": "2026-12-15T11:56:05.000Z",
+     "outlet": "Warhammer Community"
+    },
+    {
+     "title": "3 Zodiac Signs See Proof Everything’s Started Falling Into Place Since Mars Entered Virgo - YourTango",
+     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNMzJDcG5IRVJGcDIxemhldnMwNDlnQ0kwVWp0eGFrSWZJR3BELWRSNTJHM09tdmk1WWxWa1k2dDlTblhGclpJb0NiVnZBSkRET1V1clhCaUNFUFhGbXo2TUZrbkg1c3VPdUJTenlCc18wSXRWYW4xb0NySTUzUmMwWTZwbnlGVVJOS2VvZURGbw?oc=5",
+     "publishedAt": "2026-12-15T10:05:50.000Z",
+     "outlet": "YourTango"
+    },
+    {
+     "title": "Xbox on PC now has a Rust version in testing — with huge performance gains - Windows Central",
+     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNXzdGQTRnakg4WW1DZUNQQ29pSWV4emVWcEQ1WXlPR3pIWkpVbThmcGIzbUNydm16X0RWY3hwN2NWUjI4ZmZiRXZTcHhkQnRicUtZeTZqb3VmUE1ZbWNSMzhMYWhoOEJlcGJkU2RnTFF5ZnhldnM1UzhySHozUUZrdDBseWVSajNKWDB1Q2gwR1BoX0FLUjAtODZpZUY5eHVvYkdCUGJ2WjdkQmhEeEJKd0l4dks3UQ?oc=5",
+     "publishedAt": "2026-12-15T01:45:58.000Z",
+     "outlet": "Windows Central"
+    },
+    {
+     "title": "The State of Design 2026, Part 2 - Magic: The Gathering",
+     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBZd1ZKYlpaQXRjUHd2MjJheEppZlU2SDRXeER6V1pCcXVXY01aSER0WVRhcGtnV3lQTWtIRVVMM1NKemlwdUlvQU9NY3ZuLV94cmFUUTFPQlNHR1RxU3pVanlfZDRzRHVvdjJMUnpva1l6MTB2U3E4d0dGNzkxbms?oc=5",
+     "publishedAt": "2026-12-14T16:26:32.000Z",
+     "outlet": "Magic: The Gathering"
+    },
+    {
+     "title": "Stage Tour Updated On \"All Platforms Except Nintendo Switch 2\" - Nintendo Life",
+     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQjhRZEpINXRaUnFLdHE3YjY3RFltckpTNkVoa1d4SklQcUNKZmljVGJnWVkxNElJMldmY2RGOEo4eENBOEl1dVdXV0JsM1NqVWpwakdrUm1aTUhjNHdacDlONktwVnQxYUdKNEhvMFo1QU9lN0Zub2lIM3BMVUhKUmFjNEJkNWtYenhvUXE2dzh0U3o0UmwzbXJhcGRXNmQwc3pYSg?oc=5",
+     "publishedAt": "2026-12-15T09:45:00.000Z",
+     "outlet": "Nintendo Life"
+    },
+    {
+     "title": "You Can Play FromSoftware's The Duskbloods' Network Test on PC at 4K/60 FPS with NVIDIA DLSS - DSOGaming",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQV1MzWm53QjR5M0FBSllYTk1FYkNkMGoxeHQzbUlUZ05PUVpGZHZCeVpDSHFpN25rRnhBSG81bmtNdzhoSV9FbVpKMTcyWmNaTzRnM1NWN2xTeVFCUElramRZek53SjVlZVhmT3hwY0tPaGhJZUYxdm9Zd3dYb2Q2MlFBU1dyRTg1ME13QU5sR2VPMldBOElfZVUxY3NvWE9ac2Fob3VEMnNtV0hDLXZRcVlnMThScHQxWTAwN3drQQ?oc=5",
+     "publishedAt": "2026-12-15T12:19:54.000Z",
+     "outlet": "DSOGaming"
+    },
+    {
+     "title": "‘Grand Theft Auto VI’s’ commitment to deaf, low‑vision and physically disabled gamers sends a message to all game developers - The Conversation",
+     "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOV21Ma3hXaFBxcDJoTklwSVFWdDN3M21HX2ZtTlBveVdpdEh4bWplQkxBeVdaczRrX2VJdWVDd0pFbE9Nazg5NklvTXFDS21mVzV2N2JsaEZlMGFNeERtX3diWWxrVk9MZE5qbkFRQjMzZFlhOXo3SWQtdkwtSGR4SlRnTzJOc2o2OWIxZjhfVk0zNUszN0hXZUtWMy1fVmVfVUJPRlpGWUpwNEJ6eG9oVlZzajhGV2FOd2d0WDhfMV8yMmNSdk0xbGt1OHJYVWViMk1LN1p1aUpnZGYwZldGU0g5VXdaVTNseFFn?oc=5",
+     "publishedAt": "2026-12-14T13:44:27.000Z",
+     "outlet": "The Conversation"
+    }
+   ]
+  },
+  {
+   "id": "gnews-kr",
+   "name": "Google 뉴스 IT·과학 (KR)",
+   "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ko&gl=KR&ceid=KR:ko",
+   "maxGapH": 4,
+   "lang": "ko",
+   "status": "failed",
+   "error": "HTTP 429",
+   "items": []
+  },
+  {
+   "id": "geeknews",
+   "name": "GeekNews",
+   "url": "https://news.hada.io/rss/news",
+   "maxGapH": 12,
+   "lang": "ko",
+   "status": "ok",
+   "fetchedAt": "2026-12-15T21:40:08.360Z",
+   "httpDate": "Tue, 15 Dec 2026 21:40:09 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-15T20:37:32.000Z",
+   "gapHours": 1,
+   "tzAdjusted": false,
+   "count": 20,
+   "items": [
+    {
+     "title": "ZRuby - Ruby와 Rails 코어 개발자가 Zig로 새롭게 구현하는 Ruby",
+     "link": "https://news.hada.io/topic?id=39069&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T20:37:32.000Z",
+     "outlet": null
+    },
+    {
+     "title": "OpenPilot 1.0 - 조향, 가속, 제동을 하나의 AI 모델로 통합한 오픈소스 운전 보조 시스템",
+     "link": "https://news.hada.io/topic?id=39068&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T20:34:32.000Z",
+     "outlet": null
+    },
+    {
+     "title": "스페인 법원, Proton에 LaLiga의 요청에 따라 사이트 차단 명령",
+     "link": "https://news.hada.io/topic?id=39067&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T19:42:50.000Z",
+     "outlet": null
+    },
+    {
+     "title": "뉴욕시 배송 보호 법안(Intro 518)에 반대하는 Amazon의 이메일 캠페인",
+     "link": "https://news.hada.io/topic?id=39066&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T19:39:50.000Z",
+     "outlet": null
+    },
+    {
+     "title": "LLM 시대, Go 프로젝트가 기여자에게 요구하는 것",
+     "link": "https://news.hada.io/topic?id=39065&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T19:36:50.000Z",
+     "outlet": null
+    },
+    {
+     "title": "OpenAI, 100만 달러 상금이 걸린 빌 추측 증명 논문 공개 [PDF]",
+     "link": "https://news.hada.io/topic?id=39064&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T18:31:29.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Ask HN: AI로 코딩하면서 점점 멍청해지는 걸 어떻게 막을 수 있을까요?",
+     "link": "https://news.hada.io/topic?id=39063&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T17:35:50.000Z",
+     "outlet": null
+    },
+    {
+     "title": "보안 연구자, Apple이 응답하지 않자 iOS 제로데이 취약점 공개",
+     "link": "https://news.hada.io/topic?id=39062&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T16:31:24.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“NDA 시대는 끝났다” 미국 빅테크, 데이터센터 건설 협상에서 비밀유지계약 중단",
+     "link": "https://news.hada.io/topic?id=39061&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T15:44:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AI 시대에 WebAssembly를 다시 주목해야 하는 이유",
+     "link": "https://news.hada.io/topic?id=39060&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T15:41:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "고엽제 Agent Orange 노출, 베트남전 참전 군인의 골수형성이상증후군 발병 가능성 증가와 연관",
+     "link": "https://news.hada.io/topic?id=39059&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T15:38:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "NIST P-256 키를 겨냥한 세제곱근 공격",
+     "link": "https://news.hada.io/topic?id=39057&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T15:01:43.000Z",
+     "outlet": null
+    },
+    {
+     "title": "x2c - C와 Lisp 사이에서 슈퍼 베이비가 태어난다면?",
+     "link": "https://news.hada.io/topic?id=39055&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T14:50:13.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Alpöge–Anonymous–Claude의 Lean 증명 검증",
+     "link": "https://news.hada.io/topic?id=39054&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T14:47:13.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AI 에이전트를 위한 루프 엔지니어링의 9가지 원칙",
+     "link": "https://news.hada.io/topic?id=39053&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T14:44:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Show GN: QALT – 24GB 노트북 GPU 한 대로 223GB DeepSeek-V4.1-Flash-1214를 돌리는 로컬 CUDA/Rust 추론 엔진",
+     "link": "https://news.hada.io/topic?id=39052&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T13:30:34.000Z",
+     "outlet": null
+    },
+    {
+     "title": "LLM 메모리 계산기",
+     "link": "https://news.hada.io/topic?id=39051&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T12:32:24.000Z",
+     "outlet": null
+    },
+    {
+     "title": "아끼는 것부터 버려라: 기존 네트워크 경계는 없애야 한다",
+     "link": "https://news.hada.io/topic?id=39050&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T11:33:17.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Show GN: 모두다AI (모두다아이) - '모두의 AI'의 이음큐브·에이닷올·톡톡박사를 한 번에 질문하는 Chrome 확장도구",
+     "link": "https://news.hada.io/topic?id=39049&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T10:32:47.000Z",
+     "outlet": null
+    },
+    {
+     "title": "Show GN: Native Screen - Mac과 Windows용 무료 오픈소스 화면 녹화 및 데모 영상 편집기",
+     "link": "https://news.hada.io/topic?id=39048&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+     "publishedAt": "2026-12-15T10:10:54.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "etnews",
+   "name": "전자신문",
+   "url": "https://rss.etnews.com/Section901.xml",
+   "maxGapH": 8,
+   "lang": "ko",
+   "status": "ok",
+   "fetchedAt": "2026-12-15T21:40:08.360Z",
+   "httpDate": "Tue, 15 Dec 2026 21:40:09 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-15T21:00:00.000Z",
+   "gapHours": 0.7,
+   "tzAdjusted": false,
+   "count": 30,
+   "items": [
+    {
+     "title": "“이어폰 좀 끼세요!”…지하철 골칫거리 '스피커족', 벌금 물리는 나라들",
+     "link": "https://www.etnews.com/20261215000410",
+     "publishedAt": "2026-12-15T21:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "입에 붓 물고 '한자 쓰는 시바견'…“육포 얻으려고 엄청 노력했겠네?”",
+     "link": "https://www.etnews.com/20261215000340",
+     "publishedAt": "2026-12-15T21:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "17세 소녀 살해해 감옥 갔는데… 매달 600만원씩 받는 호주 남성",
+     "link": "https://www.etnews.com/20261215000289",
+     "publishedAt": "2026-12-15T13:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "지방 반도체 소부장… 베테랑 인력난 심각",
+     "link": "https://www.etnews.com/20261215000423",
+     "publishedAt": "2026-12-15T08:28:27.000Z",
+     "outlet": null
+    },
+    {
+     "title": "LG이노텍, 반도체 기판에 3조원 설비 투자…“AI 하이엔드 시장 공략”",
+     "link": "https://www.etnews.com/20261215000414",
+     "publishedAt": "2026-12-15T08:16:26.000Z",
+     "outlet": null
+    },
+    {
+     "title": "5000억의 남자…안랩 주식 평가액 1년 만에 4000억 넘게 늘어",
+     "link": "https://www.etnews.com/20261215000407",
+     "publishedAt": "2026-12-15T08:05:16.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[단독]카카오페이, 메타 AI 에이전트 '뮤즈'에 결제 연동",
+     "link": "https://www.etnews.com/20261215000399",
+     "publishedAt": "2026-12-15T07:46:47.000Z",
+     "outlet": null
+    },
+    {
+     "title": "'오토바이 막은' 청담 아파트서 50대 배달기사 분신 시도",
+     "link": "https://www.etnews.com/20261215000391",
+     "publishedAt": "2026-12-15T07:36:34.000Z",
+     "outlet": null
+    },
+    {
+     "title": "주식으로 '2억4000만원' 날린 '월급 294만원' 직장인…전문가가 내린 '물타기 처방'은",
+     "link": "https://www.etnews.com/20261215000377",
+     "publishedAt": "2026-12-15T07:29:19.000Z",
+     "outlet": null
+    },
+    {
+     "title": "카카오 플레이MCP 서버 500개 돌파…AI 에이전트 생태계 확장 채비",
+     "link": "https://www.etnews.com/20261215000269",
+     "publishedAt": "2026-12-15T07:26:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "박채근 피클 대표 “내 편인 AI 비서가 차별점…보안도 철저히”",
+     "link": "https://www.etnews.com/20261215000353",
+     "publishedAt": "2026-12-15T07:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "대구PPP 3전산실 민간에 추가 개방…네이버 등 5개사 이상 경쟁 구도",
+     "link": "https://www.etnews.com/20261215000231",
+     "publishedAt": "2026-12-15T07:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[人사이트] 조영철 파이오링크 대표 “사이버보안, 경영의 언어로 바꿔야”",
+     "link": "https://www.etnews.com/20261215000188",
+     "publishedAt": "2026-12-15T07:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "10대 제약사 중 8곳 주가 뒷걸음…제약·바이오 IPO 시장도 냉각",
+     "link": "https://www.etnews.com/20261215000352",
+     "publishedAt": "2026-12-15T06:56:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“AI·보안·미디어 급변…정보통신 법제도 재설계해야”",
+     "link": "https://www.etnews.com/20261215000323",
+     "publishedAt": "2026-12-15T06:30:22.000Z",
+     "outlet": null
+    },
+    {
+     "title": "아파트 지하에 '데이터센터' 생기자…“한겨울에도 에어컨 풀가동·45도 넘는 수돗물 콸콸”",
+     "link": "https://www.etnews.com/20261215000288",
+     "publishedAt": "2026-12-15T06:18:31.000Z",
+     "outlet": null
+    },
+    {
+     "title": "실손에 자동차보험까지…내년 보험료 오를까",
+     "link": "https://www.etnews.com/20261215000244",
+     "publishedAt": "2026-12-15T06:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[WACON 2026]“AI 활용한 해킹 등 사이버위협에 선제 대응 환경 필수”",
+     "link": "https://www.etnews.com/20261214000495",
+     "publishedAt": "2026-12-15T06:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "AI 해킹에 美 정부 무더기 피격…韓도 국가 핵심 인프라 보안 시급",
+     "link": "https://www.etnews.com/20261215000292",
+     "publishedAt": "2026-12-15T05:51:23.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“내년 글로벌 D램 매출 사상 첫 1조달러 돌파”…韓 수출 2년 연속 1조달러 기대",
+     "link": "https://www.etnews.com/20261215000291",
+     "publishedAt": "2026-12-15T05:50:23.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[단독] 아정당, 병원정보 플랫폼 출시…모두닥·강남언니에 도전장",
+     "link": "https://www.etnews.com/20261215000281",
+     "publishedAt": "2026-12-15T05:38:24.000Z",
+     "outlet": null
+    },
+    {
+     "title": "삼성전자, 내년 첫 슬라이더블폰 '갤럭시Z플렉스' 출격",
+     "link": "https://www.etnews.com/20261215000275",
+     "publishedAt": "2026-12-15T05:33:09.000Z",
+     "outlet": null
+    },
+    {
+     "title": "전 국민 무료 AI 시대 개막…국내외 AI 비서 6종 써보니",
+     "link": "https://www.etnews.com/20261215000264",
+     "publishedAt": "2026-12-15T05:24:58.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“목 마른가? 돈 내라”…트럼프, 개인 리조트서 'G20' 열더니 '생수 3달러' 물 장사",
+     "link": "https://www.etnews.com/20261215000258",
+     "publishedAt": "2026-12-15T05:17:37.000Z",
+     "outlet": null
+    },
+    {
+     "title": "에이피알, 의료기기로 '메디큐브 생태계' 완성…5년 내 1만대 공급 목표",
+     "link": "https://www.etnews.com/20261215000252",
+     "publishedAt": "2026-12-15T05:10:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "“좋아하면 움직인다”…커머스·독서·AI업계가 본 '취향 소비'",
+     "link": "https://www.etnews.com/20261215000247",
+     "publishedAt": "2026-12-15T05:01:28.000Z",
+     "outlet": null
+    },
+    {
+     "title": "한국은행 “내년에도 2% 목표 웃도는 고물가”",
+     "link": "https://www.etnews.com/20261215000166",
+     "publishedAt": "2026-12-15T05:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[AI 신뢰성 혁신 실증 전북(전주)형 사업] AI 기술개발 넘어 신뢰성 확보…전주, AI 검증 기반 마련",
+     "link": "https://www.etnews.com/20261213000057",
+     "publishedAt": "2026-12-15T05:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "曺탄핵 반대 여론에 설득 나선 與…김민석 “재판 아닌 위헌·위법 탄핵”",
+     "link": "https://www.etnews.com/20261215000241",
+     "publishedAt": "2026-12-15T04:50:34.000Z",
+     "outlet": null
+    },
+    {
+     "title": "에기연-KST, 투자 연계형 대형 R&D 추진…에너지 기술 사업화 혁신",
+     "link": "https://www.etnews.com/20261215000079",
+     "publishedAt": "2026-12-15T04:43:11.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "bloter",
+   "name": "블로터",
+   "url": "https://www.bloter.net/rss/allArticle.xml",
+   "maxGapH": 12,
+   "lang": "ko",
+   "status": "ok",
+   "fetchedAt": "2026-12-15T21:40:08.360Z",
+   "httpDate": "Tue, 15 Dec 2026 21:40:09 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-15T21:30:00.000Z",
+   "gapHours": 0.2,
+   "tzAdjusted": true,
+   "count": 50,
+   "items": [
+    {
+     "title": "[데스크시각] 아워홈의 나머지 지분",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681393",
+     "publishedAt": "2026-12-15T21:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[한창 상장폐지]② 국보 CB 95억 투입…원리금 미지급에 장부가 유지",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681157",
+     "publishedAt": "2026-12-15T21:10:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[허정수칼럼] 의무공개매수제, ‘약자의 눈’으로 설계해야",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681385",
+     "publishedAt": "2026-12-15T21:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "애플, '메이드 인 USA' 맥 미니 출하 개시",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681484",
+     "publishedAt": "2026-12-15T18:10:22.000Z",
+     "outlet": null
+    },
+    {
+     "title": "테슬라, EU서 첨단 주행 보조 시스템 승인 확보…사업 확대 청신호",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681483",
+     "publishedAt": "2026-12-15T17:02:08.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[모두의 AI] 카카오 '톡톡박사', 어디서 찾고 어떻게 쓸까",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681475",
+     "publishedAt": "2026-12-15T13:20:37.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[K-빅바이오 동행]⑤ 삼성·셀트리온, 국산기술에 후속 사업화 기회",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681417",
+     "publishedAt": "2026-12-15T10:57:35.000Z",
+     "outlet": null
+    },
+    {
+     "title": "KDB생명 1조 증자 추진하는 산은…매각 성사와 투자회수 딜레마",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681470",
+     "publishedAt": "2026-12-15T09:46:08.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[데스크시각] '모두의 AI'에 왜 2500억원을 써야 하나",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681301",
+     "publishedAt": "2026-12-15T09:30:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[모두의 AI] '전화 걸고 KTX 예매까지'…SKT·KT 서비스 써보니",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681413",
+     "publishedAt": "2026-12-15T09:05:42.000Z",
+     "outlet": null
+    },
+    {
+     "title": "LG이노텍, 기판 추격전에 3조 승부수…한·베트남 동시 투자",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681463",
+     "publishedAt": "2026-12-15T09:02:29.000Z",
+     "outlet": null
+    },
+    {
+     "title": "LG헬로비전 김지훈號, 첫 행보는 '현장'…본업 경쟁력 강화 주문",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681468",
+     "publishedAt": "2026-12-15T08:51:43.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[위메이드 메가딜]⑥ 경영권 교체 임박…이사회 절반 中 게임사 출신",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681467",
+     "publishedAt": "2026-12-15T08:50:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "현대차, 베트남 산골마을까지 뻗었다…'일본차 텃밭' 뚫은 저력[현장+]",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681411",
+     "publishedAt": "2026-12-15T08:47:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "합병 선 그은 카카오게임즈, '자본잠식' 라인게임즈 지분 40% 품는 이유",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681424",
+     "publishedAt": "2026-12-15T08:46:25.000Z",
+     "outlet": null
+    },
+    {
+     "title": "운전석 비운 서울 상암 자율주행택시, 첫날 호출부터 무용지물[현장+]",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681461",
+     "publishedAt": "2026-12-15T08:39:31.000Z",
+     "outlet": null
+    },
+    {
+     "title": "사조그룹, 계열사 지분 재편 속도…사조대림 역할 확대",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681464",
+     "publishedAt": "2026-12-15T08:36:26.000Z",
+     "outlet": null
+    },
+    {
+     "title": "HD현대일렉트릭, 울산·미국에 5919억 투자···AI 전력망 정조준",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681466",
+     "publishedAt": "2026-12-15T08:35:09.000Z",
+     "outlet": null
+    },
+    {
+     "title": "이스타항공, 中노선 21개서 찾는 성장 돌파구…'내실' 다지기 과제",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681428",
+     "publishedAt": "2026-12-15T08:35:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[왓챠의 재도전]② 별점·리뷰로 판권 고른다…OTT 시장서 생존할까",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681454",
+     "publishedAt": "2026-12-15T08:30:45.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[딜 인사이드] PEF 끌어들인 NICE의 셈법 I 아이티엠반도체①",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681456",
+     "publishedAt": "2026-12-15T08:09:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[포스코 회장 레이스]① '인선 캐스팅보트' 후추위, 이번 선택은",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681434",
+     "publishedAt": "2026-12-15T08:03:37.000Z",
+     "outlet": null
+    },
+    {
+     "title": "유니온바이오메트릭스, 자사주 66억 소각…곳간 줄었지만 주주환원 확대",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681431",
+     "publishedAt": "2026-12-15T07:59:32.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[로펌 탐구] 린 엔터팀, M&A부터 전속계약까지…분야 간 협업 강점",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681458",
+     "publishedAt": "2026-12-15T07:57:54.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[왓챠의 재도전]① 부채 덜고 신규 자금 확보…경영 재건 시동",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681382",
+     "publishedAt": "2026-12-15T07:52:50.000Z",
+     "outlet": null
+    },
+    {
+     "title": "삼성화재, AI 데이터센터 위험평가 고도화…\"설계부터 예방해야\"[현장+]",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681432",
+     "publishedAt": "2026-12-15T07:47:34.000Z",
+     "outlet": null
+    },
+    {
+     "title": "‘1억·연 8% 대출시 최대 300만원 감면’…은행 고금리 원금 상환 지원",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681440",
+     "publishedAt": "2026-12-15T07:43:16.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[NHN KCP 10년]㊤ 페이코 우군서 그룹 핵심 축…게임 넘은 결제",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681370",
+     "publishedAt": "2026-12-15T07:41:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "소프트캠프, 엔키화이트햇 투자 '잭팟'…M&A로 사업 재편",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681445",
+     "publishedAt": "2026-12-15T07:38:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[모두의 AI] 답변 거부에 동문서답…출시 첫날부터 신뢰성 '글쎄'",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681391",
+     "publishedAt": "2026-12-15T07:38:11.000Z",
+     "outlet": null
+    },
+    {
+     "title": "알토스벤처스, 30주년 다큐 공개…토스·배민·크래프톤·로블록스 창업자 출연",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681446",
+     "publishedAt": "2026-12-15T07:31:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "점 대신 면 쏘는 HIFU…에이피알, 의료기기 1만대 청사진[현장+]",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681430",
+     "publishedAt": "2026-12-15T07:31:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "한용해 CG인바이츠 신임 사장…“항암백신 미래 성장성 확신”",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681435",
+     "publishedAt": "2026-12-15T07:27:32.000Z",
+     "outlet": null
+    },
+    {
+     "title": "네이버클라우드 보안 AI, GPU 이어 데이터도 받는다 [현장+]",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681371",
+     "publishedAt": "2026-12-15T07:07:23.000Z",
+     "outlet": null
+    },
+    {
+     "title": "삼성SDI 美 LFP 사업, 세액공제 축소에 가격 경쟁 '딜레마'",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681425",
+     "publishedAt": "2026-12-15T06:36:42.000Z",
+     "outlet": null
+    },
+    {
+     "title": "'삼수' 나선 롯데카드 매각 장기전…업황 둔화 속 '2조 몸값' 부담",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681426",
+     "publishedAt": "2026-12-15T06:35:25.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[거버넌스 리포트] 한화, 오너 3세 겸직 줄고 '각자 경영' 뚜렷",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681380",
+     "publishedAt": "2026-12-15T06:27:40.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[내 정보 27원] 쿠팡 과징금은 6246억, 배상 보험은 10억",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681308",
+     "publishedAt": "2026-12-15T06:22:20.000Z",
+     "outlet": null
+    },
+    {
+     "title": "실리콘투, K뷰티 경쟁 심화 '반사이익'…유통 내재화 우려 옅어질까",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681404",
+     "publishedAt": "2026-12-15T06:09:43.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[중앙아시아 투자 A to Z] 키르기스 산업화·CKU 철도가 열 통로",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681398",
+     "publishedAt": "2026-12-15T06:03:33.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[인사] (주)한진",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681421",
+     "publishedAt": "2026-12-15T06:02:45.000Z",
+     "outlet": null
+    },
+    {
+     "title": "인터넷은행 '디지털뱅크' 전환 첫발…AI 쓸수록 사람 판단 숙제 [현장+]",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681414",
+     "publishedAt": "2026-12-15T06:00:53.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[두산건설 재도약]① 숫자로 증명…매출 21% 늘 때 영업익 83%↑",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681408",
+     "publishedAt": "2026-12-15T05:47:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "모트렉스, 닷과 로보택시 솔루션 'GAM' 사업화 업무협약",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681416",
+     "publishedAt": "2026-12-15T05:32:08.000Z",
+     "outlet": null
+    },
+    {
+     "title": "조중석 이스타항공 \"정상화 초과 달성\"…매출 1조 정조준 [현장+]",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681384",
+     "publishedAt": "2026-12-15T05:05:23.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[GS건설 재편 3년]④ 이니마 '후속' 신사업…핵심 키워드 에너지",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681405",
+     "publishedAt": "2026-12-15T04:59:33.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[금융 人事 키워드] '2+1' 공식 깬 빈중일 KB캐피탈 대표, 성과로 4년차 길 열었다",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681402",
+     "publishedAt": "2026-12-15T04:47:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "민원처리 '보통' 사후관리 '미흡'…전북은행이 놓친 소비자보호",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681403",
+     "publishedAt": "2026-12-15T04:42:56.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[AI가 건 전화] 피클 걸고 에이전트원 받다…AICC 새 시장 열린다",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681342",
+     "publishedAt": "2026-12-15T04:40:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[기로에 선 낸드]①장기 호황이라더니…몇 달 새 뒤집힌 전망",
+     "link": "https://www.bloter.net/news/articleView.html?idxno=681376",
+     "publishedAt": "2026-12-15T04:15:01.000Z",
+     "outlet": null
+    }
+   ]
+  },
+  {
+   "id": "digitaltoday",
+   "name": "디지털투데이",
+   "url": "https://www.digitaltoday.co.kr/rss/allArticle.xml",
+   "maxGapH": 12,
+   "lang": "ko",
+   "status": "ok",
+   "fetchedAt": "2026-12-15T21:40:08.360Z",
+   "httpDate": "Tue, 15 Dec 2026 21:40:10 GMT",
+   "cacheAge": null,
+   "newestItemAt": "2026-12-15T21:31:55.000Z",
+   "gapHours": 0.1,
+   "tzAdjusted": true,
+   "count": 50,
+   "items": [
+    {
+     "title": "CJ대한통운, 챗봇 서비스 '오네' 통해 개인 정보 유출",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722873",
+     "publishedAt": "2026-12-15T21:31:55.000Z",
+     "outlet": null
+    },
+    {
+     "title": "[디투피플] \"스토리지판, AI 확산 속 통합 플랫폼 진화...외부 생태계와도 적극 연동\"",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722752",
+     "publishedAt": "2026-12-15T21:05:17.000Z",
+     "outlet": null
+    },
+    {
+     "title": "비트코인 '산타랠리' 물 건너갔나…반등 가를 3대 변수",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722650",
+     "publishedAt": "2026-12-15T15:02:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "英 경쟁 당국 \"메타 왓츠앱에 타사 AI 에이전트 허용하라\"",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722872",
+     "publishedAt": "2026-12-15T13:35:59.000Z",
+     "outlet": null
+    },
+    {
+     "title": "LG이노텍, 반도체 기판 사업에 3조 투자",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722779",
+     "publishedAt": "2026-12-15T12:55:22.000Z",
+     "outlet": null
+    },
+    {
+     "title": "KAIST 나노종합기술원장에 조태제 교수…삼성 출신 반도체 패키징 전문가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722870",
+     "publishedAt": "2026-12-15T12:08:39.000Z",
+     "outlet": null
+    },
+    {
+     "title": "테슬라 차주도 놓치기 쉬운 숨은 기능…보안부터 공조까지 '5가지'",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722667",
+     "publishedAt": "2026-12-15T11:25:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "SSD 수명 5~10년이라지만…오래 쓰려면 '이것'부터 관리해야",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722637",
+     "publishedAt": "2026-12-15T11:00:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "아시아종묘, 12월 30일 임시주주총회 소집 결의",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722869",
+     "publishedAt": "2026-12-15T10:41:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "씨씨에스, 소액주주 소집 임시주총서 이사 7명·감사 1명 선임 가결",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722868",
+     "publishedAt": "2026-12-15T10:38:20.000Z",
+     "outlet": null
+    },
+    {
+     "title": "아이톡시, 주권매매거래정지",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722867",
+     "publishedAt": "2026-12-15T10:38:19.000Z",
+     "outlet": null
+    },
+    {
+     "title": "아이티아이즈, 일반공모 유상증자 청약률 9.90% 기록",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722866",
+     "publishedAt": "2026-12-15T10:38:18.000Z",
+     "outlet": null
+    },
+    {
+     "title": "광무, 50억5544만원 규모 자기주식 소각 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722865",
+     "publishedAt": "2026-12-15T10:38:17.000Z",
+     "outlet": null
+    },
+    {
+     "title": "오상자이엘, 보통주 1주당 100원 결산 현금배당 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722864",
+     "publishedAt": "2026-12-15T10:38:16.000Z",
+     "outlet": null
+    },
+    {
+     "title": "아이톡시, 상장폐지결정 효력정지 가처분 신청",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722863",
+     "publishedAt": "2026-12-15T10:38:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "한국정보인증, 아이앤텍 지분 100% 288억9000만원에 인수",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722862",
+     "publishedAt": "2026-12-15T10:38:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "KG이니시스, 보통주 1주당 770원 결산 현금배당 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722861",
+     "publishedAt": "2026-12-15T10:38:13.000Z",
+     "outlet": null
+    },
+    {
+     "title": "HLB테라퓨틱스, 10대1 주식병합 위한 임시주총 2027년 1월 29일 소집",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722860",
+     "publishedAt": "2026-12-15T10:38:11.000Z",
+     "outlet": null
+    },
+    {
+     "title": "HLB테라퓨틱스, 1주당 가액 500원에서 5000원으로 주식병합 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722859",
+     "publishedAt": "2026-12-15T10:38:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "휴림에이텍, 2027년 1월 29일 임시주주총회 소집 결의",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722858",
+     "publishedAt": "2026-12-15T10:38:09.000Z",
+     "outlet": null
+    },
+    {
+     "title": "HLB테라퓨틱스, 4681만원 규모 자기주식 소각 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722857",
+     "publishedAt": "2026-12-15T10:38:08.000Z",
+     "outlet": null
+    },
+    {
+     "title": "위메이드플레이, 12월 30일 임시주총 소집…주샤오쉬·팡하이빈 이사 선임 상정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722856",
+     "publishedAt": "2026-12-15T10:38:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "KG이니시스, 70억7244만원 규모 자기주식 소각 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722855",
+     "publishedAt": "2026-12-15T10:38:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "제이에스코퍼레이션, 최대주주 홍재성 등 주식 4만255주 증가…친인척 홍종훈 장내매수 영향",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722854",
+     "publishedAt": "2026-12-15T10:38:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "현대백화점, 최대주주 현대지에프홀딩스 등 주식 2만5000주 증가…현대지에프홀딩스 장내매수 영향",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722853",
+     "publishedAt": "2026-12-15T10:38:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "계룡건설산업, 자회사 케이알디앤디 주식 247억3959만원 취득 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722852",
+     "publishedAt": "2026-12-15T10:38:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "한진, 계열사 인천글로벌컨테이너터미널에 4680억원 규모 담보 제공 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722851",
+     "publishedAt": "2026-12-15T10:38:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "한진, 계열사 인천글로벌컨테이너터미널에 4400억원 채무보증 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722850",
+     "publishedAt": "2026-12-15T10:38:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "HDC, 2026 사업연도 결산배당 기준일 이사회 결의로 정한다",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722849",
+     "publishedAt": "2026-12-15T10:35:16.000Z",
+     "outlet": null
+    },
+    {
+     "title": "한화에어로스페이스, 정관 변경에 따른 결산 배당기준일 이사회 결정 방식 안내",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722848",
+     "publishedAt": "2026-12-15T10:35:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "KG케미칼, 보통주 1주당 200원 결산 현금배당 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722847",
+     "publishedAt": "2026-12-15T10:35:13.000Z",
+     "outlet": null
+    },
+    {
+     "title": "HD현대일렉트릭, 전력변압기 신공장에 2655억원 투자",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722846",
+     "publishedAt": "2026-12-15T10:35:12.000Z",
+     "outlet": null
+    },
+    {
+     "title": "HD현대일렉트릭, 2147억원 투자해 발전기 신공장 신설",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722845",
+     "publishedAt": "2026-12-15T10:35:11.000Z",
+     "outlet": null
+    },
+    {
+     "title": "HLB글로벌, 제35회 전환사채 전환가액 1593원으로 하향 조정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722844",
+     "publishedAt": "2026-12-15T10:35:10.000Z",
+     "outlet": null
+    },
+    {
+     "title": "KG스틸, 보통주 1주당 200원 결산 현금배당 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722843",
+     "publishedAt": "2026-12-15T10:35:09.000Z",
+     "outlet": null
+    },
+    {
+     "title": "태영건설, LH와 865억1223만원 규모 안산장상 A-1BL 아파트 건설공사 계약",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722842",
+     "publishedAt": "2026-12-15T10:35:08.000Z",
+     "outlet": null
+    },
+    {
+     "title": "와이엔텍, 임직원 64명에 자기주식 10만주 처분 완료",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722841",
+     "publishedAt": "2026-12-15T10:35:07.000Z",
+     "outlet": null
+    },
+    {
+     "title": "제이에스코퍼레이션 10%이상주주 홍종훈, 소유 주식 수량 4만255주 증가…소유 지분율 0.59%p 하락",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722840",
+     "publishedAt": "2026-12-15T10:35:06.000Z",
+     "outlet": null
+    },
+    {
+     "title": "엑스페릭스, 30억원 규모 사모 전환사채 발행 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722839",
+     "publishedAt": "2026-12-15T10:35:05.000Z",
+     "outlet": null
+    },
+    {
+     "title": "케이알티산업, 계열사 삼라로부터 에스엠스틸 주식 담보 제공받아",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722838",
+     "publishedAt": "2026-12-15T10:35:04.000Z",
+     "outlet": null
+    },
+    {
+     "title": "현대백화점 사실상지배주주 현대지에프홀딩스, 소유 주식 수량 2만5000주 증가…소유 지분율 0.12%p 상승",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722837",
+     "publishedAt": "2026-12-15T10:35:03.000Z",
+     "outlet": null
+    },
+    {
+     "title": "현대커머셜, 계열사 현대얼터너티브 NPL 사모펀드 수익증권에 300억원 투자",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722836",
+     "publishedAt": "2026-12-15T10:35:02.000Z",
+     "outlet": null
+    },
+    {
+     "title": "현대백화점, 최대주주 현대지에프홀딩스 측 주식등 보유 비율 0.11%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722835",
+     "publishedAt": "2026-12-15T10:35:01.000Z",
+     "outlet": null
+    },
+    {
+     "title": "오래된 아이패드, 아직 쓸 만할까…교체 전 확인할 3가지",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722579",
+     "publishedAt": "2026-12-15T10:35:00.000Z",
+     "outlet": null
+    },
+    {
+     "title": "디케이월드, 계열사 디케이랜드에 80억원 자금 대여",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722834",
+     "publishedAt": "2026-12-15T10:32:19.000Z",
+     "outlet": null
+    },
+    {
+     "title": "포레지아, 계열사 디케이랜드에 50억원 대여",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722833",
+     "publishedAt": "2026-12-15T10:32:17.000Z",
+     "outlet": null
+    },
+    {
+     "title": "제이디솔루션, 운영자금 10억원 규모 제3자배정 유상증자 결정",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722832",
+     "publishedAt": "2026-12-15T10:32:16.000Z",
+     "outlet": null
+    },
+    {
+     "title": "이엠앤아이, 주주 신승수 측 주식등 보유 비율 5.41%p 증가",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722831",
+     "publishedAt": "2026-12-15T10:32:15.000Z",
+     "outlet": null
+    },
+    {
+     "title": "현대카드, 계열사 현대얼터너티브 NPL 펀드에 200억원 투자",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722830",
+     "publishedAt": "2026-12-15T10:32:14.000Z",
+     "outlet": null
+    },
+    {
+     "title": "KG스틸, 계열사 KG지엔에스로부터 2172억원 규모 담보 제공받아",
+     "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=722829",
+     "publishedAt": "2026-12-15T10:32:13.000Z",
+     "outlet": null
+    }
+   ]
+  }
+ ]
+}
